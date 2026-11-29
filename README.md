@@ -59,7 +59,7 @@ The series is structured into two tiers: rigorous mathematical and engineering f
 
 ### [Paper 4] Cosmological Scope, Emergence, and Ontological Necessity *(Published — Nov 25, 2026)*
 * **Title:** *Ordo Forma Est: The Holographic Structure of Spacetime, Emergence, and Consciousness, and the Ontological Necessity of Mathematical Form*
-* **DOI:** [`10.5281/zenodo.24517932`](https://doi.org) (v1.0.0 English Version: [`https://doi.org`](https://doi.org))
+* **DOI:** [`10.5281/zenodo.24517932`](https://doi.org10.5281/zenodo.24517932) (v1.0.0 English Version: [`https://doi.org/10.5281/zenodo.24517932`](https://doi.org/10.5281/zenodo.24517932))
 * **Files:**
   * English Version: `./papers/paper4/OrdoFormaEst-HolographicStructure-and-OntologicalNecessity.pdf`
   * Japanese Version: `./papers/paper4/OrdoFormaEst-HolographicStructure-and-OntologicalNecessity.ja.pdf`
