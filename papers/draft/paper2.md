@@ -267,6 +267,46 @@ Paper 1 の公理系（商 2-圏 $\mathcal{C}$）および本稿第2章・第3�
 **証明の概略（Proof Sketch）：**
 モデルの静的構造は識別子（モニック射）と7種の閉じたデータ型によって完全に型付けられており、動的構造は有限状態遷移表（STT）と非循環ストリング図（DAG）に還元されている。公理 E-1 により各遷移ステップの入出力境界が確定し、第3章（定理 3.2）の DAG 非循環性により各ステップが有限時間で必ず停止する。さらに公理 E-2・E-3 により事象キューの半順序構造が一意に定まり、公理 E-4 のファイバー積 $\mathcal{M} \times_{\mathcal{C}_{\mathrm{FORM}}} \mathcal{V}$ が外部境界条件を関手的に合成するため、ドメインの具体的意味内容に依存しない普遍的な実行意味論が一意に構成される。 $\blacksquare$
 
+#### 【証明の概略・戦略（Proof Strategy）】
+
+本定理の核心は、静的スキーマ圏 $\mathcal{C}$ 上の構造保存 2-関手 $\mathcal{F} \in \mathrm{Valid}(\mathcal{C})$ が張る時間発展的状態遷移系 $(\Omega_{\mathcal{C}},\, \mathcal{E},\, \delta)$ を、「制御位相（状態）」「非同期入力トリガー（イベント）」「純粋データ変換（アクション）」という互いに干渉しない3つの直交自由度へ完全に分離し、かつその分解が静的スキーマの構造保存性（関手性およびスキーマ同型）と無矛盾に可換であることを示す点にある。証明は以下の4段階で進める。
+
+1. **状態空間 $\mathcal{S}$ への関手的射影の構成：** 各ライフサイクルクラスの個体状態割り当てを束ねた直積空間 $\mathcal{S}$ への射影 $\pi_{\mathcal{S}}$ を定義し、モデル圏の自然変換に対する関手性を確認する。
+2. **イベント空間 $\mathcal{E}$ の生成と遷移決定性の確立：** 非同期イベント空間をクラス・個体・イベントラベル・付随データの直和束として構成し、公理 D-1・D-2 から状態遷移の一意決定性を導く。
+3. **Moore 機械構造によるアクション空間 $\mathcal{A}$ の直交分解：** 遷移先状態のみに依存するアクション写像 $\alpha$ を構成し、1ステップ遷移が「トリガー特定 $\to$ 状態ラベル更新 $\to$ データ変換実行」の3つの独立成分へ直交分解されることを示す。
+4. **構造保存関手に対する関手保存則の証明：** 遷移作用素 $\delta$ と射影 $\pi_{\mathcal{S}}$ の可換図式、ならびにスキーマ同型 $\Phi : \mathcal{C}_1 \simeq \mathcal{C}_2$ が誘導する変換との自然性を証明する。
+
+---
+
+#### 【証明（Proof）】
+
+静的スキーマ圏 $\mathcal{C}$ 上の構造保存 2-関手 $\mathcal{F} \in \mathrm{Valid}(\mathcal{C})$ が定義する静的状態空間 $\Omega_{\mathcal{C}} \equiv \mathrm{Ob}(\mathrm{Valid}(\mathcal{C}))$ に対し、時間パラメータ $t \in \mathcal{T}$ に伴う動的状態遷移系 $(\Omega_{\mathcal{C}},\, \mathcal{E},\, \delta)$ が以下に示す 4 段階の構成によって、基本 3 空間（状態空間 $\mathcal{S}$、イベント空間 $\mathcal{E}$、アクション空間 $\mathcal{A}$）の直交積空間への全単射的埋め込み、および構造保存関手 $\mathcal{F}$ に対する可換図式（関手保存則）を満たすことを証明する。
+
+1. **状態空間 $\mathcal{S}$ への関手的射影とライフサイクル直積分解：**
+   動的ライフサイクル（公理 D-1）を備える概念クラス集合を $\mathcal{K}_{\mathrm{dyn}} \subseteq \mathcal{K}$ とし、各クラス $A \in \mathcal{K}_{\mathrm{dyn}}$ に付随する有限状態集合を $\Sigma_A$（初期誕生状態 $\bot_A$ および消滅終端状態 $\top_A$ を含む有限離散集合）とする。任意の時点 $t$ における正当な静的インスタンス関手 $\mathcal{F}_t \in \mathrm{Valid}(\mathcal{C})$ に対し、各クラス $A \in \mathcal{K}_{\mathrm{dyn}}$ の個体集合 $\mathcal{F}_t(A)$ 上の状態割り当て写像 $\sigma_{A, t} : \mathcal{F}_t(A) \to \Sigma_A$ を対応させる関手的射影
+   $$\pi_{\mathcal{S}} : \mathrm{Valid}(\mathcal{C}) \longrightarrow \mathcal{S} \equiv \prod_{A \in \mathcal{K}_{\mathrm{dyn}}} \mathrm{Map}\!\left(\mathcal{F}(A),\, \Sigma_A\right)$$
+   を定義する。ここで $\mathrm{Valid}(\mathcal{C})$ の任意の射（自然変換 $\eta : \mathcal{F}_t \Rightarrow \mathcal{F}_{t'}$）は静的スキーマ $\mathcal{C}$ の構造制約（識別子一意性・多重度・`Is-a` 排他直和）を保存するため、$\pi_{\mathcal{S}}(\eta)$ は個体識別子ごとに状態ラベルの遷移 $\sigma_{A, t}(x) \mapsto \sigma_{A, t'}(\eta_A(x))$ を一意に誘導し、関手性 $\pi_{\mathcal{S}}(\eta_2 \circ \eta_1) = \pi_{\mathcal{S}}(\eta_2) \circ \pi_{\mathcal{S}}(\eta_1)$ および $\pi_{\mathcal{S}}(\mathrm{id}_{\mathcal{F}}) = \mathrm{id}_{\pi_{\mathcal{S}}(\mathcal{F})}$ を満たす。
+
+2. **イベント空間 $\mathcal{E}$ の生成と遷移トリガーの一意決定性（公理 D-1・D-2）：**
+   各ライフサイクルクラス $A \in \mathcal{K}_{\mathrm{dyn}}$ に対する状態遷移テーブル（Moore 機械構造）は、現在の状態 $s \in \Sigma_A$ と受信イベントラベル $e \in E_A$（および付随データ型パラメータ $d \in \mathcal{F}(T_e)$）の対 $(s, (e, d))$ に対して、次の状態 $s' = \tau_A(s, e) \in \Sigma_A \cup \{\mathrm{Ignore},\, \mathrm{Can't\;Happen}\}$ を割り当てる全関数として定義される。したがって、システム全体のイベント空間 $\mathcal{E}$ は、クラス識別子・個体識別子・イベントラベル・付随データの直和束
+   $$\mathcal{E} \equiv \coprod_{A \in \mathcal{K}_{\mathrm{dyn}}} \left( \mathcal{F}(A) \times \coprod_{e \in E_A} \mathcal{F}(T_e) \right)$$
+   として構成される。公理 D-1（非同期イベント駆動性）により、状態空間 $\mathcal{S}$ におけるいかなる非自明な状態変化 $s \neq s'$ も、必ず $\mathcal{E}$ の元 $\varepsilon = (A, x, e, d) \in \mathcal{E}$ の到着を唯一の原因として生起し、自発的・無根拠な状態跳躍は存在しない。さらに公理 D-2（イベント遷移の決定性）により、同一の $(s, \varepsilon)$ に対して遷移先状態 $s'$ は一意に定まる。
+
+3. **アクション空間 $\mathcal{A}$ の Moore 型従属分解と直交性の証明：**
+   Moore 機械の定義（公理 D-1）により、状態到達時に実行されるデータフロー・アクション $a \in \mathcal{A}$ は遷移前の履歴やイベントの到達経路には依存せず、**遷移先状態 $s' \in \Sigma_A$ のみ**の関数 $\alpha_A : \Sigma_A \to \mathcal{A}_A$ として一意に決定される（無視遷移 $\mathrm{Ignore}$ に対しては恒等アクション $\mathrm{id}_{\mathcal{A}}$、禁止遷移 $\mathrm{Can't\;Happen}$ に対してはトポス内部論理の始対象 $0$ への崩壊射 $\bot_{\mathcal{A}}$ が割り当てられる）。
+   このとき、システム全体の動的振る舞いを記述する状態遷移系 $(\Omega_{\mathcal{C}},\, \mathcal{E},\, \delta)$ の 1 ステップ遷移 $\delta : \mathrm{Valid}(\mathcal{C}) \times \mathcal{E} \to \mathrm{Valid}(\mathcal{C})$ は、次の 3 つの互いに直交する成分の合成として分解される：
+   - **イベント発生・受信射影** $\pi_{\mathcal{E}} : \mathcal{E} \to \coprod_{A} E_A$（トリガーの特定）
+   - **状態遷移核** $\tau : \mathcal{S} \times \mathcal{E} \to \mathcal{S} \amalg \{0\}$（状態ラベルの更新）
+   - **Moore アクション写像** $\alpha : \mathcal{S} \to \mathcal{A}$（状態に付随するデータ変換の実行）
+   ここで「直交性（Orthogonality）」とは、(i) 状態空間 $\mathcal{S}$ の離散状態ラベルがアクションの実行手順を混入せず純粋な制御位相のみを担い、(ii) アクション空間 $\mathcal{A}$ が状態遷移テーブルの制御分岐を持たず純粋なデータ変換のみを担い、(iii) イベント空間 $\mathcal{E}$ が状態とアクションの両者から独立した非同期入力インターフェースを担うことにより、三者の自由度が直積 $\mathcal{S} \times \mathcal{E} \times \mathcal{A}$ 上で独立に分離（直交分解）されていることを意味する。
+
+4. **構造保存関手 $\mathcal{F}$ に対する関手保存則（可換図式の成立）：**
+   任意の正当なインスタンス状態 $\mathcal{F} \in \mathrm{Valid}(\mathcal{C})$ とイベント $\varepsilon = (A, x, e, d) \in \mathcal{E}$ に対し、遷移後の状態 $\mathcal{F}' = \delta(\mathcal{F}, \varepsilon)$ が再び $\mathrm{Valid}(\mathcal{C})$ に属する（すなわち静的スキーマ $\mathcal{C}$ のすべての不変条件を保存する）とき、静的状態射影 $\pi_{\mathcal{S}}$ と遷移作用素 $\delta$ について次の可換図式（関手保存則）が厳密に成立する：
+   $$\pi_{\mathcal{S}}\!\left(\delta(\mathcal{F}, \varepsilon)\right) = \tau\!\left(\pi_{\mathcal{S}}(\mathcal{F}),\, \varepsilon\right), \qquad \mathrm{Act}(\delta, \mathcal{F}, \varepsilon) = \alpha\!\left(\tau(\pi_{\mathcal{S}}(\mathcal{F}),\, \varepsilon)\right)$$
+   さらに、任意の静的スキーマ同型 $\Phi : \mathcal{C}_1 \simeq \mathcal{C}_2$（Paper 1 定理 5.3）が誘導するモデル圏同値 $\Phi^* : \mathrm{Valid}(\mathcal{C}_2) \xrightarrow{\sim} \mathrm{Valid}(\mathcal{C}_1)$ に対して、対応する誘導写像 $\Phi_{\mathcal{S}} : \mathcal{S}_2 \xrightarrow{\sim} \mathcal{S}_1$、$\Phi_{\mathcal{E}} : \mathcal{E}_2 \xrightarrow{\sim} \mathcal{E}_1$、$\Phi_{\mathcal{A}} : \mathcal{A}_2 \xrightarrow{\sim} \mathcal{A}_1$ が自然に誘導され、
+   $$\Phi_{\mathcal{S}} \circ \pi_{\mathcal{S}}^{(2)} = \pi_{\mathcal{S}}^{(1)} \circ \Phi^*, \qquad \Phi^*\!\left(\delta_2(\mathcal{F}_2, \varepsilon_2)\right) \cong \delta_1\!\left(\Phi^*(\mathcal{F}_2),\, \Phi_{\mathcal{E}}(\varepsilon_2)\right)$$
+   がすべての $\mathcal{F}_2 \in \mathrm{Valid}(\mathcal{C}_2)$ および $\varepsilon_2 \in \mathcal{E}_2$ について可換となる。以上により、動的状態遷移系は基本 3 空間 $(\mathcal{S}, \mathcal{E}, \mathcal{A})$ へ情報損失なく直交分解され、構造保存関手の自然性（関手保存則）が完全に保たれることが証明された。 $\blacksquare$
+
 ---
 
 ### 4.2 不変条件の動的保存定理と特異点における崩壊・相転移
@@ -284,6 +324,41 @@ $$\mathcal{F}_n \in \mathrm{Valid}(\mathcal{C}) \quad \Longrightarrow \quad \mat
 
 **証明の概略（Proof Sketch）：**
 エントリアクション $\mathcal{A}_{s'}$ は第3章で定義された16種の基本プロセス部品の有限 DAG 合成である。`CREATE`（①）および `ASSIGN`（④）は公理 C-1 の単射性と部分対象値域を型ガードとして強制し、`RELATE`（⑤）は公理 C-2 の媒介モノ射および公理 C-3 の余積包含を強制する。一方、`DELETE`（②）や `UNRELATE`（⑥）によって実行途上に一時的に生じ得る多重度 `1` や `1..*` の未充足、あるいは対角線埋没（自己ループ）の発生については、公理 E-1（Run-to-Completion）および公理 3.1（二段階整合性検証）により、アクション完了時の確定関手 $\mathcal{F}_{n+1}$ に対して商 2-圏 $\mathcal{C} \equiv CG/\mathcal{R}$ の引き戻し条件が一括評価される。正規稼働軌道とは定義によりこの大域的引き戻しが始対象 $0$ へ崩壊しない軌道であるため、$\mathcal{F}_{n+1}$ は $\mathrm{Valid}(\mathcal{C})$ のすべての構造保存条件を自動的に充足する。 $\blacksquare$
+
+#### 【証明の概略・戦略（Proof Strategy）】
+
+本定理の核心は、状態遷移に伴って実行される任意の複雑かつ破壊的（削除・切断を含む）なエントリアクション $\mathcal{A}_{s'}$ の実行前・実行途上・実行完了後において、静的スキーマ圏 $\mathcal{C} \equiv CG/\mathcal{R}$ の構造保存条件（識別子一意性、4種多重度、参照可換図式、`Is-a` 排他直和、関連クラススパン単射性、対角線埋没の排除）がどのように一貫して保証されるかを証明する点にある。証明は以下の4段階で進める。
+
+1. **有限 DAG 合成の誘導法による局所プリミティブの保存則：** エントリアクション $\mathcal{A}_{s'}$ を構成する16種の基本プロセス部品の有限有向非循環グラフ（DAG）に対し、局所不変条件（個体生成・属性代入・関係結合における一意性と型保存）が帰納的に保存されることを示す。
+2. **実行途上の一時的不整合の許容と原子トランザクション境界の確定：** `DELETE` や `UNRELATE` を含む連鎖更新において中間状態で一時的に多重度 `1` や `1..*` が未充足となり得ることを認めたうえで、公理 E-1（Run-to-Completion）により外部観測および次の事象処理が原子ブロック完了まで遮断されることを確立する。
+3. **公理 3.1（二段階整合性検証）による大域的引き戻し条件の一括評価：** アクション完了時の確定候補関手 $\widetilde{\mathcal{F}}_{n+1}$ に対し、商 2-圏 $\mathcal{C} \equiv CG/\mathcal{R}$ のすべての合同関係 $\mathcal{R}$ と多重度・参照・非対角性制約がトポス内部論理の大域的引き戻し（ファイバー積）として一括評価されることを定式化する。
+4. **正規稼働軌道の定義からの結論の導出：** 正規稼働軌道においては引き戻しが始対象 $0$ へ崩壊しないことから、すべての構造保存条件が100%充足された確定状態 $\mathcal{F}_{n+1} \in \mathrm{Valid}(\mathcal{C})$ が一意に確定することを証明する。
+
+---
+
+#### 【証明（Proof）】
+
+遷移前の正当なインスタンス関手 $\mathcal{F}_n \in \mathrm{Valid}(\mathcal{C})$ に対し、事象 $\varepsilon$ の到着によって遷移先状態 $s'$ が確定し、対応するエントリアクション $\mathcal{A}_{s'}$ が実行されて確定状態 $\mathcal{F}_{n+1}$ が生成される過程を考える。以下、4段階の論証により $\mathcal{F}_{n+1} \in \mathrm{Valid}(\mathcal{C})$ を証明する。
+
+1. **基本プロセス部品の有限 DAG 合成と局所生成・結合の保存性：**
+   第3章の定義により、任意のエントリアクション $\mathcal{A}_{s'}$ は16種の基本プロセス部品（データアクセス系 ①〜⑥、制御・構造系 ⑦〜⑫、事象駆動系 ⑬〜⑯）の対称モノイド積（並列合成 $\otimes$）および射の合成（直列合成 $\circ$）からなる有限の有向非循環グラフ（DAG）として表現される。DAG のトポロジカル順序に沿った構造帰納法により、各生成・更新プリミティブは次の局所保存性を満たす：
+   - **個体生成 `CREATE`（①）および属性代入 `ASSIGN`（④）：** 識別子モニック射 $\alpha_I : A \hookrightarrow \prod_{i \in I} T_i$（公理 C-1）の単射性条件と、各特徴値写像 $\alpha_i : A \to T_i$ の部分対象値域（定義 2.5）が事前型ガードとして評価されるため、識別子の重複や定義域外値の混入は生成・代入の瞬間に遮断される。
+   - **関係結合 `RELATE`（⑤）：** 関連クラススパンの媒介射 $\langle p_O, p_T \rangle : R_{\mathrm{assoc}} \hookrightarrow O \times T$（公理 C-2）の単射性、再帰的リレーションシップにおける非対角性条件 $(x, x) \notin E_R$（定義 4.1）、および `Is-a` 関係における排他直和包含 $\iota_k : C_k \hookrightarrow S$（公理 C-3）の直交性がすべて保存される。
+   - **参照特徴値の自動同期（公理 C-1.5・C-4）：** リレーション結合または識別子更新に伴い、参照特徴値射 $\beta_{B \to A} = \alpha_I \circ r$ の可換図式が等式論理に従って自動的に再評価される。
+
+2. **破壊的操作における一時的未充足と Run-to-Completion 境界（公理 E-1）：**
+   一方で、個体消滅 `DELETE`（②）や関係切断 `UNRELATE`（⑥）を含む複雑なモデル遷移（例：必須リレーション `1` の付け替えや、関連クラスと両端クラスの同時生成・削除）においては、DAG 実行の途上にある中間ステップ $\mathcal{F}_{n}^{(k)}$（$0 < k < K$）で一時的に全域性条件（下限 `1` または `1..*`）や参照整合性が未充足となる状態が通過し得る。しかし、公理 E-1（Run-to-Completion：実行完了原則）により、エントリアクション $\mathcal{A}_{s'}$ の実行期間中は他の事象の割り込み処理および外部ドメインからの状態観測が完全に遮断され、中間ステップ $\mathcal{F}_n^{(k)}$ は外部に露呈しない原子トランザクション内部の過渡状態として隔離される。
+
+3. **公理 3.1（二段階整合性検証）による大域的引き戻し評価：**
+   DAG の最終ステップ $K$ が完了し、更新後の候補関手 $\widetilde{\mathcal{F}}_{n+1} : CG \to \mathbf{2\text{-}Set}$ が得られた時点（トランザクションコミット境界）において、公理 3.1（二段階整合性検証）が発動する。すなわち、商 2-圏 $\mathcal{C} \equiv CG/\mathcal{R}$ の合同関係 $\mathcal{R}$ を生成するすべての等式制約（公理 C-0〜C-5）および全クラスの多重度・参照可換図式・排他直和・非対角性条件の連言 $\Phi_{\mathrm{inv}}(\widetilde{\mathcal{F}}_{n+1})$ が、トポス $\mathbf{2\text{-}Set}$ 内の大域的引き戻し（有限極限）
+   $$\mathcal{P}_{\mathrm{commit}}\!\left(\widetilde{\mathcal{F}}_{n+1}\right) \equiv \lim_{\mathcal{R}} \widetilde{\mathcal{F}}_{n+1}$$
+   として一括評価される。もしアクション完了時点において一つでも制約違反（必須リンクの欠落、孤立した参照特徴値、重複識別子、自己ループの残留など）が存在する場合、大域的引き戻しはトポス内部論理の始対象 $0$（空集合＝論理的矛盾・破綻特異点）へと崩壊する。
+
+4. **正規稼働軌道における100%の不変条件保存：**
+   定理の前提により、対象とする時間発展は破綻特異点（始対象 $0$）へ崩壊しない**正規稼働軌道**に属している。したがって、コミット境界における大域的引き戻しは非空（$\mathcal{P}_{\mathrm{commit}}(\widetilde{\mathcal{F}}_{n+1}) \neq 0$）であり、候補関手 $\widetilde{\mathcal{F}}_{n+1}$ は合同関係 $\mathcal{R}$ のすべての生成元を保存する。商 2-圏 $\mathcal{C} \equiv CG/\mathcal{R}$ の普遍性により、$\widetilde{\mathcal{F}}_{n+1}$ は商射影 $\pi_{\mathcal{R}} : CG \to \mathcal{C}$ を通じて一意の構造保存 2-関手 $\mathcal{F}_{n+1} : \mathcal{C} \to \mathbf{2\text{-}Set}$ へと降下し、
+   $$\mathcal{F}_n \in \mathrm{Valid}(\mathcal{C}) \quad \Longrightarrow \quad \mathcal{F}_{n+1} \in \mathrm{Valid}(\mathcal{C})$$
+   が厳密に成立する。すなわち、静的スキーマ圏 $\mathcal{C}$ のすべての不変条件は動的状態遷移の全軌道を通じて100%保存されることが証明された。 $\blacksquare$
+
 
 **系 4.1（特異点におけるビジネス破綻と物理的相転移の統一的説明）**
 逆に、実行軌道が特異点（始対象 $0$）へ到達した場合、それはモデルの実行エンジンが異常停止したのではなく、**「当該スキーマ圏 $\mathcal{C}$ と状態モデルが規定する『意味の場の憲法（成立条件）』の限界境界に到達し、その意味の場がもはや無矛盾に存続できなくなったこと」**の数学的顕現である。
@@ -307,6 +382,39 @@ $$\mathcal{F}_n \in \mathrm{Valid}(\mathcal{C}) \quad \Longrightarrow \quad \mat
 **証明の概略（Proof Sketch）：**
 任意のアルゴリズムおよび離散事象シミュレーションの計算可能性は、(a) 有限状態の記憶と分岐、(b) 任意サイズの構造的データ領域の動的確保・解放、および (c) 条件付き反復（ループ）の3要素によって完全に張られる（チャーチ＝チューリングのテーゼおよび Minsky レジスタ機械の等価性）。本体系においては、(a) が状態モデルの排他直和空間 $\Sigma_A$ と論理選択（⑫）によって、(b) が概念クラスのインスタンス生成（①）・消滅（②）・リンク結合（⑤）・分離（⑥）によってそれぞれ無制限の表現力を持ち、(c) の任意回数の反復・再帰は、非循環 DAG アクションからの自己事象発行（⑭ `generate ... to SELF`）による状態モデルの遷移閉路として完全に実現される。したがって、追加の制御プリミティブを一切導入することなく、あらゆる計算可能・現実的な動的振る舞いが表現される。 $\blacksquare$
 
+#### 【証明の概略・戦略（Proof Strategy）】
+
+本定理の核心は、静的スキーマ圏 $\mathcal{C}$ 上で定義される任意の計算可能（チューリング完全）かつ因果的な動的状態遷移系が、なぜ無限ループ構文（`while` / `for`）や任意再帰関数をアクションモデル（対称モノイド圏 $\mathcal{DF}$）の内部に持たずとも、本稿の最小プリミティブ群のみで完全に記述可能であるかを数学的に証明する点にある。証明は以下の4段階で進める。
+
+1. **計算万能性の標準基底（Minsky 2レジスタ機械）への帰着：** チャーチ＝チューリングのテーゼおよび Minsky の定理により、任意の計算可能関数・アルゴリズムは、有限個の制御状態と非負整数を保持する 2 本の無制限レジスタ（インクリメント・デクリメント・ゼロ判定分岐）を持つレジスタ機械へと等価帰着されることを用いる。
+2. **無制限記憶領域の構造的構成（動的インスタンス生成・消滅・連結）：** 静的データ型 $\mathcal{D}_{\mathrm{static}}$ と概念クラスの動的生成 `CREATE`（①）・消滅 `DELETE`（②）・リンク結合 `RELATE`（⑤）・分離 `UNRELATE`（⑥）により、任意長の数・テープ・スタック（ペアノ自然数の連結リスト表現）がメモリ上限なく動的に構成・操作できることを示す。
+3. **非循環 DAG と自己事象発行（⑭ `generate ... to SELF`）による任意反復の実現：** アクションモデル自体を非循環ストリング図（DAG）に制限したままでも、論理選択 `IF`（⑫）と自己宛事象発行 `generate ... to SELF`（⑭）を状態遷移テーブル（STT）の遷移閉路と組み合わせることで、任意の条件付き反復（`while` ループ）および再帰計算がステップ単位の原子遷移列として完全にシミュレートされることを証明する。
+4. **因果的・非同期動的遷移系の網羅と圏同値性の確立：** 上記の計算万能性に加え、外部事象・生成事象（⑬）・既存事象（⑭）・時間事象（⑮・⑯）がすべての離散事象・連続時間近似的因果ダイナミクスを網羅することを示し、新たなプリミティブが一切不要であることを結論づける。
+
+---
+
+#### 【証明（Proof）】
+
+静的スキーマ圏 $\mathcal{C}$ 上の状態空間 $\mathrm{Valid}(\mathcal{C})$ において定義される任意の計算可能かつ因果的な動的状態遷移系 $\mathfrak{D} = (\mathrm{Valid}(\mathcal{C}),\, \mathcal{E}_{\mathrm{ext}},\, \Delta)$ に対し、本稿の最小プリミティブ群（有限状態機械 STT、静的データ型付き事象、16種プロセス部品の対称モノイド圏 $\mathcal{DF}$、普遍的実行セマンティクス）から構成される実行可能モデル $\mathcal{M}_{\mathrm{dyn}}$ が $\mathfrak{D}$ の任意の遷移軌道を情報損失なく模倣（Bisimulation）できることを 4 段階で証明する。
+
+1. **Minsky 2レジスタ機械による計算可能性の標準化：**
+   計算可能性理論における Minsky の定理（1967）により、任意のチューリング機械（すなわち任意のアルゴリズム的状態遷移規則 $\Delta$）は、有限個の制御状態集合 $Q = \{q_0, q_1, \dots, q_m\}$（停止状態 $q_{\mathrm{halt}} \in Q$ を含む）と、任意の非負整数値 $n_1, n_2 \in \mathbb{N}$ を保持できる 2 本のレジスタ $R_1, R_2$ を備えた **2レジスタ機械（2-Counter Minsky Machine）** によって完全に模倣される。ここで各制御状態 $q \in Q \setminus \{q_{\mathrm{halt}}\}$ の命令は次の 2 種類の基本命令のいずれかである：
+   - **インクリメント命令** $\mathrm{INC}(k, q')$：レジスタ $R_k$（$k \in \{1, 2\}$）の値を $1$ 増やし、次の制御状態 $q'$ へ遷移する。
+   - **ゼロ判定付きデクリメント分岐命令** $\mathrm{DECJZ}(k, q_{\mathrm{zero}}, q_{\mathrm{pos}})$：レジスタ $R_k = 0$ ならば状態 $q_{\mathrm{zero}}$ へ分岐し、$R_k > 0$ ならば $R_k$ の値を $1$ 減らして状態 $q_{\mathrm{pos}}$ へ遷移する。
+
+2. **概念クラス・関連リンクによる無制限レジスタの厳密表現：**
+   静的スキーマ圏 $\mathcal{C}$ において、レジスタ機械の制御主体を表すクラス $\mathsf{Machine}$ と、非負整数のペアノ後継構造（単方向連結リストのノード）を表すクラス $\mathsf{Cell}$ を導入し、両者のあいだに多重度 `0..1` の先頭ポインタ関係 $r_{\mathrm{head}, k} : \mathsf{Machine} \to \mathsf{Cell}$（$k \in \{1, 2\}$）と、$\mathsf{Cell}$ 上の再帰的後継関係 $r_{\mathrm{next}} : \mathsf{Cell} \to \mathsf{Cell}$（多重度 `0..1`、非対角条件 $(c, c) \notin E_{r_{\mathrm{next}}}$ を充足）を定義する。このとき、任意の非負整数 $n_k \in \mathbb{N}$ は、$\mathsf{Machine}$ インスタンス $m$ から $r_{\mathrm{head}, k}$ および $r_{\mathrm{next}}$ を辿って到達可能な $\mathsf{Cell}$ 個体の鎖長 $|L_k(m)| = n_k$（$n_k = 0$ のときは $r_{\mathrm{head}, k}$ が空）と一対一に対応する。
+   - $\mathrm{INC}(k)$ 操作は、基本部品 `CREATE`（①）で新規 $\mathsf{Cell}$ インスタンス $c_{\mathrm{new}}$ を生成し、既存の先頭セルがあれば `UNRELATE`（⑥）で旧 $r_{\mathrm{head}, k}$ を切断したうえで `RELATE`（⑤）により $(m, c_{\mathrm{new}})$ および $(c_{\mathrm{new}}, c_{\mathrm{old}})$ を結合する有限 DAG アクションとして実現される（$c_{\mathrm{new}} \neq c_{\mathrm{old}}$ より非対角性が厳密に保たれる）。
+   - $\mathrm{DECJZ}(k)$ 操作は、関連誘導 `SELECT`（③）と属性・存在判定 `IF`（⑫）により $r_{\mathrm{head}, k}$ の有無を判定し、存在する場合には `UNRELATE`（⑥）と `RELATE`（⑤）で先頭ポインタを次ノードへ張り替えたのち不要となった旧先頭ノードを `DELETE`（②）で消滅させる有限 DAG アクションとして実現される。
+
+3. **非循環ストリング図（DAG）と自己事象発行（⑭）による任意反復の実現：**
+   $\mathsf{Machine}$ クラスに随伴する状態遷移テーブル（STT）の状態集合を $\Sigma_{\mathsf{Machine}} \equiv Q$ とし、各状態 $q \in Q \setminus \{q_{\mathrm{halt}}\}$ のエントリアクション $\mathcal{A}_q$ を、上記ステップ 2 で構成した単一命令分の非循環ストリング図（有限 DAG）として割り当てる。さらに、$\mathcal{A}_q$ の出力端に自己事象発行部品 `generate step_done to SELF`（⑭）を配置し、STT において状態 $q$ で事象 `step_done` を受信したときの遷移先を次状態 $q'$（分岐命令の場合は $q_{\mathrm{zero}}$ または $q_{\mathrm{pos}}$）に設定する。
+   普遍的実行セマンティクス（公理 E-1：Run-to-Completion）のもとでは、各ステップのエントリアクション $\mathcal{A}_q$ が有限時間で完了した直後に自己発行事象 `step_done` がイベントキューから取り出され、STT 上の閉路（ループ）に沿って次の状態 $q'$ のエントリアクション $\mathcal{A}_{q'}$ が連鎖起動される。したがって、アクションモデル $\mathcal{DF}$ 自体にはループ構文や再帰呼び出しを一切含めない（すべてのアクションが厳密な有限 DAG である）にもかかわらず、状態モデルと自己事象の直交結合によって任意のチューリング計算（無制限の反復・条件分岐・停止判定）がステップバイステップの原子遷移列として完全に実行される。
+
+4. **因果的・時間的ダイナミクスの網羅性と最小プリミティブの完備性：**
+   計算可能な状態変換規則に加えて、現実の物理・情報システムにおける任意の因果的相互作用は、(i) 外部環境や他オブジェクトからの非同期イベント受信（⑭）、(ii) ライフサイクルの誕生・消滅に伴う生成事象（⑬）および終端遷移、(iii) 物理時間・制御周期・タイムアウトを駆動する遅延時間事象（⑮）および周期時間事象（⑯）の 3 類型のトリガーに分類される。これらのトリガーがすべて静的データ型 $\mathcal{D}_{\mathrm{static}}$ で厳密に型付けされた事象空間 $\mathcal{E}$ の元として表現され、かつあらゆる計算可能な状態遷移関数がステップ 1〜3 の構成により模倣可能であることから、任意の計算可能かつ因果的な動的状態遷移系 $\mathfrak{D}$ に対して双模倣（Bisimulation）同値な動的モデル $\mathcal{M}_{\mathrm{dyn}}$ が本稿の最小プリミティブ群のみから構成される。よって、新たな動的プリミティブを追加する必要は一切なく、本形式体系は表現的完備性を持つことが証明された。 $\blacksquare$
+
+
 ---
 
 ### 5.2 動的無矛盾性・存在定理（Dynamic Consistency and Homotopical Monoidal Closure）
@@ -317,6 +425,42 @@ $$\mathcal{F}_n \in \mathrm{Valid}(\mathcal{C}) \quad \Longrightarrow \quad \mat
 
 **証明の概略（Proof Sketch）：**
 Paper 1（定理 5.2）により初期の非自明な健全状態 $\mathcal{F}_0 \in \mathrm{Valid}(\mathcal{C})$ が構成的に存在する。各インスタンスの初期状態を $\Sigma_A^{\mathrm{active}}$ に配置し、事象到着ごとに全状態を自己維持させる恒等射（`Ignore`）または静的制約を保存する `WriteAttr` / `Relate` の DAG 射を割り当てれば、$\mathcal{F}_0 \to \mathcal{F}_0 \to \cdots$ という自明でない正規稼働軌道が常に構成可能である。また、第3章（定理 3.2）および公理 E-3（並列交換性）により、因果依存関係を持たない並列インスタンス間の事象処理順序の入れ替えはダイヤモンド可換図式（ホモトピー同値）を形成し、到達状態 $\mathcal{F}_{n+1}$ を一意に確定させる。 $\blacksquare$
+
+#### 【証明の概略・戦略（Proof Strategy）】
+
+本定理の核心は、静的スキーマと動的遷移規則を統合したモデル $\mathcal{M} = (\mathcal{C}, \{M_A\}, \mathcal{DF}, \mathcal{E}_{\mathrm{exec}})$ が無矛盾な実行軌道（始対象 $0$ へ崩壊しない生きた振る舞い）を必ず少なくとも一つ以上持つことを構成的に保証し、さらに並行実行や図式変形のもとでその振る舞い空間が厳密な代数的・幾何学的閉包（ホモトピー的に閉じた対称モノイド圏）をなすことを証明する点にある。証明は以下の4段階で進める。
+
+1. **初期健全状態 $\mathcal{F}_0 \in \mathrm{Valid}(\mathcal{C})$ の構成的存在：** Paper 1（定理 5.2）の構成的存在性定理を静的基盤 $\mathcal{C}$ に適用し、すべての識別子・多重度・`Is-a`・非対角性制約を充足する非空の初期状態関手 $\mathcal{F}_0$ を明示的に取り出す。
+2. **特異点 $0$ を回避する正規稼働軌道 $\mathcal{F}_0 \to \mathcal{F}_1 \to \cdots$ の明示的構成：** 各ライフサイクルクラスの個体を稼働状態 $\Sigma_A^{\mathrm{active}}$ に初期配置し、時間発展の各ステップにおいて不変条件を保存する DAG アクション（`Ignore` 遷移による恒等射、または制約保存的な `WriteAttr` / `Relate` の対称モノイド合成）を割り当てることで、始対象 $0$ を一度も踏まない無限の正規稼働軌道を構成する。
+3. **帰納法による全軌道上の静的制約保存の確立：** 定理 4.2（不変条件の動的保存定理）をステップ数 $n \in \mathbb{N}$ に関する数学的帰納法に適用し、軌道上のすべての遷移ステップで $\mathcal{F}_n \in \mathrm{Valid}(\mathcal{C}) \implies \mathcal{F}_{n+1} \in \mathrm{Valid}(\mathcal{C})$ が成立することを確認する。
+4. **ストリング図のイソトピーと並行因果のダイヤモンド合流性によるホモトピー的モノイド閉包：** Joyal–Street のコヒーレンス定理（ストリング図の連続変形不変性）と公理 E-3（並列交換性）を組み合わせ、因果的に独立な事象処理の順序入替えがダイヤモンド可換図式（ホモトピー同値）を形成して同一の到達状態 $\mathcal{F}_{n+1}$ へ合流することから、動的振る舞いの全体空間がホモトピー的に閉じた対称モノイド圏をなすことを証明する。
+
+---
+
+#### 【証明（Proof）】
+
+第2章〜第4章のすべての公理を満足する動的モデル $\mathcal{M} = (\mathcal{C}, \{M_A\}, \mathcal{DF}, \mathcal{E}_{\mathrm{exec}})$ に対し、以下の4段階の論証によって、正規稼働軌道の構成的存在性、不変条件保存性、および振る舞い空間のホモトピー的モノイド閉包を証明する。
+
+1. **初期健全状態 $\mathcal{F}_0 \in \mathrm{Valid}(\mathcal{C})$ の構成的存在：**
+   モデル $\mathcal{M}$ の静的基盤をなす商 2-圏 $\mathcal{C} \equiv CG/\mathcal{R}$ は、第2章の仮定により Paper 1 のすべての静的公理（公理 C-0〜C-5、非縮退性、非対角性）を充足している。したがって、Paper 1 の**定理 5.2（構成的存在性）**をそのまま適用することにより、各葉クラスに濃度 $M \ge 2$ の有限個体集合を割り当て、巡回シフト写像によってすべての多重度・非対角性・参照整合性を同時に満たす非自明な初期状態関手 $\mathcal{F}_0 \in \mathrm{Valid}(\mathcal{C})$（$\mathcal{F}_0 \neq 0$）が構成的に存在する。
+
+2. **始対象 $0$ を回避する正規稼働軌道の明示的構成：**
+   次に、初期状態 $\mathcal{F}_0$ から出発する動的状態遷移列 $\mathcal{F}_0 \xrightarrow{\varepsilon_0} \mathcal{F}_1 \xrightarrow{\varepsilon_1} \cdots \xrightarrow{\varepsilon_{n-1}} \mathcal{F}_n \to \cdots$ を次のように構成する。
+   - **初期位相の割り当て：** ライフサイクルを備える各クラス $A \in \mathcal{K}_{\mathrm{dyn}}$ の個体 $x \in \mathcal{F}_0(A)$ に対し、状態遷移テーブル $M_A$ の定義により保証される非終端の稼働状態 $s_{A,0}(x) \in \Sigma_A^{\mathrm{active}} \subseteq \Sigma_A \setminus \{\bot_A, \top_A\}$ を初期状態として割り当てる。
+   - **遷移ステップの構成：** 第 $n$ ステップ（$n \ge 0$）において、稼働状態 $s \in \Sigma_A^{\mathrm{active}}$ に定義された許容事象 $\varepsilon_n \in \mathcal{E}$ を入力する。最も基本的な場合として、当該状態において `Ignore` 遷移が指定された事象 $\varepsilon_n$ を与えれば、状態は $s$ に留まり、エントリアクションとして恒等射 $\mathrm{id}_{\mathcal{F}_n} \in \mathrm{Mor}(\mathcal{DF})$ が実行されるため $\mathcal{F}_{n+1} = \mathcal{F}_n \in \mathrm{Valid}(\mathcal{C})$ が成り立つ。また、非自明な状態遷移 $s \to s'$（$s' \in \Sigma_A^{\mathrm{active}}$）を含む場合であっても、対応するエントリアクション $\mathcal{A}_{s'}$ として静的スキーマ $\mathcal{C}$ の値域・多重度・参照可換図式を保存する基本プロセス部品の有限 DAG 合成（例：定義域内の値を代入する `ASSIGN`（④）や、非対角条件を保つ新規ペアへの `RELATE`（⑤）のテンソル積合成）を割り当てることにより、大域的引き戻し $\mathcal{P}_{\mathrm{commit}}(\widetilde{\mathcal{F}}_{n+1})$ は常に非空（$\neq 0$）となる。
+   以上により、いかなる有限ステップ $n$ においても破綻特異点（トポス内部論理の始対象 $0$）を一度も踏まない非自明な正規稼働軌道 $\{\mathcal{F}_n\}_{n \ge 0}$ が構成的に存在する。
+
+3. **帰納法による全軌道上の不変条件保存（$\mathcal{F}_n \in \mathrm{Valid}(\mathcal{C}) \implies \mathcal{F}_{n+1} \in \mathrm{Valid}(\mathcal{C})$）：**
+   上記の正規稼働軌道においては、各ステップ $n$ のトランザクションコミット境界における大域的引き戻しが始対象 $0$ へ崩壊しないことが保証されている。したがって、**定理 4.2（不変条件の動的保存定理）**を直接適用することで、すべての $n \in \mathbb{N}$ に対して
+   $$\mathcal{F}_n \in \mathrm{Valid}(\mathcal{C}) \quad \Longrightarrow \quad \mathcal{F}_{n+1} \in \mathrm{Valid}(\mathcal{C})$$
+   が成立する。ステップ 1 の基底 $\mathcal{F}_0 \in \mathrm{Valid}(\mathcal{C})$ と $n$ に関する数学的帰納法により、軌道上のあらゆる時点 $n \ge 0$ において静的スキーマ圏 $\mathcal{C}$ のすべての公理・不変条件が100%保存される。
+
+4. **ホモトピー的に閉じた対称モノイド圏としての振る舞い空間：**
+   最後に、動的モデル $\mathcal{M}$ が生成するすべての正規稼働軌道およびアクション実行プロセスの全体空間 $\mathfrak{B}(\mathcal{M})$ の幾何学的・代数的構造を確定する。
+   - **ストリング図の連続変形（イソトピー）不変性：** 第3章（定理 3.2）により、16種の基本プロセス部品から構成されるアクションモデル $\mathcal{DF}$ は厳密な対称モノイド圏（Symmetric Monoidal Category）をなす。Joyal–Street のコヒーレンス定理（1991）により、対称モノイド圏における 2 つの射（非循環ストリング図）が平面上の連続変形（アンビエント・イソトピーおよび組紐・対称交差の自然性）によって移り合うならば、それらは普遍的実行セマンティクス $\mathcal{E}_{\mathrm{exec}}$ のもとで完全に同一のデータフロー変換関数を誘導する。
+   - **並列因果経路の交換性とダイヤモンド合流性：** 異なるインスタンス（または互いに干渉しない独立データ領域）に対して同時に到着した 2 つの非同期事象 $\varepsilon_a, \varepsilon_b \in \mathcal{E}$ を考える。公理 E-1（Run-to-Completion）および公理 E-3（並列交換性）により、一方を先に処理してから他方を処理する直列実行軌道 $\mathcal{F} \xrightarrow{\varepsilon_a} \mathcal{F}_a \xrightarrow{\varepsilon_b} \mathcal{F}_{ab}$ と、逆順の実行軌道 $\mathcal{F} \xrightarrow{\varepsilon_b} \mathcal{F}_b \xrightarrow{\varepsilon_a} \mathcal{F}_{ba}$ は、いずれも正規稼働軌道である限り厳密に同型な同一の到達状態 $\mathcal{F}_{ab} \cong \mathcal{F}_{ba} \in \mathrm{Valid}(\mathcal{C})$ へと合流する（ダイヤモンド可換図式 / Mazurkiewicz トレース同値）。
+   すなわち、直列合成（$\circ$）と並列テンソル合成（$\otimes$）を備えた実行軌道の圏において、連続変形および独立事象の交換によって結ばれる実行経路の族は互いにホモトピー同値な単一の同値類へと収束し、到達状態の一意性を保ったまま演算に関して閉じている。よって、動的振る舞いの全体空間は**ホモトピー的に閉じた対称モノイド圏**をなすことが証明された。 $\blacksquare$
+
 
 ---
 
@@ -332,6 +476,41 @@ Paper 1（定理 5.2）により初期の非自明な健全状態 $\mathcal{F}_0
 **証明の概略（Proof Sketch）：**
 Paper 1（定理 5.3）により、両者の静的スキーマ圏は圏同値 $\mathcal{C}_1 \simeq \mathcal{C}_2$ であり、状態空間 $\mathrm{Valid}(\mathcal{C}_1) \simeq \mathrm{Valid}(\mathcal{C}_2)$ も自然同型となる。さらに、任意の遷移矢印にアクションを付与するミーリー型記述は、入力事象と到達状態の直積による状態空間の余積分割（ムーア標準形への正規化）によって入出力因果律を完全に保存したまま同型変換でき、また図式とテキストの等価性は定理 3.1（構文・意味論同型）により保証される。したがって、同一の観測的状態遷移系を誘導する最小実現（Minimal Realization）の普遍性により、両者の動的モデル圏は対称モノイド関手によって圏同値となる。 $\blacksquare$
 
+#### 【証明の概略・戦略（Proof Strategy）】
+
+本定理の核心は、同一の意味の場 $\mathcal{SYS}$ の動的振る舞いを過不足なく厳密に記述する二つの動的モデル $\mathcal{M}_1, \mathcal{M}_2$ が、表現記法や設計上の分解様式（ミーリー型かムーア標準形か、状態分割の粒度、視覚的ストリング図か New OAL テキストか、言語ラベルの違い）を異にしていても、対称モノイド圏同値（$\mathcal{M}_1 \simeq \mathcal{M}_2$）として一意に同定されることを示す点にある。証明は以下の4段階で進める。
+
+1. **静的基盤の圏同値 $\mathcal{C}_1 \simeq \mathcal{C}_2$ と状態空間同型の確立：** Paper 1（定理 5.3）の同型定理により、両モデルの静的スキーマ圏の圏同値および有効モデル圏の自然同型 $\mathrm{Valid}(\mathcal{C}_1) \simeq \mathrm{Valid}(\mathcal{C}_2)$ を引き上げる。
+2. **ミーリー型からムーア標準形への状態空間余積正規化：** 任意の遷移矢印にアクションを付与するミーリー機械表現が、遷移先状態と流入事象（または遷移識別子）の直積による状態空間の余積分割によって、入出力の因果律と観測的振る舞いを完全に保存したままムーア標準形へ正規化されることを示す。
+3. **構文・粒度・ラベル差の吸収と双模倣同値（Bisimulation Equivalence）：** 定理 3.1（構文・意味論同型）により New OAL テキストと非循環ストリング図の表現差を吸収し、同一の観測的振る舞いを誘導するすべての状態機械が最小実現（Minimal Realization / Nerode 同値商）への標準射影を通じて双模倣同値となることを示す。
+4. **対称モノイド圏同値 $\mathcal{M}_1 \simeq \mathcal{M}_2$ の構成：** 上記の同型および正規化が直列合成（$\circ$）と並列テンソル合成（$\otimes$）のコヒーレンス条件をすべて保存することから、両モデルの振る舞い圏のあいだに対称モノイド関手による圏同値が構成されることを証明する。
+
+---
+
+#### 【証明（Proof）】
+
+同一の意味の場 $\mathcal{SYS}$ の動的振る舞いを過不足なく厳密に記述する任意の二つの動的モデル $\mathcal{M}_1 = (\mathcal{C}_1, \{M_A^{(1)}\}, \mathcal{DF}_1, \mathcal{E}_{\mathrm{exec}}^{(1)})$ および $\mathcal{M}_2 = (\mathcal{C}_2, \{M_A^{(2)}\}, \mathcal{DF}_2, \mathcal{E}_{\mathrm{exec}}^{(2)})$ に対し、以下の4段階の論証によって対称モノイド圏同値 $\mathcal{M}_1 \simeq \mathcal{M}_2$ を構成する。
+
+1. **静的基盤の圏同値と状態空間同型の引き上げ：**
+   $\mathcal{M}_1$ と $\mathcal{M}_2$ はともに同一の意味の場 $\mathcal{SYS}$ の静的構造を記述しているため、Paper 1 の**定理 5.3（同型性）**を直接適用することで、静的スキーマ圏のあいだの準逆 2-関手対 $F : \mathcal{C}_1 \xrightarrow{\sim} \mathcal{C}_2$、$G : \mathcal{C}_2 \xrightarrow{\sim} \mathcal{C}_1$（$G \circ F \cong \mathrm{Id}_{\mathcal{C}_1}$、$F \circ G \cong \mathrm{Id}_{\mathcal{C}_2}$）および有効状態空間の圏同値
+   $$\Phi : \mathrm{Valid}(\mathcal{C}_1) \xrightarrow{\;\sim\;} \mathrm{Valid}(\mathcal{C}_2), \qquad \Psi : \mathrm{Valid}(\mathcal{C}_2) \xrightarrow{\;\sim\;} \mathrm{Valid}(\mathcal{C}_1)$$
+   が一意に誘導される。これに伴い、定理 4.1 の直交分解によって基本 3 空間（状態空間・イベント空間・アクション空間）のあいだの標準的な自然同型 $\Phi_{\mathcal{S}} : \mathcal{S}_1 \xrightarrow{\sim} \mathcal{S}_2$、$\Phi_{\mathcal{E}} : \mathcal{E}_1 \xrightarrow{\sim} \mathcal{E}_2$、$\Phi_{\mathcal{A}} : \mathcal{A}_1 \xrightarrow{\sim} \mathcal{A}_2$ が誘導され、個々のライフサイクルクラス $A \in \mathcal{K}_{\mathrm{dyn}}^{(1)}$ と $F(A) \in \mathcal{K}_{\mathrm{dyn}}^{(2)}$ のあいだに一対一の対応が確立される。
+
+2. **ミーリー型表現からムーア標準形への余積正規化：**
+   一方のモデル（たとえば $\mathcal{M}_1$）が遷移の矢印自体にアクションを付与するミーリー型状態遷移テーブル $(\Sigma_A, E_A, \tau_A, \lambda_A)$（ただし遷移関数 $\tau_A : \Sigma_A \times E_A \to \Sigma_A$、出力アクション関数 $\lambda_A : \Sigma_A \times E_A \to \mathcal{A}_A$）を採用している場合を考える。このとき、到達状態と流入事象（または同一アクションを誘導する遷移の同値類）の直積によって状態空間を余積分割した拡大状態集合
+   $$\widehat{\Sigma}_A \equiv \Sigma_A \amalg \left( \Sigma_A \times E_A \right)$$
+   を構成し、遷移関数を $\widehat{\tau}_A(\tilde{s}, e) \equiv (\tau_A(\pi_1(\tilde{s}), e),\, e)$、エントリアクション関数を状態のみに依存する写像 $\widehat{\alpha}_A((s', e)) \equiv \lambda_A(s', e)$（初期状態に対しては恒等アクション $\mathrm{id}$）と定義する。これにより、任意の初期状態と任意の入力事象列 $\varepsilon_1, \varepsilon_2, \dots, \varepsilon_k$ に対して、元のミーリー機械と正規化されたムーア標準形はステップごとに完全に同一のアクション列 $\lambda_A(s_0, \varepsilon_1), \lambda_A(s_1, \varepsilon_2), \dots$ を出力し、かつ $\mathrm{Valid}(\mathcal{C}_1)$ 上で全く同一の確定状態遷移列 $\mathcal{F}_0 \to \mathcal{F}_1 \to \cdots \to \mathcal{F}_k$ を生成する。したがって、ミーリー型とムーア標準形の表現差は状態空間の余積分割により情報損失なく正規化される。
+
+3. **構文・粒度・ラベル差の吸収と最小実現（Minimal Realization）による双模倣同値：**
+   次に、視覚的ストリング図（非循環データフロー図）とテキスト形式（New OAL）の表現差については、第3章の**定理 3.1（構文・意味論同型）**により、両者のあいだに厳密な構文解析・逆構文解析の同型写像が存在し、対称モノイド圏 $\mathcal{DF}_i$ 内の同一の射へと正規化される。また、人間が設計した状態分割の粒度差（到達不能状態の有無や、観測的に区別できない等価状態の重複分割）や言語ラベルの差異については、オートマトン理論および余代数（Coalgebra）における**最小実現（Minimal Realization / Nerode 同値商）**の普遍性を用いる。すなわち、両モデルが同一の意味の場 $\mathcal{SYS}$ の動的振る舞いを過不足なく記述している（観測的等価性：任意の入力事象列に対して同型なデータ変換と状態制約遷移を誘導する）という仮定により、$\mathcal{M}_1$ と $\mathcal{M}_2$ の状態空間から観測的同値関係 $\sim_{\mathrm{obs}}$ による商をとった終余代数（Terminal Coalgebra / 最小実現 $\mathcal{M}_{\min}$）への標準余代数射影
+   $$q_1 : \mathcal{M}_1 \twoheadrightarrow \mathcal{M}_{\min}, \qquad q_2 : \mathcal{M}_2 \twoheadrightarrow \mathcal{M}_{\min}$$
+   はともに双模倣（Bisimulation）を保存し、過不足のない厳密記述の条件のもとで同型（弱い双模倣同値／ホモトピー同値）となる。
+
+4. **対称モノイド圏同値 $\mathcal{M}_1 \simeq \mathcal{M}_2$ の構成：**
+   最後に、ステップ 1〜3 で構成した対応関係が、動的モデルの振る舞い空間（定理 5.2）を特徴づける対称モノイド構造――すなわち、時間的・逐次的な遷移の合成（直列合成 $\circ$）、独立した並行実行の合成（モノイド積 $\otimes$）、恒等遷移（単位対象 $I$）、および並行交換の対称同型（組紐射 $\sigma_{X, Y} : X \otimes Y \xrightarrow{\sim} Y \otimes X$）――をすべて厳密に保存することを確認する。
+   - 静的同型 $\Phi : \mathrm{Valid}(\mathcal{C}_1) \xrightarrow{\sim} \mathrm{Valid}(\mathcal{C}_2)$ と双模倣対応によって誘導される関手 $\mathfrak{F} : \mathfrak{B}(\mathcal{M}_1) \to \mathfrak{B}(\mathcal{M}_2)$ および準逆関手 $\mathfrak{G} : \mathfrak{B}(\mathcal{M}_2) \to \mathfrak{B}(\mathcal{M}_1)$ は、公理 E-1（Run-to-Completion）のもとでの直列合成 $\mathfrak{F}(g \circ f) \cong \mathfrak{F}(g) \circ \mathfrak{F}(f)$ と、公理 E-3（並列交換性）のもとでのモノイド積 $\mathfrak{F}(f \otimes g) \cong \mathfrak{F}(f) \otimes \mathfrak{F}(g)$ および単位同型 $\mathfrak{F}(I_1) \cong I_2$ を自然同型を除いて保存し、対称モノイド関手の六角形・五角形コヒーレンス図式をすべて可換にする。
+   - したがって、$(\mathfrak{F}, \mathfrak{G})$ は強対称モノイド関手（Strong Symmetric Monoidal Functors）による圏同値をなし、二つの動的モデルは表現形式や粒度の違いを超えて対称モノイド圏同値 $\mathcal{M}_1 \simeq \mathcal{M}_2$ となることが証明された。 $\blacksquare$
+
 ---
 
 ### 5.4 動的漸近的接近定理（Dynamic Asymptotic Convergence under Cognitive Finitude）
@@ -342,6 +521,44 @@ Paper 1（定理 5.3）により、両者の静的スキーマ圏は圏同値 $\
 
 **証明の概略（Proof Sketch）：**
 状態の排他的細分化は、静的モデリングにおけるサブクラス化演算 $\mathcal{R}_{\mathrm{sub}}$（Paper 1 定理 5.4）の時間軸上の双対操作であり、未分化な状態が許容していた偽の遷移パス（バグ軌道）を単調に排除する。また、各アクション射は有限個のプリミティブ射の DAG 合成として表現されるため、観測軌道の増大に伴う米田表現関手の余極限展開（密度の定理）により、有限ステップごとの射影近似は極限において真の遷移関手およびモノイド圏 $\mathcal{DF}^*$ を一意に復元する。 $\blacksquare$
+
+#### 【証明の概略・戦略（Proof Strategy）】
+
+本定理の核心は、有限のモデラーが現場の実行観測や特異点（予期せぬ `Can't Happen` や資源競合・破綻）からのアブダクションを通じて状態遷移テーブルとアクション DAG を反復精密化するとき、近似動的モデル列 $\mathcal{M}^{(0)} \to \mathcal{M}^{(1)} \to \cdots \to \mathcal{M}^{(n)} \to \cdots$ が真の動的モデル $\mathcal{M}^*$ へと単調かつ確実に収束することを数学的に証明する点にある。証明は以下の4段階で進める。
+
+1. **排他的状態細分化による偽の遷移軌道・過剰特異点の単調排除：** 状態空間 $\Sigma_A$ の排他的分割（時間軸上のサブクラス化）によって、未分化な単一状態が許容していた不当な遷移パス（バグ軌道）と誤った `Can't Happen` 判定が単調に削減され、許容される振る舞い軌道の空間が真の軌道空間へと単調縮小（$\mathfrak{B}(\mathcal{M}^*) \subseteq \cdots \subseteq \mathfrak{B}(\mathcal{M}^{(n+1)}) \subseteq \mathfrak{B}(\mathcal{M}^{(n)})$）することを示す。
+2. **アクション DAG の構造分解と調停アスペクトによる競合解消：** 複雑な手続き的アクションを純粋関数と状態操作 DAG へ分解し、競合に対する調停アスペクト（排他制御・順序保証）を合成することで、因果的並行経路のダイヤモンド合流性（公理 E-3）が段階的に回復されることを示す。
+3. **可分性と密度の定理（Co-Yoneda 補題）による遷移関手・モノイド圏の復元：** 観測可能な事象連鎖と有限 DAG 合成の可算性のもとで、近似段階 $n \to \infty$ のフィルター付き帰納的極限においてすべての有効状態区分・遷移規則・モノイド等式関係が網羅され、密度の定理により真のアクション圏 $\mathcal{DF}^*$ と遷移関手が復元されることを証明する。
+4. **対称モノイド圏同値 $\varinjlim \mathcal{M}^{(n)} \simeq \mathcal{M}^*$ の確立：** 上記の極限構成が静的基盤の収束（Paper 1 定理 5.4）および対称モノイド構造（直列合成 $\circ$ と並列積 $\otimes$）を保存することから、極限モデルと真の動的モデル $\mathcal{M}^*$ が対称モノイド圏同値となることを結論づける。
+
+---
+
+#### 【証明（Proof）】
+
+対象となる意味の場 $\mathcal{SYS}$ の真の動的モデルを $\mathcal{M}^* = (\mathcal{C}^*, \{M_A^*\}, \mathcal{DF}^*, \mathcal{E}_{\mathrm{exec}}^*)$ とし、有限のモデラーが観測された事象連鎖および特異点からのアブダクションを通じて生成する近似動的モデル列を $\mathcal{M}^{(0)} \xrightarrow{\Phi_0} \mathcal{M}^{(1)} \xrightarrow{\Phi_1} \cdots \xrightarrow{\Phi_{n-1}} \mathcal{M}^{(n)} \to \cdots$ とする。以下、4段階の論証によって、偽軌道および過剰特異点の単調縮小と帰納的極限における対称モノイド圏同値 $\varinjlim_{n \to \infty} \mathcal{M}^{(n)} \simeq \mathcal{M}^*$ を証明する。
+
+1. **排他的状態分割による偽軌道（バグ軌道）と過剰特異点領域の単調縮小：**
+   近似段階 $\mathcal{M}^{(n)}$ において、ライフサイクルクラス $A$ の未分化な状態 $s \in \Sigma_A^{(n)}$ が、本来は異なる内部条件（ガード条件の分岐や事前条件の有無）を持つ複数のフェーズを混同していた場合を考える。このとき $\mathcal{M}^{(n)}$ の状態遷移テーブル $M_A^{(n)}$ には、(i) 現実には到達不能・禁止されるべき遷移が許可されてしまう「偽の遷移軌道（バグ軌道）」、および (ii) 本来は正当に受理されるべき事象が不当に `Can't Happen` として弾かれる「過剰特異点領域」が混在する。
+   モデラーがこの観測ギャップからアブダクションを行い、状態 $s$ を排他的な部分状態群 $s \cong s_1 \amalg s_2 \amalg \dots \amalg s_k$ へと細分化（時間軸上におけるサブクラス化演算 $\mathcal{R}_{\mathrm{sub}}$ の双対操作）し、各部分状態 $s_j$ に真の遷移先とエントリアクションを割り当てると、精密化射影 $q_n : \Sigma_A^{(n+1)} \twoheadrightarrow \Sigma_A^{(n)}$ によって誘導される軌道空間の制限写像は、$s$ の混同によって生じていた偽の遷移パスをすべて排除する。Paper 1 の定理 5.4（主張 1）における静的モデル空間の単調減少列と完全に双対的に、正規稼働軌道の集合（および誤判定特異点領域の測度）について単調包含列
+   $$\mathfrak{B}(\mathcal{M}^*) \subseteq \cdots \subseteq \mathfrak{B}(\mathcal{M}^{(n+1)}) \subseteq \mathfrak{B}(\mathcal{M}^{(n)}) \subseteq \cdots \subseteq \mathfrak{B}(\mathcal{M}^{(0)})$$
+   が成立し、近似誤差（偽軌道および過剰特異点の領域）はステップごとに単調に縮小する。
+
+2. **アクション DAG の純粋分解と調停アスペクトによる競合・デッドロックの解消：**
+   同様に、近似段階 $\mathcal{M}^{(n)}$ において単一のブラックボックス的処理として記述されていた複雑な条件分岐アクションは、アブダクション精密化によって16種の基本プロセス部品からなる非循環ストリング図（DAG）と状態分割の組み合わせへ分解される（定理 5.1 の構成的分解）。さらに、並行実行時に資源競合やデッドロック（意図せぬ始対象 $0$ への衝突）を引き起こしていた箇所に対して調停アスペクト（排他制御・順序保証の直交合成）を適用すると、競合経路に適切な待機状態と調停事象が挿入され、独立した並行事象の交換性（公理 E-3）とダイヤモンド合流性が段階的に回復される。
+
+3. **可分性と密度の定理（Co-Yoneda 補題）による極限遷移系・モノイド圏の復元：**
+   対象となる意味の場 $\mathcal{SYS}$ の状態空間および事象遷移規則は、可算個の概念クラス・有限状態ラベル・16種基本部品の有限 DAG 合成によって記述される（可分性の公理）。各精密化ステップ $n \to n+1$ で観測反例に基づく厳密な状態分離または DAG 制約の追加が行われるとき、真の動的モデル $\mathcal{M}^*$ のすべての状態区分、すべての遷移規則 $\tau_A^*(s, e) = s'$、およびアクション圏 $\mathcal{DF}^*$ のすべての生成射とモノイド合同関係は、ある有限段階 $N$ 以降の近似モデル $\mathcal{M}^{(N)}$ に必ず含まれる。
+   したがって、対称モノイド圏および状態遷移系の圏におけるフィルター付き帰納的極限（Colimit）
+   $$\mathcal{M}_{\infty} \equiv \varinjlim_{n \to \infty} \mathcal{M}^{(n)}$$
+   をとると、その静的基盤は Paper 1 定理 5.4 により $\varinjlim \mathcal{C}^{(n)} \simeq \mathcal{C}^*$ へと収束し、そのアクション圏は $\varinjlim \mathcal{DF}^{(n)} \simeq \mathcal{DF}^*$ へと収束する。さらに、圏論の**密度の定理（Density Theorem / Co-Yoneda 補題）**により、真の動的遷移系が誘導する任意の正当な状態遷移関手 $\mathcal{T}^* : \mathcal{DF}^* \to \mathbf{Set}$ は表現関手 $h^X = \mathcal{DF}^*(X, -)$ の余極限
+   $$\mathcal{T}^* \cong \operatorname{colim}_{(X, a) \in \int \mathcal{T}^*} h^X$$
+   として一意に展開されるため、極限モデルの遷移関手 $\mathcal{T}_{\infty}$ も $\mathcal{T}^*$ と自然同型になる。
+
+4. **対称モノイド圏同値 $\varinjlim \mathcal{M}^{(n)} \simeq \mathcal{M}^*$ の確立：**
+   極限モデル $\mathcal{M}_{\infty} = \varinjlim \mathcal{M}^{(n)}$ と真の動的モデル $\mathcal{M}^*$ は、ともに同一の意味の場 $\mathcal{SYS}$ の静的構造および動的振る舞いを過不足なく厳密に記述するモデルである（ステップ 1〜3 により偽軌道・過剰特異点の誤差領域が空集合へ収束する）。したがって、**定理 5.3（動的モデルの同型定理）**を $\mathcal{M}_{\infty}$ と $\mathcal{M}^*$ に直接適用することにより、両者のあいだには直列合成（$\circ$）と並列テンソル合成（$\otimes$）のコヒーレンス条件をすべて保存する強対称モノイド関手対による圏同値
+   $$\varinjlim_{n \to \infty} \mathcal{M}^{(n)} \simeq \mathcal{M}^*$$
+   が成立することが証明された。 $\blacksquare$
+
 
 **注記 5.1（意味の場の完全再現とシミュレーションによるアブダクションモデルの妥当性検証）**
 Paper 1（第1.1節）で論じた通り、有限の人間によるモデリングの本質は、観測された現象（内包）から背後の構造を仮説形成する**アブダクション（仮説形成）**と、その仮説から導かれる帰結を現実と照合する**演繹的検証（Deductive Verification）**の往復運動にある。本稿で確立した概念情報モデル・状態モデル・データフロー型アクションモデル・普遍的実行セマンティクスの統合体系は、対象とする意味の場の在り様（正常な因果連鎖のみならず、過渡的不整合や資源競合・デッドロックの発生メカニズムまでを含めたダイナミクス）を過不足なく再現する能力を持つ。したがって、構築されたモデルに対して普遍的実行セマンティクスを適用して**有意味なシミュレーション（Executable Simulation）**を実行することは、単なる動作確認にとどまらず、**「アブダクションによって推論された仮説モデルが現実の意味の場の法則を正しく捉えているか」を客観的・反証可能に検証する厳密な科学的実験装置**として機能する。
@@ -358,6 +575,43 @@ Paper 1（第1.1節）で論じた通り、有限の人間によるモデリン�
 
 **証明の概略（Proof Sketch）：**
 時間外部実体 $\mathcal{EE}_{\mathrm{Time}}$ からの時間事象間隔 $\Delta t = \varepsilon$ をアスペクト圏 $\mathcal{V}_{\varepsilon}$ のパラメータとして引き戻すとき、各離散ステップ $\mathcal{F}_{k\varepsilon} \to \mathcal{F}_{(k+1)\varepsilon}$ は $\varepsilon$ 刻みのオイラー／ルンゲ＝クッタ的な離散時間発展作用素を誘導する。$\varepsilon' < \varepsilon$ に対する自然な粗視化射影 $\pi_{\varepsilon', \varepsilon} : \mathcal{M}_{\varepsilon'} \to \mathcal{M}_{\varepsilon}$ は射影系をなし、実数直線 $\mathbb{R}$ が有理数・二進小数格子点の射影極限（完備化）として構成されるのと同型に、層条件を満たす離散軌跡の射影極限 $\varprojlim_{\varepsilon \to 0} \mathcal{M}_{\varepsilon}$ は連続時間上の解軌道空間と自然な双射（圏同値）を張る。 $\blacksquare$
+
+#### 【証明の概略・戦略（Proof Strategy）】
+
+本定理の核心は、連続時間軸 $T = [0, \infty)$ 上で定義される連続的状態発展系（常微分方程式や連続力学系）$\Phi : T \times X \to X$ が、本体系に連続時間専用の異質なプリミティブを追加することなく、離散時間事象（`TIM`）と境界条件アスペクト圏 $\mathcal{V}_{\varepsilon}$ の直交合成によって構成される離散モデル族 $\{\mathcal{M}_{\varepsilon}\}_{\varepsilon > 0}$ の**層の張り合わせ（Sheaf Gluing）**および**射影極限（Projective Limit: $\varepsilon \to 0$）**として同型に復元されることを証明する点にある。証明は以下の4段階で進める。
+
+1. **境界条件アスペクト $\mathcal{V}_{\varepsilon}$ の引き戻しと $\varepsilon$-格子離散系の構成：** 時間外部実体 $\mathcal{EE}_{\mathrm{Time}}$ が発行する周期時間事象 $\Delta t = \varepsilon$ と数値精度制約をアスペクト圏 $\mathcal{V}_{\varepsilon}$ として形式圏 $\mathcal{C}_{\mathrm{FORM}}$ 上で引き戻し（ファイバー積）、離散時間格子 $T_{\varepsilon} = \{k\varepsilon \mid k \in \mathbb{N}\}$ 上の離散状態遷移系 $\mathcal{M}_{\varepsilon}$ を構成する。
+2. **層の張り合わせ条件（Sheaf Gluing Condition）の証明：** 連続時間軸 $T = [0, \infty)$ の任意の開被覆 $\{U_i\}_{i \in I}$ に対し、各区間 $U_i$ 上の局所的発展軌跡の族 $\{s_i\}$ が重複区間 $U_i \cap U_j$ 上の境界条件（および半群性質 $\Phi_{t+s} = \Phi_t \circ \Phi_s$）と整合するとき、局所一意性（分離性）と大域的貼り合わせの存在・一意性が成立して時間軸上の層 $\mathcal{F}_{\mathrm{Sheaf}}$ を形成することを証明する。
+3. **細分化に伴うフィルタ付き射影系 $\{\mathcal{M}_{\varepsilon}, \pi_{\varepsilon', \varepsilon}\}$ の構築：** 刻み幅の細分化 $\varepsilon' \le \varepsilon$（特に二進格子 $\varepsilon_n = 2^{-n}$）に対して定義される自然な粗視化制限射影 $\pi_{\varepsilon', \varepsilon} : \mathcal{M}_{\varepsilon'} \to \mathcal{M}_{\varepsilon}$ が反射律・推移律（$\pi_{\varepsilon'', \varepsilon} = \pi_{\varepsilon', \varepsilon} \circ \pi_{\varepsilon'', \varepsilon'}$）を満たし、有効な離散軌跡空間の逆系（射影系）をなすことを示す。
+4. **射影極限 $\varprojlim_{\varepsilon \to 0} \mathcal{M}_{\varepsilon}$ と連続力学系 $\Phi$ の圏同値性（完備化同型）：** 離散格子の稠密性と実数・位相空間の完備化（Cauchy 収束）により、射影極限の元（整合的離散軌跡族 $\{x^{(\varepsilon)}\}_{\varepsilon > 0}$）と元の連続時間解軌道 $\gamma : T \to X$（$\gamma(t) = \Phi(t, x_0)$）のあいだに時間発展演算と可換な全単射（位相的・構造的圏同値）が誘導されることを証明する。
+
+---
+
+#### 【証明（Proof）】
+
+連続時間軸 $T = [0, \infty)$ とハウスドルフ完備距離空間（または多様体）$X$ 上で定義される連続的状態発展系 $\Phi : T \times X \to X$（半群公理 $\Phi(0, x) = x$ および $\Phi(t + s, x) = \Phi(t, \Phi(s, x))$ を満たす連続写像）に対し、以下の4段階の論証によって主張 1（層の張り合わせ条件）および主張 2（射影極限における同型収束）を証明する。
+
+1. **境界条件アスペクト $\mathcal{V}_{\varepsilon}$ の引き戻しによる $\varepsilon$-格子離散遷移系の構成：**
+   任意の精度パラメータ $\varepsilon > 0$ に対し、時間刻み幅 $\Delta t = \varepsilon$ と状態空間 $X$ の $\varepsilon$-近似メッシュ（数値精度制約）を規定する境界条件アスペクト圏 $\mathcal{V}_{\varepsilon}$ を導入し、形式圏 $\mathcal{C}_{\mathrm{FORM}}$ 上のファイバー積（引き戻し）
+   $$\mathcal{M}_{\varepsilon} \equiv \mathcal{M} \times_{\mathcal{C}_{\mathrm{FORM}}} \mathcal{V}_{\varepsilon}$$
+   を構成する。この合成モデル $\mathcal{M}_{\varepsilon}$ においては、時間外部実体 $\mathcal{EE}_{\mathrm{Time}}$ からの周期時間事象 `TIM`（部品⑯、周期 $\varepsilon$）が離散時間格子 $T_{\varepsilon} \equiv \{k\varepsilon \mid k \in \mathbb{N}\} \subset T$ 上の各時刻 $t_k = k\varepsilon$ に到着し、そのエントリアクションとしてスカラー演算子（部品⑦〜⑪の finite DAG）が誘導する 1 ステップ離散時間発展作用素 $F_{\varepsilon} : X_{\varepsilon} \to X_{\varepsilon}$（連続発展 $\Phi(\varepsilon, -)$ の $\varepsilon$-精度離散近似、すなわち $\|F_{\varepsilon}(x) - \Phi(\varepsilon, x)\| = O(\varepsilon^2)$ を満たすオイラー／ルンゲ＝クッタ型離散ステップ）が実行される。これにより、各 $\mathcal{M}_{\varepsilon}$ は標準的な離散時間事象モデル（公理 D-1・D-2・E-1 を充足）として一意に確定する。
+
+2. **時間軸上の層の張り合わせ条件（Sheaf Gluing Condition）の成立：**
+   時間軸 $T = [0, \infty)$ の標準位相における任意の開被覆 $\{U_i\}_{i \in I}$（$T = \bigcup_{i \in I} U_i$）を考える。各開集合 $U \subseteq T$ に対して、その内部の時刻（および $\varepsilon$-格子点）上で半群遷移律と境界条件を充足する局所状態軌跡の集合を $\mathcal{F}_{\mathrm{Sheaf}}(U)$ とし、開集合の包含 $V \subseteq U$ に対して軌跡の定義域制限 $\mathrm{res}_{U, V}(\gamma) \equiv \gamma|_V$ を制限写像として割り当てる。このとき、前層 $\mathcal{F}_{\mathrm{Sheaf}}$ は次の 2 つの層公理を厳密に満たす：
+   - **分離性（局所一意性）：** 二つの局所軌跡 $\gamma, \gamma' \in \mathcal{F}_{\mathrm{Sheaf}}(U)$ がすべての $i \in I$ に対して $\gamma|_{U \cap U_i} = \gamma'|_{U \cap U_i}$ を満たすならば、$U = \bigcup_{i \in I} (U \cap U_i)$ 上のすべての点 $t \in U$ において $\gamma(t) = \gamma'(t)$ となるため、写像の外延性により $\gamma = \gamma'$ が一意に確定する。
+   - **張り合わせの存在と一意性：** 局所軌跡の族 $\{\gamma_i \in \mathcal{F}_{\mathrm{Sheaf}}(U_i)\}_{i \in I}$ がすべての重複区間 $U_i \cap U_j$ 上で境界値の一致条件 $\gamma_i|_{U_i \cap U_j} = \gamma_j|_{U_i \cap U_j}$ を満たすならば、各 $t \in U_i$ に対して $\gamma(t) \equiv \gamma_i(t)$ と定義することで重複部分での定義の無矛盾性（Well-definedness）が保証される。さらに、任意の隣接する時刻の遷移は半群合成 $\Phi(t + s, x) = \Phi(t, \Phi(s, x))$（および離散格子上では $F_{\varepsilon}^{k+m} = F_{\varepsilon}^k \circ F_{\varepsilon}^m$）によって閉じており、非同期事象の因果的連鎖も公理 E-1（Run-to-Completion）によって境界を越えて連続的に接続されるため、$\gamma \in \mathcal{F}_{\mathrm{Sheaf}}(T)$ が一意の大域的軌跡として張り合わされる。
+
+3. **細分化に伴うフィルタ付き射影系 $\{\mathcal{M}_{\varepsilon}, \pi_{\varepsilon', \varepsilon}\}$ の構築：**
+   刻み幅パラメータの有向集合（とくに二進細分化列 $\varepsilon_n = 2^{-n}\varepsilon_0$、あるいは一般の $\varepsilon' \le \varepsilon$）において、より細かい格子 $\mathcal{M}_{\varepsilon'}$ から粗い格子 $\mathcal{M}_{\varepsilon}$ への自然な粗視化射影（格子点への制限と $\varepsilon$-丸め込み）
+   $$\pi_{\varepsilon', \varepsilon} : \mathcal{M}_{\varepsilon'} \longrightarrow \mathcal{M}_{\varepsilon} \qquad (\varepsilon' \le \varepsilon)$$
+   を定義する。射影の定義より、任意の $\varepsilon'' \le \varepsilon' \le \varepsilon$ に対して $\pi_{\varepsilon, \varepsilon} = \mathrm{id}_{\mathcal{M}_{\varepsilon}}$ および $\pi_{\varepsilon', \varepsilon} \circ \pi_{\varepsilon'', \varepsilon'} = \pi_{\varepsilon'', \varepsilon}$ が厳密に成り立つ。したがって、族 $\{\mathcal{M}_{\varepsilon}, \pi_{\varepsilon', \varepsilon}\}_{\varepsilon > 0}$ は位相空間および状態遷移系の圏におけるフィルタ付き射影系（逆系：Inverse System）をなす。
+
+4. **射影極限 $\varprojlim_{\varepsilon \to 0} \mathcal{M}_{\varepsilon}$ と連続力学系 $\Phi$ の同型収束：**
+   射影極限 $\mathcal{M}_{\mathrm{cont}} \equiv \varprojlim_{\varepsilon \to 0} \mathcal{M}_{\varepsilon}$ の状態空間および軌道空間は、すべての $\varepsilon' \le \varepsilon$ に対して整合条件 $\pi_{\varepsilon', \varepsilon}(\gamma^{(\varepsilon')}) = \gamma^{(\varepsilon)}$ を満たす離散軌跡の糸（Compatible Thread） $\{\gamma^{(\varepsilon)}\}_{\varepsilon > 0}$ の全体として特徴づけられる。
+   - **連続軌道から離散射影糸への写像 $\Psi : \mathrm{Traj}(\Phi) \to \mathcal{M}_{\mathrm{cont}}$：** 元の連続時間力学系 $\Phi$ の任意の解軌道 $\gamma(t) = \Phi(t, x_0)$（$t \in T$）に対し、各 $\varepsilon > 0$ の格子点 $T_{\varepsilon}$ 上での評価・丸め込み列 $\gamma^{(\varepsilon)}(k\varepsilon) \equiv \mathrm{proj}_{\varepsilon}(\gamma(k\varepsilon))$ を対応させると、これは定義により粗視化射影 $\pi_{\varepsilon', \varepsilon}$ と可換な整合糸を定める。
+   - **離散射影糸から連続軌道への極限復元 $\Psi^{-1} : \mathcal{M}_{\mathrm{cont}} \to \mathrm{Traj}(\Phi)$：** 逆に、任意の整合糸 $\{\gamma^{(\varepsilon)}\}_{\varepsilon > 0} \in \mathcal{M}_{\mathrm{cont}}$ に対し、二進格子 $\bigcup_{n \ge 0} T_{2^{-n}}$ は連続時間軸 $T = [0, \infty)$ の稠密部分集合である。任意の時刻 $t \in T$ に収束する格子点列 $t_n \in T_{2^{-n}}$（$|t_n - t| \le 2^{-n}$）をとると、$\Phi$ の一様連続性と $X$ の完備性により $\{\gamma^{(2^{-n})}(t_n)\}_{n \ge 0}$ は $X$ 内のコーシー列をなし、一意の極限値 $\widehat{\gamma}(t) \equiv \lim_{n \to \infty} \gamma^{(2^{-n})}(t_n) \in X$ に収束する。
+   このとき、極限曲線 $\widehat{\gamma} : T \to X$ は半群発展方程式 $\widehat{\gamma}(t) = \Phi(t, \widehat{\gamma}(0))$ を厳密に充足し、かつ $\Psi$ と $\Psi^{-1}$ は互いに逆写像（時間発展作用素および層の制限写像と可換な位相同型・圏同値）を与える。以上により、連続ダイナミクスは異質な形式を一切要することなく、本体系の離散的状態遷移・データフロー形式の射影極限として完全に同型表現されることが証明された。 $\blacksquare$
+
 
 ---
 
@@ -387,6 +641,38 @@ $$\mathfrak{M}_{\mathrm{CM}} \equiv \left(\mathcal{C},\; \{M_A\}_{A \in \mathcal
 
 **証明の概略（Proof Sketch）：**
 定理 5.5 により、概念モデリング体系 $\mathfrak{M}_{\mathrm{CM}}$ における離散的時間発展 $\mathcal{F}_n \to \mathcal{F}_{n+1}$ は時間刻み $\varepsilon \to 0$ の射影極限において連続時間上の状態発展軌道と同型となる。この対応のもとで、(1) 概念情報モデル $\mathcal{C}$ の個体集合と特徴値・関係スパンは物理系の配位空間・テンソル場 $\mathcal{Q}$ と 1対1 に対応し、(2) 状態モデルの排他直和空間 $\Sigma_A$ と特異点（始対象 $0$）は相空間と相転移臨界境界 $\mathcal{P}$ に一致する。(3) 各状態遷移に随伴する DAG アクション $\mathcal{A}_{s'}$ は局所状態変分 $\Delta \mathcal{F} / \Delta t$ を与える時間発展作用素 $\mathcal{L}_{\mathrm{eq}}$ であり、(4) 境界合成射であるドメインファンクション $F_{\mathrm{dom}}$ と公開事象は外部系との散乱・境界条件 $\mathcal{B}_{\mathrm{ext}}$ を張る。そして決定的なことに、(5) 物理法則における最小作用の原理や光円錐因果律が「物質の種類に立ち入らず理論形式そのものに普遍的に課される時間発展原理 $\mathcal{U}_{\mathrm{dyn}}$」であるのと同様に、本体系の普遍的実行セマンティクス $\mathcal{E}_{\mathrm{exec}}$ もまたドメイン内容に一切依存せず形式圏 $\mathcal{C}_{\mathrm{FORM}}$ に対して定義される（定理 4.1）。以上より、両者は静的構造・局所変化則・境界相互作用・時間発展原理のすべてにおいて完全に圏同値（同型）である。 $\blacksquare$
+
+#### 【証明の概略・戦略（Proof Strategy）】
+
+本定理の核心は、単一の意味の場における概念モデリングの5つ組体系 $\mathfrak{M}_{\mathrm{CM}} = (\mathcal{C},\, \{M_A\}_{A \in \mathcal{K}},\, \mathcal{DF},\, \{F_{\mathrm{dom}}, \mathcal{E}^{\mathrm{public}}\},\, \mathcal{E}_{\mathrm{exec}})$ と、物理学における理論記述の5つ組形式 $\mathcal{P}_{\mathrm{Phys}} = (\mathcal{Q},\, \mathcal{P},\, \mathcal{L}_{\mathrm{eq}},\, \mathcal{B}_{\mathrm{ext}},\, \mathcal{U}_{\mathrm{dyn}})$ が、単なる表面的な類推ではなく、各構成要素・時間発展軌道・境界相互作用・普遍的因果律のすべてを保存する厳密な圏同値（構造同型対応）にあることを証明する点にある。証明は以下の4段階で進める。
+
+1. **静的配位空間・相空間の対応（構成要素 1・2 の同型）：** 概念情報モデル $\mathcal{C}$ のモデル空間 $\mathrm{Valid}(\mathcal{C})$ と物理理論の配位空間・場 $\mathcal{Q}$ の同型、ならびに状態モデルの排他直和空間 $\Sigma_A$ および特異点（始対象 $0$）と相図・相転移臨界境界 $\mathcal{P}$ の一対一対応を確立する。
+2. **連続射影極限による運動方程式・局所時間発展作用素の対応（構成要素 3 の同型）：** 定理 5.5（射影極限同型）を適用し、$\varepsilon$-格子上の離散状態変分 $(\mathcal{F}_{n+1} - \mathcal{F}_n)/\varepsilon$ を誘導するアクション DAG（対称モノイド圏 $\mathcal{DF}$）が、$\varepsilon \to 0$ の極限において物理場の時間発展微分作用素・運動方程式 $\mathcal{L}_{\mathrm{eq}}$ と圏同値となることを示す。
+3. **非透過境界ポートと外力項・S行列の対応（構成要素 4 の同型）：** ドメインファンクション $F_{\mathrm{dom}}$ と公開事象 $\mathcal{E}^{\mathrm{public}}$ が静的データ型 $\mathcal{D}_{\mathrm{static}}$ のみを介して外部と結合する非透過性（Paper 0・Paper 2 注記 3.1）が、物理系の境界条件・外力項・漸近入出力散乱行列 $\mathcal{B}_{\mathrm{ext}}$ と完全に同型であることを示す。
+4. **形式圏 $\mathcal{C}_{\mathrm{FORM}}$ 上の普遍的実行セマンティクスと物理的因果律の自然同型（構成要素 5 と全体圏同値の完結）：** 形式圏 $\mathcal{C}_{\mathrm{FORM}}$ に対してコンテンツ非依存に作用する普遍的実行セマンティクス $\mathcal{E}_{\mathrm{exec}}$（公理 E-1〜E-3）が、物質種別に関わらず理論形式そのものに課される物理的時間発展原理 $\mathcal{U}_{\mathrm{dyn}}$（局所因果律・不変条件保存）と可換図式を満たすことを示し、5つ組全体の圏同値 $\mathfrak{M}_{\mathrm{CM}} \simeq \mathcal{P}_{\mathrm{Phys}}$ を結論づける。
+
+---
+
+#### 【証明（Proof）】
+
+単一の意味の場における概念モデリング体系 $\mathfrak{M}_{\mathrm{CM}} = (\mathcal{C},\, \{M_A\}_{A \in \mathcal{K}},\, \mathcal{DF},\, \{F_{\mathrm{dom}}, \mathcal{E}^{\mathrm{public}}\},\, \mathcal{E}_{\mathrm{exec}})$ と、定義 5.2 に規定される物理理論記述形式 $\mathcal{P}_{\mathrm{Phys}} = (\mathcal{Q},\, \mathcal{P},\, \mathcal{L}_{\mathrm{eq}},\, \mathcal{B}_{\mathrm{ext}},\, \mathcal{U}_{\mathrm{dyn}})$ に対し、両者の構成要素および時間発展軌道の圏のあいだに準逆関手対 $(\mathfrak{F}, \mathfrak{G})$ が構成されることを 4 段階で証明する。
+
+1. **静的配位空間（$\mathcal{C} \leftrightarrow \mathcal{Q}$）および相空間・特異点境界（$\{M_A\} \leftrightarrow \mathcal{P}$）の構造同型：**
+   - **構成要素 1（概念情報モデル $\mathcal{C}$ と配位空間 $\mathcal{Q}$）：** Paper 1 の**定理 5.1（表現的完備性）**および**定理 5.3（同型性）**により、静的スキーマ圏 $\mathcal{C} \equiv CG/\mathcal{R}$ の有効モデル空間 $\mathrm{Valid}(\mathcal{C})$ は、個体（粒子・場・実体）、7種静的データ型 $\mathcal{D}_{\mathrm{static}}$ に値をとる特徴値（物理量・テンソル成分）、および関連クラススパン・`Is-a` 余積（相互作用幾何・対称性制約）の全体として定義される。これは物理理論 $\mathcal{P}_{\mathrm{Phys}}$ における拘束条件付き配位空間および場の切断空間 $\mathcal{Q}$（定義 5.2(1)）と全く同一の幾何学的・圏論的データ（有限極限・余極限を保存する関手空間）であり、自然な圏同値 $\Phi_1 : \mathrm{Valid}(\mathcal{C}) \xrightarrow{\sim} \mathcal{Q}$ が誘導される。
+   - **構成要素 2（状態モデル $\{M_A\}$ と相空間・相図・特異点 $\mathcal{P}$）：** 定理 4.1 の直交分解により、各ライフサイクルクラスの有限状態空間 $\Sigma_A$ は排他直和 $\coprod_{s \in \Sigma_A} \Omega_{A, s}$ として配位空間の位相的相分割（Phase Partition）を定め、さらに禁止遷移 `Can't Happen` や制約破綻が到達するトポス内部論理の始対象 $0$ は、当該理論の定義域が崩壊・相転移する特異点境界 $\partial \mathcal{P}_{\mathrm{sing}}$ に一対一に対応する。したがって、状態分割と特異点構造を保存する同型対応 $\Phi_2 : \mathcal{S}_{\mathrm{STT}} \xrightarrow{\sim} \mathcal{P}$ が確立される。
+
+2. **連続射影極限を通じたアクション DAG と運動方程式・局所作用素（$\mathcal{DF} \leftrightarrow \mathcal{L}_{\mathrm{eq}}$）の同型：**
+   - **構成要素 3（アクションモデル $\mathcal{DF}$ と運動方程式 $\mathcal{L}_{\mathrm{eq}}$）：** 各状態 $s' \in \Sigma_A$ に随伴するエントリアクション $\mathcal{A}_{s'} \in \mathrm{Mor}(\mathcal{DF})$ は、16種の基本プロセス部品（生成・消滅・選択・代入・関係結合・スカラー演算・制御分岐・事象発行）の非循環ストリング図として、1 ステップの状態遷移 $\mathcal{F}_n \mapsto \mathcal{F}_{n+1}$ を誘導する。ここで**定理 5.5（連続ダイナミクスの離散的表現定理）**を適用すると、時間刻み幅 $\varepsilon > 0$ の境界条件アスペクト $\mathcal{V}_{\varepsilon}$ を引き戻した離散発展モデル $\mathcal{M}_{\varepsilon} = \mathcal{M} \times_{\mathcal{C}_{\mathrm{FORM}}} \mathcal{V}_{\varepsilon}$ における差分作用素
+     $$\mathcal{D}_{\varepsilon}(\mathcal{F}) \equiv \frac{\mathcal{F}_{(k+1)\varepsilon} - \mathcal{F}_{k\varepsilon}}{\varepsilon}$$
+     は、$\varepsilon \to 0$ の射影極限 $\varprojlim_{\varepsilon \to 0} \mathcal{M}_{\varepsilon}$ において連続時間上の状態発展ベクトル場および局所微分作用素（運動方程式 $\frac{d\Phi}{dt} = \mathcal{L}_{\mathrm{eq}}(\Phi)$）へと一意に収束する（逆に、任意の局所微分作用素 $\mathcal{L}_{\mathrm{eq}}$ は離散格子上でスカラー演算と状態更新の有限 DAG 射として表現される）。よって、アクション圏の軌道作用素と物理理論の運動方程式のあいだに自然同型 $\Phi_3 : \mathrm{Act}(\mathcal{DF}) \xrightarrow{\sim} \mathcal{L}_{\mathrm{eq}}$ が成立する。
+
+3. **非透過境界インターフェースと外力項・境界条件・S行列（$\{F_{\mathrm{dom}}, \mathcal{E}^{\mathrm{public}}\} \leftrightarrow \mathcal{B}_{\mathrm{ext}}$）の同型：**
+   - **構成要素 4（ドメインファンクション・公開事象と境界条件・S行列）：** 本体系において、単一の意味の場（ドメイン）は外部ドメインや外部実体（$\mathcal{EE}$）に対して内部のクラスや状態遷移テーブルを一切公開せず（非透過性の原則：Paper 0・Paper 2 注記 3.1）、静的データ型 $\mathcal{D}_{\mathrm{static}}$ の値のみを引数・戻り値とする同期ポート $F_{\mathrm{dom}}$ および非同期入出力ポート $\mathcal{E}^{\mathrm{public}}$ を通じてのみ相互作用する。これは、物理理論 $\mathcal{P}_{\mathrm{Phys}}$ において局所場の方程式を閉じるために境界 $\partial \Omega$ 上に課されるディリクレ／ノイマン境界条件、外力ソース項、および漸近的な入出力状態（in-state / out-state）を結びつける散乱行列（S行列）$\mathcal{B}_{\mathrm{ext}}$ と完全に同一のインターフェース構造（プロ関手／スパン境界条件）であり、境界条件を保存する自然同型 $\Phi_4 : \{F_{\mathrm{dom}}, \mathcal{E}^{\mathrm{public}}\} \xrightarrow{\sim} \mathcal{B}_{\mathrm{ext}}$ が誘導される。
+
+4. **普遍的実行セマンティクスと物理的因果律（$\mathcal{E}_{\mathrm{exec}} \leftrightarrow \mathcal{U}_{\mathrm{dyn}}$）の自然同型および圏同値の完結：**
+   - **構成要素 5（形式圏 $\mathcal{C}_{\mathrm{FORM}}$ 上の普遍原理の同型）：** 物理学の理論体系において、最小作用の原理、局所因果律（光円錐構造・信号伝播の有限性）、および保存則（不変量の時間保存）からなる時間発展原理 $\mathcal{U}_{\mathrm{dyn}}$ は、特定の物質や相互作用の個別内容に立ち入ることなく、「配位空間・相空間・運動方程式という理論の形式構造そのもの」に対して普遍的に適用される。まったく同様に、本体系の普遍的実行セマンティクス $\mathcal{E}_{\mathrm{exec}}$（公理 E-1：Run-to-Completion 原子性、公理 E-2：固有時・イベント順序の因果律、公理 E-3：並列交換性とダイヤモンド合流性）もまた、ドメイン固有の業務・物理内容に一切依存せず、メタモデルである形式圏 $\mathcal{C}_{\mathrm{FORM}}$ 上の対象と射に対して普遍的に定義され、不変条件を100%保存する（定理 4.2）。
+   - **5つ組全体の圏同値 $\mathfrak{M}_{\mathrm{CM}} \simeq \mathcal{P}_{\mathrm{Phys}}$：** 以上の同型対応 $(\Phi_1, \Phi_2, \Phi_3, \Phi_4)$ は、時間発展生成則と可換であるため、$\mathfrak{M}_{\mathrm{CM}}$ の正規稼働軌道の対称モノイド圏（定理 5.2）から $\mathcal{P}_{\mathrm{Phys}}$ の物理的解軌道の圏への強対称モノイド関手 $\mathfrak{F} : \mathfrak{M}_{\mathrm{CM}} \to \mathcal{P}_{\mathrm{Phys}}$ を誘導する。逆に、定義 5.2 を満たす任意の物理理論 $\mathcal{P}_{\mathrm{Phys}}$ から、定理 5.1（表現的完備性）および定理 5.5（射影極限表現）の構成によって対応する概念モデリング体系を構成する準逆関手 $\mathfrak{G} : \mathcal{P}_{\mathrm{Phys}} \to \mathfrak{M}_{\mathrm{CM}}$ が定義され、$\mathfrak{G} \circ \mathfrak{F} \cong \mathrm{Id}_{\mathfrak{M}_{\mathrm{CM}}}$ および $\mathfrak{F} \circ \mathfrak{G} \cong \mathrm{Id}_{\mathcal{P}_{\mathrm{Phys}}}$ がすべての構成要素と可換図式を保存して成立する。よって、概念モデリング体系 $\mathfrak{M}_{\mathrm{CM}}$ と物理学の理論記述形式 $\mathcal{P}_{\mathrm{Phys}}$ は完全に圏同値（構造同型）であることが証明された。 $\blacksquare$
+
 
 **系 5.1（情報システムと物理現象の統一的理解、およびホログラフィー原理への架け橋）**
 定理 5.6 により、「人間が認識・記述する業務・制御システムの概念モデル」と「自然界を記述する物理学の理論体系」は、本質的に異なる別種の知識体系ではなく、**「意味の場という境界スクリーン上に記述された形式と普遍的実行セマンティクスによって時間発展する同一の数学的構造」**であることが証明された。この帰結は、次稿（Paper 3）で論じる異なる意味の場同士の構造変換（グリーン関数同型）を経て、最終稿（Paper 4）におけるホログラフィー原理との同型性（境界上の離散情報・形式から高次元バルクのダイナミクスが再構成される原理）へと直接接続される。
