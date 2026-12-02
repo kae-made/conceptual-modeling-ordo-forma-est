@@ -1,0 +1,6 @@
+import OrdoFormaEst.Paper4.Basic
+import OrdoFormaEst.Paper4.Theorem2_1_AutonomousUnfolding
+import OrdoFormaEst.Paper4.Theorem3_1_HolographicIsomorphism
+import OrdoFormaEst.Paper4.Theorem4_1_MechanismOfEmergence
+import OrdoFormaEst.Paper4.Theorem4_2_NoHomunculus
+import OrdoFormaEst.Paper4.Theorem5_1_OntologicalNecessity
