@@ -10,10 +10,10 @@
 \usepackage{mathtools}
 \usepackage{tikz-cd}
 \usepackage{enumitem}
-\usepackage{hyperref}
 
 \theoremstyle{definition}
 \newtheorem{definition}{Definition}[section]
+\newtheorem{remark}[definition]{Remark}
 
 \theoremstyle{plain}
 \newtheorem{proposition}[definition]{Proposition}
@@ -21,10 +21,12 @@
 
 \renewcommand{\qedsymbol}{$\blacksquare$}
 
+\usepackage{hyperref}
+
 \title{\textbf{Relation-Based Ontology and a Category-Theoretic Formalization of Fields of Sense:} \\
 \large Structural Collapse via Linguistic Polysemy and Phenomena as the Intension of a Universe}
 
-\author{Hiroshi Ota\thanks{Homepage: \url{https://www.kae-made.jp}, Research Notes: \url{https://note.com/kae_made}} \\
+\author{Hiroshi Ota\thanks{Homepage: \url{https://www.kae-made.jp}, Research Notes: \url{https://note.com/kae_made/membership}} \\
 \small Knowledge \& Experience / Independent Researcher \\
 \small \texttt{master@kae-made.jp}}
 
@@ -35,7 +37,8 @@
 \maketitle
 
 \begin{abstract}
-Traditional philosophy of language and general modeling methodologies have predominantly adopted an object-based perspective, treating objects (``things'') as foundational and relations as secondary attributes attached between them. However, within this object-based framework, it is fundamentally impossible to explain how the inherent ``polysemy'' of everyday language causes semantic networks to become intricately entangled, leading to the trivialization and collapse of structure. In this paper, starting from a category of existents (objects) and semantic links, I demonstrate that its dual perspective---a span structure in which relations (links) themselves serve as the primary subjects of reality---constitutes the essence of meaningful existence. Furthermore, I formalize the mechanism by which the polysemy of a word-labeling functor causes distinct semantic links to degenerate into morphisms isomorphic to identity morphisms, resulting in the collapse of meaning. To avoid this collapse, human cognition partitions the world using predefined conceptual yardsticks (schema categories), constructing a ``Universe'' composed of instance categories (fields of sense) governed by schemas and ``bridges'' that specify correspondences between these fields. Finally, I demonstrate that what we ordinarily call ``phenomena'' or ``observation'' manifests as the ``intension'' of this Universe, and prove that it is in principle impossible to uniquely invert or reconstruct the global structure of the original Universe solely from observed intensions.
+Traditional philosophy of language and general modeling methodologies have predominantly adopted an object-based perspective, treating objects (``things'') as foundational and relations as secondary attributes attached between them. However, within this object-based framework, it is fundamentally impossible to explain how the inherent ``polysemy'' of everyday language causes semantic networks to become intricately entangled, leading to the trivialization and collapse of structure. In this paper, starting from a category of existents (objects) and semantic links, I demonstrate that its dual perspective---a span structure in which relations (links) themselves serve as the primary subjects of reality---constitutes the essence of meaningful existence. Furthermore, I formalize the mechanism by which the polysemy of a word-labeling functor causes distinct semantic links to fold into self-loops and degenerate into identity morphisms, resulting in the collapse of meaning.
+ To avoid this collapse, human cognition partitions the world using predefined conceptual yardsticks (schema categories), constructing a ``Universe'' composed of instance categories (fields of sense) governed by schemas and ``bridges'' that specify correspondences between these fields. Finally, I demonstrate that what we ordinarily call ``phenomena'' or ``observation'' manifests as the ``intension'' of this Universe, and prove that it is in principle impossible to uniquely invert or reconstruct the global structure of the original Universe solely from observed intensions.
 \end{abstract}
 \section{Introduction}
 
@@ -86,7 +89,7 @@ with $R$ at its apex, carrying objects to its left and right. Simultaneously, fr
 What is observed in $\mathcal{C}_{\mathrm{inst}}$ as ``a bidirectional link between objects $A$ and $B$'' is merely a projection of this essential span structure viewed from the perspective of its endpoint objects.
 
 \begin{proposition}[Non-Triviality Condition for Meaning]
-A semantic link $R$ is meaningful if and only if $R$ does not degenerate into a trivial point isomorphic to its own identity morphism $\mathrm{id}_{R}$, but instead preserves distinct roles (difference) through its left and right projections $p_1$ and $p_2$.
+A semantic link $R$ is meaningful if and only if $R$ does not degenerate into a trivial point identical to its own identity morphism $\mathrm{id}_{R}$, but instead preserves distinct roles (difference) through its left and right projections $p_1$ and $p_2$.
 \end{proposition}
 
 If a link loses its pair of non-trivial left and right projections and becomes indistinguishable from a single closed point, $R$ reduces merely to $\mathrm{id}_{R}$, thereby losing its meaning as a relation.
@@ -123,8 +126,37 @@ Consider a functor $L: \mathcal{E} \to \mathcal{W}$ from a category $\mathcal{E}
 For instance, the single label ``bridge'' is applied both to a physical structure (a relation connecting a river and its banks) and to a metaphorical mediation (a relation connecting people). Attempting to describe the world on a single network through such a polysemous labeling functor $L$ results in a complex, cobweb-like entanglement.
 
 \begin{theorem}[Degeneration into Identity Morphisms and Collapse of Meaning via Polysemy]
-When existents from different contexts are folded (quotiented) into the same label $w$ by a polysemous labeling functor $L$, the endpoints of a semantic link $R$ that originally connected distinct targets become identified, forming a self-loop. Furthermore, as contextual differences are lost, the morphism degenerates into a morphism isomorphic to the identity morphism $\mathrm{id}_{w}$ of label $w$, violating the non-triviality condition of Proposition 2.3 and causing the collapse of meaning.
+When distinct contextual objects $A \neq B$ are mapped to the same label $w$ by a polysemous labeling functor $L: \mathcal{E} \to \mathcal{W}$, a semantic link $R: A \to B$ between them folds into a self-loop on $w$, and its relational span collapses onto the diagonal. Furthermore, once contextual distinctions are erased, the morphism strictly degenerates into the identity morphism $\mathrm{id}_{w}$ of label $w$, violating the non-triviality condition of Proposition 2.3 and causing the collapse of meaning.
 \end{theorem}
+
+\paragraph{Proof Strategy.}
+The core of this proof lies in showing that when objects from distinct contexts are superimposed onto a single label $w$, the source and target of any relational arrow between them collapse onto $w$, forming a self-loop. Once contextual differentiation is quotiented out, this self-loop becomes indistinguishable from the uninformative identity morphism $\mathrm{id}_w$ (``$w$ is $w$''), thereby destroying the non-trivial difference required for meaning to exist.
+
+\begin{proof}
+Let $L: \mathcal{E} \to \mathcal{W}$ be a labeling functor from the category of existents $\mathcal{E}$ to the category of lexical labels $\mathcal{W}$. I prove the degeneration into the identity morphism and the collapse of meaning in four steps:
+\begin{enumerate}
+    \item \textbf{Object Identification via Polysemous Labeling:}
+    That the functor $L$ is polysemous means there exist at least two distinct objects $A, B \in \mathrm{Ob}(\mathcal{E})$ ($A \neq B$), carrying different contextual roles in $\mathcal{E}$, that are assigned the exact same lexical label $w \in \mathrm{Ob}(\mathcal{W})$:
+    \begin{equation*}
+    L(A) = L(B) = w \qquad (A \neq B).
+    \end{equation*}
+
+    \item \textbf{Folding of Semantic Links into Self-Loops and Diagonal Collapse of Spans:}
+    \begin{itemize}
+        \item \textbf{Folding as a Morphism:} Applying the functor $L$ to a non-trivial semantic link $R : A \to B$ in $\mathcal{E}$ forces both its domain and codomain to coincide at $w$, inducing an endomorphism (self-loop) $L(R) : w \to w$ on the single object $w$.
+        \item \textbf{Diagonal Collapse as a Span:} Simultaneously, in the span representation $A \xleftarrow{p_1} R \xrightarrow{p_2} B$ of Definition 2.2, mapping both endpoints to the label $w$ causes the left and right projections to coincide everywhere, collapsing the span onto the diagonal of $w \times w$ and violating the requirement that a span project onto distinct left and right roles.
+    \end{itemize}
+
+    \item \textbf{Strict Degeneration into the Identity Morphism $\mathrm{id}_w$ via Loss of Contextual Distinction:}
+    What originally distinguished $A$ from $B$ and gave the link $R : A \to B$ non-trivial semantic content were the contextual constraints and distinguishing feature values associated with $A$ and $B$. When $A$ and $B$ are folded into the single label $w$ (via quotienting by the kernel equivalence of $L$), the contextual distinctions separating morphisms on $w$ are erased, collapsing the endomorphism set $\mathrm{Hom}(w, w)$ into a singleton (subsingleton). Since every object in a category possesses an identity morphism $\mathrm{id}_w : w \to w$, the folded self-loop strictly coincides with the identity morphism:
+    \begin{equation*}
+    L(R) = \mathrm{id}_w.
+    \end{equation*}
+
+    \item \textbf{Violation of Proposition 2.3 and Semantic Collapse:}
+    Proposition 2.3 requires, as a necessary condition for a semantic link to carry meaning, that it does not degenerate into the identity morphism $\mathrm{id}_w$ (non-triviality). Because Step 3 yields $L(R) = \mathrm{id}_w$, this non-triviality condition is directly violated. Consequently, the structural difference (information content) carried by the relation vanishes, and the structure of the semantic field collapses.
+\end{enumerate}
+\end{proof}
 
 Thus, in a single network model that uncritically permits linguistic polysemy, all semantic links eventually collapse into trivial identity morphisms, rendering an accurate description of phenomena impossible.
 
@@ -138,7 +170,7 @@ A_2 & R_2 \arrow[l, swap, "q_1"] \arrow[r, "q_2"] \arrow[ddll, dashed, swap, "L"
 \textbf{Labels ($\mathcal{W}$):} &
 & w \arrow[loop right, "\mathrm{id}_w \text{ (Degenerated)}"] & & &
 \end{tikzcd}
-\caption{Collapse of meaning via linguistic polysemy (Theorem 3.2). Distinct span structures $R_1$ and $R_2$ in $\mathcal{E}$ are folded into the fiber $L^{-1}(w)$ over a single polysemous label $w \in \mathcal{W}$, degenerating into a trivial self-loop isomorphic to $\mathrm{id}_w$.}
+\caption{Collapse of meaning via linguistic polysemy (Theorem 3.2). Distinct span structures $R_1$ and $R_2$ in $\mathcal{E}$ are folded into the fiber $L^{-1}(w)$ over a single polysemous label $w \in \mathcal{W}$, degenerating into a trivial self-loop identical to $\mathrm{id}_w$.}
 \label{fig:polysemy_collapse}
 \end{figure}
 
@@ -177,11 +209,15 @@ Of paramount importance here is that \textbf{the targets correlated by a bridge 
 
 I then define the \textbf{Universe} $\mathcal{U}$ as the global structure integrating all schema categories $\{\mathcal{S}_i\}$, their corresponding fields of sense (instance categories) $\{\mathcal{I}_i\}$, and the bridges $\{\mathcal{B}_{ij}\}$ connecting only objects and feature values. This Universe $\mathcal{U}$ is the objective ``form of existence'' that holds prior to the presence of any observer.
 
+\begin{remark}[Set-Theoretic Size and Parallel Treatment of Grothendieck Universes]
+Throughout this series (Papers 0--4), we deal not only with collections of objects and morphisms within individual fields of sense, but also with collections of juxtaposed fields of sense and relationships in which the entire structure of one field of sense is placed into correspondence as an individual within another parallel field of sense (such as the category of form and aspectual fields of sense formalized in Papers 2--4). To avoid set-theoretic size collisions arising from such constructions, the treatment of sizes in this paper and throughout the series follows the hierarchy of Grothendieck universes and Levy's size-control framework (see Asashiba \cite{asashiba2022}, Chapter 1). Moreover, the axiom that every Grothendieck universe $\mathcal{U}_n$ belongs to a larger universe $\mathcal{U}_{n+1}$---meaning there exists no ``largest universal set'' containing all universes---is in complete set-theoretic harmony with our ontological thesis that no privileged external formal space governs all fields of sense from above.
+\end{remark}
+
 \begin{figure}[htbp]
 \centering
-\begin{tikzcd}[column sep=large, row sep=large]
-& \mathcal{B}_{ij} \arrow[dl, swap, "\text{Objects \& Features only}"] \arrow[dr, "\text{Objects \& Features only}"] & \\
-\mathcal{I}_i \text{ (Field of Sense } i\text{)} \arrow[rr, dashed, no head, "\text{Semantic links } R \text{ closed inside}"'] & & \mathcal{I}_j \text{ (Field of Sense } j\text{)} \\
+\begin{tikzcd}[column sep=4.5em, row sep=large]
+& \mathcal{B}_{ij} \arrow[dl, swap, "\text{\footnotesize Objects \& Features only}"] \arrow[dr, "\text{\footnotesize Objects \& Features only}"] & \\
+\mathcal{I}_i \text{ (Field of Sense } i\text{)} \arrow[rr, dashed, no head, "\text{\footnotesize Semantic links } R \text{ closed inside}"'] & & \mathcal{I}_j \text{ (Field of Sense } j\text{)} \\
 \mathcal{S}_i \text{ (Schema } i\text{)} \arrow[u, "I_i"] & & \mathcal{S}_j \text{ (Schema } j\text{)} \arrow[u, swap, "I_j"]
 \end{tikzcd}
 \caption{Architecture of the Universe $\mathcal{U}$ (Definition 4.2). Distinct fields of sense $\mathcal{I}_i$ and $\mathcal{I}_j$ are governed by their respective schemas $\mathcal{S}_i$ and $\mathcal{S}_j$ via instance functors $I_i, I_j$. While semantic links $R$ remain strictly closed within each field, cross-field correspondences are mediated by a bridge span $\mathcal{I}_i \leftarrow \mathcal{B}_{ij} \rightarrow \mathcal{I}_j$ restricted exclusively to objects and feature values.}
@@ -192,46 +228,52 @@ I then define the \textbf{Universe} $\mathcal{U}$ as the global structure integr
 % --- Section 5 ---
 \section{Conclusion: Phenomena as the Intension of the Universe and Non-Invertibility}
 
-From the foregoing formalization, the relationship between reality and cognition is concluded as follows:
+From the formulation established above, the relationship between reality and cognition is concluded as follows. Inasmuch as meaningful existents reside as meaningful entities within their respective semantic fields and are correlated via bridges to constitute reality (the Universe), human cognition and thought---operating upon that very same architecture---possess a structure that coincides with it mathematically.
+
+Here, let $\mathfrak{U}$ denote the category of all admissible Universe configurations $\mathcal{U} = (\{\mathcal{S}_i\}_{i \in I}, \{\mathcal{I}_i\}_{i \in I}, \{\mathcal{B}_{ij}\})$. Furthermore, let $\mathcal{O}_{\mathrm{bdy}}$ represent the sensory and cognitive boundary (observational interface) of an observing subject, and define the \textbf{observational projection functor} $\Pi_{\mathrm{obs}} : \mathfrak{U} \to \mathfrak{P}$ (where $\mathfrak{P}$ is the space of observable phenomena) as the functor that extracts only the local observational data bridge-connected to $\mathcal{O}_{\mathrm{bdy}}$ while forgetting internal schema partitions and unobserved structures.
 
 \begin{proposition}[Form of Reality and Phenomena as ``Intension'']
-Reality in this world consists of inhabitants of the Universe $\mathcal{U}$, formed by a collection of schema-governed fields of sense and the bridges between them. Furthermore, what we ordinarily call ``phenomena'' or ``observation'' is nothing other than the \textbf{Intension} of this Universe $\mathcal{U}$---a bundle of cognition folded within $\mathcal{U}$ and carved out through the filter of specific schemas and contexts.
+Reality in this world is the global structure of the Universe $\mathcal{U} \in \mathfrak{U}$. Furthermore, what we ordinarily call ``phenomena'' or ``observations'' are nothing other than the \textbf{intension} $P = \Pi_{\mathrm{obs}}(\mathcal{U}) \in \mathfrak{P}$ of the Universe, carved out by applying the observational projection functor $\Pi_{\mathrm{obs}} : \mathfrak{U} \to \mathfrak{P}$ to $\mathcal{U}$.
 \end{proposition}
 
-Finally, I prove the most critical consequence derived from this structure: non-invertibility.
+Finally, I prove the most significant consequence derived from this structure: the impossibility of inverse reconstruction.
 
-\begin{theorem}[Non-Invertibility from Observation]
-Solely from the data of observed phenomena (the intension of the Universe), it is impossible to uniquely invert or reconstruct the global structure of the original Universe $\mathcal{U}$ (i.e., which combination of schema categories $\mathcal{S}_{i}$ and bridges $\mathcal{B}_{ij}$ generated those phenomena).
+\begin{theorem}[Impossibility of Inverse Reconstruction from Observation]
+Solely from the data of observed phenomena (the intension of the Universe) $P = \Pi_{\mathrm{obs}}(\mathcal{U})$, it is impossible to uniquely reconstruct the global structure of the original Universe $\mathcal{U}$ (specifically, which combination of schema categories $\{\mathcal{S}_i\}$, fields of sense $\{\mathcal{I}_i\}$, and bridges $\{\mathcal{B}_{ij}\}$ generated the phenomenon $P$); that is, no inverse map $\Pi_{\mathrm{obs}}^{-1}$ exists for the observational projection functor $\Pi_{\mathrm{obs}} : \mathfrak{U} \to \mathfrak{P}$.
 \end{theorem}
 
+\paragraph{Proof Strategy.}
+For the original Universe to be uniquely recoverable from observed phenomena (intensions), the observational projection $\Pi_{\mathrm{obs}}$ would have to be injective---meaning distinct Universes must always yield distinct observations. I disprove this by constructing counterexamples in which attaching unobserved ``hidden fields of sense'' or subdividing internal schemas via bridges alters the global Universe configuration while leaving the boundary observation $P$ completely invariant, thereby establishing that no inverse map $\Pi_{\mathrm{obs}}^{-1}$ can exist.
+
 \begin{proof}
-To prove this theorem, I formalize the observational process by which ``phenomena (intensions)'' are generated from the real Universe $\mathcal{U}$ as a category-theoretic projection (functor), and demonstrate in three stages that no inverse mapping can exist (failure of injectivity).
-
-\paragraph{Stage 1: Formalization of the Observational Process as a Projection (Forgetful Functor).}
-The real Universe $\mathcal{U}$ is a higher-order structure integrating multiple contextually distinct schema categories $\{\mathcal{S}_i\}$, their corresponding fields of sense $\{\mathcal{I}_i\}$, and the bridges $\{\mathcal{B}_{ij}\}$ linking them. In contrast, the human act of ``observing'' the world through everyday thought or scientific procedures and grasping it via models or language corresponds to applying a ``filter''---such as a specific subjective schema or a category of lexical labels $\mathcal{W}$---to $\mathcal{U}$ to extract only observable aspects.
-
-Within category theory, this observational process is formalized as a \textbf{projection functor (forgetful functor)} $\Pi: \mathcal{U} \to \mathcal{O}$ (where $\mathcal{O}$ denotes the category of observed phenomena) that strips away certain information (such as contextual differences and higher-order relational structures) from the rich structure of $\mathcal{U}$ and maps it onto a lower-order representation. As stated in Proposition 5.1, the ``phenomena'' we experience are precisely the intension of the Universe carved out by this projection functor $\Pi$.
-
-\paragraph{Stage 2: Two Structural Information Losses in the Projection Process.}
-If the observational projection functor $\Pi$ completely preserved the structure of its preimage (the Universe $\mathcal{U}$)---that is, if it were fully faithful---it would be possible to uniquely reconstruct $\mathcal{U}$ from the observed result $\Pi(\mathcal{U})$. However, due to the structural constraints established in Sections 3 and 4, applying $\Pi$ inevitably incurs two irreversible losses (degenerations) of information:
+I prove that no inverse map exists for the observational projection functor $\Pi_{\mathrm{obs}} : \mathfrak{U} \to \mathfrak{P}$ in four steps:
 \begin{enumerate}
-    \item \textbf{Degeneration of Fibers via Linguistic Labeling Polysemy:} When mapping observational results onto a category of symbols or word labels $\mathcal{W}$, the non-injectivity (polysemy) of the labeling functor $L$ causes distinct existents and semantic links belonging to different fields of sense $\mathcal{I}_{i}$ and $\mathcal{I}_{j}$ to be superimposed onto the inverse image (fiber) $L^{-1}(w)$ of the same label $w$. Through this folding (quotienting), the intrinsic differences possessed by distinct span structures cancel out, degenerating into a single, indistinguishable manifestation on the observational plane.
-    \item \textbf{Non-Preservation of ``Semantic Links'' Across Bridges:} As defined in Section 4.2, a bridge $\mathcal{B}_{ij}$ connecting distinct fields of sense $\mathcal{I}_{i}$ and $\mathcal{I}_{j}$ mediates only the correspondence between endpoint ``objects'' and ``feature values,'' never directly correlating the ``semantic links $R$'' that depend on the specific context of each schema. Consequently, when observing the Universe through the window of a particular field of sense $\mathcal{I}_{i}$, even if the existence of objects in another field $\mathcal{I}_{j}$ across a bridge can be indirectly detected, information regarding what semantic links (relational structures) weave those objects together within $\mathcal{I}_{j}$ is completely dropped (forgotten) by the projection $\Pi$.
-\end{enumerate}
+    \item \textbf{Observational Projection $\Pi_{\mathrm{obs}}$ and Necessary Condition for Invertibility:}
+    Any Universe $\mathcal{U} \in \mathfrak{U}$ consists of visible fields of sense connected to the observational boundary $\mathcal{O}_{\mathrm{bdy}}$, hidden unobserved fields of sense, and the bridges linking them. The observational projection functor $\Pi_{\mathrm{obs}} : \mathfrak{U} \to \mathfrak{P}$ extracts solely the boundary signature (intension $P$) appearing on $\mathcal{O}_{\mathrm{bdy}}$, forgetting unobserved sectors and internal bridge configurations. If an inverse reconstruction map $\Pi_{\mathrm{obs}}^{-1} : \mathfrak{P} \to \mathfrak{U}$ satisfying $\Pi_{\mathrm{obs}}^{-1}(\Pi_{\mathrm{obs}}(\mathcal{U})) = \mathcal{U}$ for all $\mathcal{U} \in \mathfrak{U}$ existed, then $\Pi_{\mathrm{obs}}$ would necessarily be injective.
 
-\paragraph{Stage 3: Failure of Injectivity and Non-Existence of an Inverse Mapping.}
-Because of these two structural information losses, the projection functor $\Pi: \mathcal{U} \to \mathcal{O}$ is not injective (not faithful). Specifically, given two distinct Universe substructures $\mathcal{U}_1 \neq \mathcal{U}_2$ possessing different schema partitions and different semantic link structures, whenever their relational differences degenerate via labeling polysemy and cross-bridge link structures are forgotten during projection (intensionalization), they necessarily yield completely identical manifestations as observed phenomena (intensions):
-\begin{equation*}
-\mathcal{U}_{1} \neq \mathcal{U}_{2} \quad \text{while} \quad \Pi(\mathcal{U}_{1}) \cong \Pi(\mathcal{U}_{2}).
-\end{equation*}
-Mathematically and logically, a mapping that returns the same image for distinct preimages (a non-injective functor) admits no inverse mapping $\Pi^{-1}$ that uniquely determines the preimage from the image. Therefore, starting solely from the data of observed phenomena (the intension of the Universe), it is in principle impossible to uniquely invert or reconstruct the global structure of the real Universe $\mathcal{U}$ that generated them.
+    \item \textbf{Invariance of Observation Under Addition of Unobserved Sectors:}
+    Given a Universe $\mathcal{U}_1$ generating an observed phenomenon $P = \Pi_{\mathrm{obs}}(\mathcal{U}_1)$, construct a new Universe $\mathcal{U}_2$ by adjoining a non-trivial hidden field of sense $\mathcal{I}_{\mathrm{hid}}$ (governed by schema $\mathcal{S}_{\mathrm{hid}}$) that shares no direct bridge with the observational boundary $\mathcal{O}_{\mathrm{bdy}}$, connected via a hidden bridge $\mathcal{B}_{\mathrm{hid}}$. Because $\mathcal{U}_2$ strictly increases the number of fields and bridges relative to $\mathcal{U}_1$, they represent distinct Universe configurations ($\mathcal{U}_1 \neq \mathcal{U}_2$). However, since $\Pi_{\mathrm{obs}}$ projects exclusively onto the boundary connected to $\mathcal{O}_{\mathrm{bdy}}$, the observed intension remains strictly unchanged:
+    \begin{equation*}
+    \Pi_{\mathrm{obs}}(\mathcal{U}_2) = \Pi_{\mathrm{obs}}(\mathcal{U}_1) = P.
+    \end{equation*}
+
+    \item \textbf{Observational Degeneracy via Internal Schema Subdivision and Bridge Reconfiguration:}
+    Even within the domain causally connected to $\mathcal{O}_{\mathrm{bdy}}$, a single unified schema and field of sense cannot be distinguished from multiple subdivided schemas and fields joined by bridges across shared boundary objects and feature values. By Definition 4.2, bridges correlate only objects and feature values while keeping semantic links closed within their respective fields; consequently, both configurations produce the exact same input--output signature (intension $P$) on $\mathcal{O}_{\mathrm{bdy}}$.
+
+    \item \textbf{Failure of Injectivity and Non-Existence of the Inverse Map:}
+    By Step 2 (and Step 3), distinct Universe configurations $\mathcal{U}_1 \neq \mathcal{U}_2$ map to the identical observational image $\Pi_{\mathrm{obs}}(\mathcal{U}_1) = \Pi_{\mathrm{obs}}(\mathcal{U}_2) = P$, proving that $\Pi_{\mathrm{obs}}$ is not injective. Suppose for contradiction that an inverse map $\Pi_{\mathrm{obs}}^{-1}$ existed; then $\mathcal{U}_1 = \Pi_{\mathrm{obs}}^{-1}(\Pi_{\mathrm{obs}}(\mathcal{U}_1)) = \Pi_{\mathrm{obs}}^{-1}(\Pi_{\mathrm{obs}}(\mathcal{U}_2)) = \mathcal{U}_2$, contradicting $\mathcal{U}_1 \neq \mathcal{U}_2$. Therefore, no inverse map $\Pi_{\mathrm{obs}}^{-1} : \mathfrak{P} \to \mathfrak{U}$ exists that uniquely reconstructs the global Universe $\mathcal{U}$ from observed phenomena $P$ alone.
+\end{enumerate}
 \end{proof}
+
 \subsection*{Summary}
 
 Starting from a Kantian epistemological framework, this paper has category-theoretically formalized the underlying structure of ``general modeling methodologies'' spanning everyday thought to theoretical descriptions in the natural sciences. By defining ``distinction'' in cognition as the establishment of identity morphisms and strictly differentiating ``feature values'' (unidirectional morphisms) from ``semantic links'' (span structures carrying objects to their left and right), I adopted a dual perspective treating relations as the essence of reality, thereby elucidating the mechanism by which linguistic polysemy causes the collapse of meaning. Furthermore, I demonstrated that humans temporarily suspend unconscious yardsticks via phenomenological \textit{Epoch\'e}, partition the world into ``Fields of Sense'' using multiple schemas, and construct a Universe integrated by bridges connecting only objects and feature values. In short, this architecture of the Universe---in which multiple fields of sense centered on relational span structures are loosely connected via bridges---constitutes the universal form of existence that holds regardless of the presence or absence of an observer. The phenomena we experience are the ``intension'' of this real Universe, making it in principle impossible to invert the global structure of reality from observation. These findings provide a mathematical foundation for Gabriel's thesis of ``the non-existence of a single all-encompassing world,'' while demonstrating the limits of assuming a ``single complete world description'' in any modeling methodology and highlighting the necessity of grasping the world as a network of multiple schemas and bridges grounded in verified premises.
 
 % --- References ---
 \begin{thebibliography}{99}
+
+\bibitem{asashiba2022}
+Asashiba, H. (2022). \textit{Categories and Representations} (Mathematical Surveys and Monographs, Vol. 271). American Mathematical Society.
 
 \bibitem{benabou1967}
 B\'enabou, J. (1967). Introduction to Bicategories. In \textit{Lecture Notes in Mathematics} (Vol. 47, pp. 1--77). Springer.
