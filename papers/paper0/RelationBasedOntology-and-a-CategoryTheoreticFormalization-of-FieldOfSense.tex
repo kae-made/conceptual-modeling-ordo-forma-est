@@ -13,6 +13,7 @@
 
 \theoremstyle{definition}
 \newtheorem{definition}{Definition}[section]
+\newtheorem{example}{Example}[section]
 \newtheorem{remark}[definition]{Remark}
 
 \theoremstyle{plain}
@@ -53,6 +54,12 @@ The objective of this paper is to formalize, via category theory \cite{maclane19
     \item \textbf{Construction of a Universe via Epoch\'e and Schema Partitioning:} To prevent the collapse of meaning caused by linguistic polysemy, humans temporarily suspend (\textit{Epoch\'e}) the single yardstick unconsciously applied to reality and partition the world using multiple schema categories (conceptual yardsticks). This formalizes a totality---termed the ``Universe''---consisting of respective instance categories (fields of sense) and the bridges connecting them.
     \item \textbf{The ``Intensional'' Nature of Phenomena and Non-Invertibility:} Phenomena, or what we call observation, are bundles of cognition carved out as the ``intension'' of this Universe. Consequently, it is in principle impossible to uniquely invert or reconstruct the global structure of the original Universe solely from observed phenomenological data.
 \end{enumerate}
+
+\paragraph{Positioning relative to ologs and Fields of Sense.}
+Spivak's \emph{ologs} \cite{spivak2012} show that conceptual schemas can be read as categories whose objects are types and whose arrows are functional aspects. That insight is a starting point here, not the destination. An olog presupposes that labels have already been disambiguated inside a single coherent schema; it does not model what happens when one surface vocabulary merges distinct domains, nor why a single global schema breaks down before disambiguation begins.
+
+Gabriel's ontology of \emph{fields of sense} \cite{gabriel2015} supplies the opposite half: to exist is to appear in a field, and there is no all-encompassing ``world'' containing every field. Left informal, however, ``appearing in a field'' does not specify how fields connect without collapsing back into one giant dictionary, or how much of a field survives observation. This paper supplies that missing mechanism. Partitioning a universe into schema categories linked by bridges prevents polysemous quotient collapse, while modeling observed phenomena as forgetful projections (intensions) shows why global structure cannot be uniquely inverted from surface data alone.
+
 \section{Category-Theoretic Formalization of ``Distinction'' and Existence}
 
 \subsection{``Distinction,'' Identity Morphisms, and the Three Pointable Entities}
@@ -126,7 +133,7 @@ Consider a functor $L: \mathcal{E} \to \mathcal{W}$ from a category $\mathcal{E}
 For instance, the single label ``bridge'' is applied both to a physical structure (a relation connecting a river and its banks) and to a metaphorical mediation (a relation connecting people). Attempting to describe the world on a single network through such a polysemous labeling functor $L$ results in a complex, cobweb-like entanglement.
 
 \begin{theorem}[Degeneration into Identity Morphisms and Collapse of Meaning via Polysemy]
-When distinct contextual objects $A \neq B$ are mapped to the same label $w$ by a polysemous labeling functor $L: \mathcal{E} \to \mathcal{W}$, a semantic link $R: A \to B$ between them folds into a self-loop on $w$, and its relational span collapses onto the diagonal. Furthermore, once contextual distinctions are erased, the morphism strictly degenerates into the identity morphism $\mathrm{id}_{w}$ of label $w$, violating the non-triviality condition of Proposition 2.3 and causing the collapse of meaning.
+Let $L: \mathcal{E} \to \mathcal{W}$ be a labeling functor mapping distinct contextual objects $A \neq B$ to the same label $w$. Then any semantic link $R: A \to B$ folds into an endomorphism $L(R): w \to w$, and its span $A \xleftarrow{p_1} R \xrightarrow{p_2} B$ projects to a span over $w$ whose endpoints coincide. If, moreover, contextual differentiation on $w$ is erased by passing to a quotient in which every endomorphism on $w$ not separated by distinct endpoint labels is identified with $\mathrm{id}_w$, then $L(R) = \mathrm{id}_w$, violating the non-triviality condition of Proposition~2.3 and collapsing meaning.
 \end{theorem}
 
 \paragraph{Proof Strategy.}
@@ -147,18 +154,32 @@ Let $L: \mathcal{E} \to \mathcal{W}$ be a labeling functor from the category of 
         \item \textbf{Diagonal Collapse as a Span:} Simultaneously, in the span representation $A \xleftarrow{p_1} R \xrightarrow{p_2} B$ of Definition 2.2, mapping both endpoints to the label $w$ causes the left and right projections to coincide everywhere, collapsing the span onto the diagonal of $w \times w$ and violating the requirement that a span project onto distinct left and right roles.
     \end{itemize}
 
-    \item \textbf{Strict Degeneration into the Identity Morphism $\mathrm{id}_w$ via Loss of Contextual Distinction:}
-    What originally distinguished $A$ from $B$ and gave the link $R : A \to B$ non-trivial semantic content were the contextual constraints and distinguishing feature values associated with $A$ and $B$. When $A$ and $B$ are folded into the single label $w$ (via quotienting by the kernel equivalence of $L$), the contextual distinctions separating morphisms on $w$ are erased, collapsing the endomorphism set $\mathrm{Hom}(w, w)$ into a singleton (subsingleton). Since every object in a category possesses an identity morphism $\mathrm{id}_w : w \to w$, the folded self-loop strictly coincides with the identity morphism:
+    \item \textbf{Strict Degeneration into the Identity Morphism $\mathrm{id}_w$ via Context-Erasing Quotient:}
+    Identifying $L(A) = L(B) = w$ alone produces an endomorphism $L(R) : w \to w$; it does not by itself force $L(R) = \mathrm{id}_w$. What separates $L(R)$ from $\mathrm{id}_w$ is the contextual data attached to $A$ and $B$ (distinct roles, feature values, and endpoint labels). Passing to the context-erasing quotient $\sim_w$ on $w$---which identifies any two endomorphisms on $w$ that lack distinct endpoint contexts---collapses $\mathrm{Hom}_{\mathcal{W}/{\sim}}(w, w)$ to a subsingleton. Since every object carries its identity morphism $\mathrm{id}_w : w \to w$, the class of $L(R)$ is forced to satisfy
     \begin{equation*}
-    L(R) = \mathrm{id}_w.
+    L(R) = \mathrm{id}_w
     \end{equation*}
+    (writing $L(R)$ for its equivalence class in the context-erasing quotient).
 
     \item \textbf{Violation of Proposition 2.3 and Semantic Collapse:}
     Proposition 2.3 requires, as a necessary condition for a semantic link to carry meaning, that it does not degenerate into the identity morphism $\mathrm{id}_w$ (non-triviality). Because Step 3 yields $L(R) = \mathrm{id}_w$, this non-triviality condition is directly violated. Consequently, the structural difference (information content) carried by the relation vanishes, and the structure of the semantic field collapses.
 \end{enumerate}
 \end{proof}
 
+
 Thus, in a single network model that uncritically permits linguistic polysemy, all semantic links eventually collapse into trivial identity morphisms, rendering an accurate description of phenomena impossible.
+
+\begin{example}[Minimal Polysemy Collapse]\label{ex:polysemy-collapse}
+Instantiate Figure~2 with two unrelated spans: $R_1$ linking a customer account $A_1$ to a financial institution $B_1$, and $R_2$ linking a river edge $A_2$ to a flood levee $B_2$. Suppose an unpartitioned labeling functor $L$ collapses each span's endpoints and apex onto the same surface token $w = \text{``bank''}$:
+\[
+\begin{tikzcd}[column sep=large, row sep=small]
+A_1 \arrow[d, dashed, "L"'] & R_1 \arrow[l, "p_1"'] \arrow[r, "p_2"] \arrow[d, dashed, "L"] & B_1 \arrow[d, dashed, "L"] \\
+w & w \arrow[l, "\mathrm{id}_w"'] \arrow[r, "\mathrm{id}_w"] & w
+\end{tikzcd}
+\]
+The second span $A_2 \xleftarrow{q_1} R_2 \xrightarrow{q_2} B_2$ collapses to $w$ in the same way. Once contextual distinctions are erased and $\mathrm{Hom}_{\mathcal{W}/{\sim}}(w, w)$ becomes a subsingleton as in Step~3, both $L(R_1)$ and $L(R_2)$ are forced to coincide with $\mathrm{id}_w$. Neither domain contains an internal contradiction; the collapse comes solely from folding separate domains into one surface vocabulary before quotienting.
+\end{example}
+
 
 \begin{figure}[htbp]
 \centering
@@ -210,7 +231,7 @@ Of paramount importance here is that \textbf{the targets correlated by a bridge 
 I then define the \textbf{Universe} $\mathcal{U}$ as the global structure integrating all schema categories $\{\mathcal{S}_i\}$, their corresponding fields of sense (instance categories) $\{\mathcal{I}_i\}$, and the bridges $\{\mathcal{B}_{ij}\}$ connecting only objects and feature values. This Universe $\mathcal{U}$ is the objective ``form of existence'' that holds prior to the presence of any observer.
 
 \begin{remark}[Set-Theoretic Size and Parallel Treatment of Grothendieck Universes]
-Throughout this series (Papers 0--4), we deal not only with collections of objects and morphisms within individual fields of sense, but also with collections of juxtaposed fields of sense and relationships in which the entire structure of one field of sense is placed into correspondence as an individual within another parallel field of sense (such as the category of form and aspectual fields of sense formalized in Papers 2--4). To avoid set-theoretic size collisions arising from such constructions, the treatment of sizes in this paper and throughout the series follows the hierarchy of Grothendieck universes and Levy's size-control framework (see Asashiba \cite{asashiba2022}, Chapter 1). Moreover, the axiom that every Grothendieck universe $\mathcal{U}_n$ belongs to a larger universe $\mathcal{U}_{n+1}$---meaning there exists no ``largest universal set'' containing all universes---is in complete set-theoretic harmony with our ontological thesis that no privileged external formal space governs all fields of sense from above.
+Throughout this series (Papers 0--4), I deal not only with collections of objects and morphisms within individual fields of sense, but also with collections of juxtaposed fields of sense and relationships in which the entire structure of one field of sense is placed into correspondence as an individual within another parallel field of sense (such as the category of form and aspectual fields of sense formalized in Papers 2--4). To avoid set-theoretic size collisions arising from such constructions, the treatment of sizes in this paper and throughout the series follows the hierarchy of Grothendieck universes and Levy's size-control framework (see Asashiba \cite{asashiba2022}, Chapter 1). Moreover, the axiom that every Grothendieck universe $\mathcal{U}_n$ belongs to a larger universe $\mathcal{U}_{n+1}$---meaning there exists no ``largest universal set'' containing all universes---is in complete set-theoretic harmony with my ontological thesis that no privileged external formal space governs all fields of sense from above.
 \end{remark}
 
 \begin{figure}[htbp]

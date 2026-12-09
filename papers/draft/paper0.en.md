@@ -18,6 +18,13 @@ The objective of this paper is to formalize, via category theory, the common fou
 2. Construction of a Universe via Epoché and Schema Partitioning: To prevent the collapse of meaning caused by linguistic polysemy, humans temporarily suspend (Epoché) the single yardstick unconsciously applied to reality and partition the world using multiple schema categories (conceptual yardsticks). This formalizes a totality—termed the "Universe"—consisting of respective instance categories (fields of sense) and the bridges connecting them.
 3. The "Intensional" Nature of Phenomena and Non-Invertibility: Phenomena, or what we call observation, are bundles of cognition carved out as the "intension" of this Universe. Consequently, it is in principle impossible to uniquely invert or reconstruct the global structure of the original Universe solely from observed phenomenological data.
 
+#### Positioning relative to ologs and Fields of Sense
+
+Spivak's *ologs* show that conceptual schemas can be read as categories whose objects are types and whose arrows are functional aspects. That insight is a starting point here, not the destination. An olog presupposes that labels have already been disambiguated inside a single coherent schema; it does not model what happens when one surface vocabulary merges distinct domains, nor why a single global schema breaks down before disambiguation begins.
+
+Gabriel's ontology of *fields of sense* supplies the opposite half: to exist is to appear in a field, and there is no all-encompassing "world" containing every field. Left informal, however, "appearing in a field" does not specify how fields connect without collapsing back into one giant dictionary, or how much of a field survives observation. This paper supplies that missing mechanism. Partitioning a universe into schema categories linked by bridges prevents polysemous quotient collapse, while modeling observed phenomena as forgetful projections (intensions) shows why global structure cannot be uniquely inverted from surface data alone.
+
+
 ## 2. Category-Theoretic Formalization of "Distinction" and Existence
 
 
@@ -56,7 +63,8 @@ In ordinary linguistic activity and thought, we do not assign a unique symbol to
 
 For instance, the single label "bridge" is applied both to a physical structure (a relation connecting a river and its banks) and to a metaphorical mediation (a relation connecting people). Attempting to describe the world on a single network through such a polysemous labeling functor $L$ results in a complex, cobweb-like entanglement.
 
-* **Theorem 3.2 (Degeneration into Identity Morphisms and Collapse of Meaning via Polysemy):** When distinct contextual objects $A \neq B$ are mapped to the same label $w$ by a polysemous labeling functor $L: \mathcal{E} \to \mathcal{W}$, a semantic link $R: A \to B$ between them folds into a self-loop on $w$, and its relational span collapses onto the diagonal. Furthermore, once contextual distinctions are erased, the morphism strictly degenerates into the identity morphism $\mathrm{id}_{w}$ of label $w$, violating the non-triviality condition of Proposition 2.3 and causing the collapse of meaning.
+* **Theorem 3.2 (Degeneration into Identity Morphisms and Collapse of Meaning via Polysemy):** Let $L: \mathcal{E} \to \mathcal{W}$ be a labeling functor mapping distinct contextual objects $A \neq B$ to the same label $w$. Then any semantic link $R: A \to B$ folds into an endomorphism $L(R): w \to w$, and its span $A \xleftarrow{p_1} R \xrightarrow{p_2} B$ projects to a span over $w$ whose endpoints coincide. If, moreover, contextual differentiation on $w$ is erased by passing to a quotient in which every endomorphism on $w$ not separated by distinct endpoint labels is identified with $\mathrm{id}_w$, then $L(R) = \mathrm{id}_w$, violating the non-triviality condition of Proposition 2.3 and collapsing meaning.
+
 
 **Proof Strategy:**
 The core of this proof lies in showing that when objects from distinct contexts are superimposed onto a single label $w$, the source and target of any relational arrow between them collapse onto $w$, forming a self-loop. Once contextual differentiation is quotiented out, this self-loop becomes indistinguishable from the uninformative identity morphism $\mathrm{id}_w$ ("$w$ is $w$"), thereby destroying the non-trivial difference required for meaning to exist.
@@ -72,14 +80,28 @@ Let $L: \mathcal{E} \to \mathcal{W}$ be a labeling functor from the category of 
    * **Folding as a Morphism:** Applying the functor $L$ to a non-trivial semantic link $R : A \to B$ in $\mathcal{E}$ forces both its domain and codomain to coincide at $w$, inducing an endomorphism (self-loop) $L(R) : w \to w$ on the single object $w$.
    * **Diagonal Collapse as a Span:** Simultaneously, in the span representation $A \xleftarrow{p_1} R \xrightarrow{p_2} B$ of Definition 2.2, mapping both endpoints to the label $w$ causes the left and right projections to coincide everywhere, collapsing the span onto the diagonal of $w \times w$ and violating the requirement that a span project onto distinct left and right roles.
 
-3. **Strict Degeneration into the Identity Morphism $\mathrm{id}_w$ via Loss of Contextual Distinction:**
-   What originally distinguished $A$ from $B$ and gave the link $R : A \to B$ non-trivial semantic content were the contextual constraints and distinguishing feature values associated with $A$ and $B$. When $A$ and $B$ are folded into the single label $w$ (via quotienting by the kernel equivalence of $L$), the contextual distinctions separating morphisms on $w$ are erased, collapsing the endomorphism set $\mathrm{Hom}(w, w)$ into a singleton (subsingleton). Since every object in a category possesses an identity morphism $\mathrm{id}_w : w \to w$, the folded self-loop strictly coincides with the identity morphism:
+3. **Strict Degeneration into the Identity Morphism $\mathrm{id}_w$ via Context-Erasing Quotient:**
+   Identifying $L(A) = L(B) = w$ alone produces an endomorphism $L(R) : w \to w$; it does not by itself force $L(R) = \mathrm{id}_w$. What separates $L(R)$ from $\mathrm{id}_w$ is the contextual data attached to $A$ and $B$ (distinct roles, feature values, and endpoint labels). Passing to the context-erasing quotient $\sim_w$ on $w$—which identifies any two endomorphisms on $w$ that lack distinct endpoint contexts—collapses $\mathrm{Hom}_{\mathcal{W}/{\sim}}(w, w)$ to a subsingleton. Since every object carries its identity morphism $\mathrm{id}_w : w \to w$, the class of $L(R)$ is forced to satisfy
    $$L(R) = \mathrm{id}_w$$
+   (writing $L(R)$ for its equivalence class in the context-erasing quotient).
 
 4. **Violation of Proposition 2.3 and Semantic Collapse:**
    Proposition 2.3 requires, as a necessary condition for a semantic link to carry meaning, that it does not degenerate into the identity morphism $\mathrm{id}_w$ (non-triviality). Because Step 3 yields $L(R) = \mathrm{id}_w$, this non-triviality condition is directly violated. Consequently, the structural difference (information content) carried by the relation vanishes, and the structure of the semantic field collapses. $\blacksquare$
 
 Thus, in a single network model that uncritically permits linguistic polysemy, all semantic links eventually collapse into trivial identity morphisms, rendering an accurate description of phenomena impossible.
+
+**Example 3.1 (Minimal Polysemy Collapse):** Instantiate two unrelated spans: R₁ linking a customer account A₁ to a financial institution B₁, and R₂ linking a river edge A₂ to a flood levee B₂. Suppose an unpartitioned labeling functor L collapses each span's endpoints and apex onto the same surface token w = "bank":
+
+```text
+A_1 <--- p_1 --- R_1 --- p_2 ---> B_1
+
+ |                |                |
+ L                L                L
+ v                v                v
+ w  <--- id_w --- w  --- id_w ---> w
+```
+
+The second span $A_2 \xleftarrow{q_1} R_2 \xrightarrow{q_2} B_2$ collapses to $w$ in the same way. Once contextual distinctions are erased and $\mathrm{Hom}_{\mathcal{W}/{\sim}}(w, w)$ becomes a subsingleton as in Step 3, both $L(R_1)$ and $L(R_2)$ are forced to coincide with $\mathrm{id}_w$. Neither domain contains an internal contradiction; the collapse comes solely from folding separate domains into one surface vocabulary before quotienting.
 
 ## 4. Construction of the Universe via Fields of Sense and Bridges, and Phenomenological Epoché
 

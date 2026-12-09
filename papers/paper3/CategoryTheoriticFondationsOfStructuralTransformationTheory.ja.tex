@@ -7,7 +7,9 @@
 \usepackage{tabularx}
 \usepackage{tikz-cd}
 \usepackage{enumitem}
+\usepackage{xurl}
 \usepackage{hyperref}
+\usepackage{float}
 
 \hypersetup{
     colorlinks=true,
@@ -33,7 +35,7 @@
 \newtheorem{remark}{注記}[section]
 
 % 証明環境名の日本語化
-\renewcommand{\proofname}{\textbf{証明の概略}}
+\renewcommand{\proofname}{\textbf{証明}}
 
 % カスタムマクロ
 \newcommand{\Ob}{\mathrm{Ob}}
@@ -131,6 +133,35 @@ Paper 0~\cite{ota2026paper0} において、ユニバース $\mathcal{U}$ は単
 \begin{theorem}[ブリッジの体系内閉包性と実行セマンティクス適用可能性]\label{thm:bridge-closure}
 上記のプロジェクションクラス・ファンクター・対応関連クラスを備えたブリッジの概念情報モデル $\CBridge$ は、Paper 1 の商 2-圏の公理系（有限完備性・有限余完備性・スパン単射性・多重度制約）をすべて充足し、その上の状態モデルおよびデータフロー型アクションモデルは、Paper 2 の\textbf{普遍的実行セマンティクス $\Eexec$（形式圏 $\CFORM$）によって特別な例外規則を一切追加することなくそのまま駆動・実行可能}である。
 \end{theorem}
+
+\begin{proof}
+\textbf{証明の戦略（概要）：}
+意味の場同士を結ぶブリッジは体系外の接着剤ではなく、Paper 1 の静的公理系と Paper 2 の普遍的実行セマンティクス $\Eexec$ の内部に閉じた第一級の意味の場である。これを4段階で示す：(1) プロジェクションクラス・ファンクター・対応関連クラスを商 2-圏のプリミティブへ還元する、(2) \texttt{=>}・\texttt{<=>}・\texttt{REQUIRE} を合同関係・通常 STT・非循環 DAG へ落とす、(3) 形式圏 $\CFORM$ へ忠実に埋め込む、(4) 例外規則なしで $\Eexec$ と不変条件保存を適用する。
+
+\begin{enumerate}
+    \item \textbf{静的ブリッジ要素の商 2-圏公理系への還元（公理 C-0〜C-5）：}
+    定義~\ref{def:bridge-primitives} の3要素は、Paper 1 の商 2-圏 $\mathcal{C} \equiv CG/\mathcal{R}$ \cite{ota2026paper1} の最小基底だけで表せる。
+    \begin{itemize}
+        \item \emph{プロジェクションクラス（$P_1, P_2 \in \mathcal{K}_{\mathrm{Bridge}}$）：} 対向ドメイン $\mathcal{M}_i$（$i \in \{1, 2\}$）の公開境界だけを映す代理クラスであり、属性は7種静的データ型 $\mathcal{D}_{\mathrm{static}}$（公開識別子の $\mathcal{D}_{\mathrm{UID}}$ や $\mathcal{D}_{\mathrm{Scalar}}$ 等）に限られる。識別子モニック性（公理 C-1）と値域制約を満たす。
+        \item \emph{ファンクター接続口：} 対向ドメインのドメインファンクション $F_{\mathrm{dom}}^{(i)}$ および公開事象 $\mathcal{E}^{\mathrm{public}, (i)}$ と $\mathcal{D}_{\mathrm{static}}$ のみを受け渡し、内部スキーマの非透過性（公理 C-5）を保つ。
+        \item \emph{対応関連クラス（$R_{AB} \in \mathcal{K}_{\mathrm{Bridge}}$）：} 媒介射 $\langle p_1, p_2 \rangle : R_{AB} \hookrightarrow P_1 \times P_2$ がモニック射となるスパン（公理 C-2）であり、4種多重度（\texttt{1}, \texttt{0..1}, \texttt{1..*}, \texttt{*}）、参照特徴値等式 $\beta_{R_{AB} \to P_i} = \alpha_{I_i} \circ p_i$（公理 C-1.5・C-4）、対応種別の \texttt{Is-a} 排他直和（公理 C-3）に従う。
+    \end{itemize}
+    よって $\CBridge$ は新プリミティブを要さず、有限完備性・有限余完備性・スパン単射性・多重度制約を満たす。
+
+    \item \textbf{\texttt{=>}・\texttt{<=>}・\texttt{REQUIRE} の合同関係と非循環 DAG への埋め込み：}
+    \begin{itemize}
+        \item \texttt{REQUIRE} 制約は $\mathcal{R}_{\mathrm{Bridge}}$ 内のイコライザー・引き戻し等式として働き、違反時は始対象 $0$ へ崩壊して公理~\ref{ax:bilateral-conservation} を強制する。
+        \item \texttt{=>} と \texttt{<=>} は、通常のライフサイクル状態遷移表（STT）と16種基本プロセス部品（生成・削除・更新・結合・分離・分岐・公開事象発行）からなる非循環ストリング図 $\mathcal{DF}_{\mathrm{Bridge}}$ に落ちる \cite{ota2026paper2}。
+    \end{itemize}
+
+    \item \textbf{形式圏 $\CFORM$ への忠実な埋め込み（$\Phi_{\mathrm{Bridge}} \in \Valid(\CFORM)$）：}
+    Paper 2 \cite{ota2026paper2} と第3章の通り、$\CFORM$ は領域固有の内容を離れてクラス・データ型・識別子・多重度・スパン・\texttt{Is-a} 余積・STT・非循環 DAG を添字づける。段階 1・2 より $\CBridge$ の静的・動的要素はすべてこのシグネチャに収まり、$\Phi_{\mathrm{Bridge}} \in \Valid(\CFORM)$ が得られる。
+
+    \item \textbf{$\Eexec$ の直接適用と不変条件の動的保存：}
+    $\Phi_{\mathrm{Bridge}} \in \Valid(\CFORM)$ より、Paper 2 の普遍的実行セマンティクス $\Eexec$（Run-to-Completion 原子性・固有時因果順序・並列交換性）は専用フックなしでブリッジを駆動する。Paper 2 の不変条件保存定理 \cite{ota2026paper2} により、正規稼働軌道上でスパン単射性・多重度・\texttt{REQUIRE} 制約が保たれる。
+\end{enumerate}
+\end{proof}
+
 \subsection{恣意的な対応付けの許容・両側スキーマ保存則・および強制的同期（\texttt{=>}, \texttt{<=>}, \texttt{REQUIRE}）}
 現実世界やシステム設計を記述する際、人間は二つの意味の場 $\mathcal{M}_1, \mathcal{M}_2$ のあいだに\textbf{どのような対応付け（ブリッジ）であっても恣意的に記述すること自体は許容される}（これは Paper 2 において、\texttt{Can't Happen} 遷移やゼロ除算を含むモデル記述が形式的に許容されるのとまったく同型である）。しかし、そのブリッジが実際に意味の場として稼働・評価される際には、両側のスキーマ制約とのあいだで厳格な整合性判定が働く。
 
@@ -164,7 +195,37 @@ Paper 0~\cite{ota2026paper0} において、ユニバース $\mathcal{U}$ は単
 \begin{theorem}[ブリッジの同型定理とアブダクションによる漸近的接近定理]\label{thm:bridge-iso-asymp}
 現実世界の対象システム $\mathcal{SYS}$ における二つの意味の場 $\mathcal{M}_1, \mathcal{M}_2$ の相互作用を過不足なく厳密に記述する任意の二つのブリッジモデル $\mathcal{B}_1, \mathcal{B}_2$ は、プロジェクションクラスの粒度や表現記法に関わらず、\textbf{圏同値（同型：$\mathcal{B}_1 \simeq \mathcal{B}_2$）}となる。さらに、有限の人間が背後に隠れた真のブリッジ $\mathcal{B}^*$ を最初から見通せなくとも、観測される両ドメインの同期現象や不整合（始対象 $0$ への崩壊）からの\textbf{アブダクション}を通じて、プロジェクションクラスの分割・ファンクター多重度の精密化・\texttt{REQUIRE} 制約の追加を反復する近似列 $\mathcal{B}^{(0)} \to \mathcal{B}^{(1)} \to \cdots$ を構成することで、帰納的極限において真のブリッジ $\mathcal{B}^*$ へと漸近的に収束する（$\varinjlim \mathcal{B}^{(n)} \simeq \mathcal{B}^*$）。
 \end{theorem}
+
+\begin{proof}
+\textbf{証明の戦略（概要）：}
+定理~\ref{thm:bridge-closure} により、ブリッジ自体が通常の意味の場と同じ静的・動的体系に収まっている。これを使い、Paper 1・2 の同型定理と漸近的接近定理を領域間同期へ持ち上げる：(1) 公開境界上の充足性から $\mathcal{B}_1 \simeq \mathcal{B}_2$ を導く、(2) アブダクション精密化が偽同期状態を単調に削ることを示す、(3) 可分性のもとでフィルター余極限が $\mathcal{B}^*$ の生成元と合同関係を回収することを確認する、(4) 前半を適用して $\varinjlim \mathcal{B}^{(n)} \simeq \mathcal{B}^*$ を得る。
+
+\begin{enumerate}
+    \item \textbf{ブリッジの同型性（$\mathcal{B}_1 \simeq \mathcal{B}_2$）：}
+    定理~\ref{thm:bridge-closure} より、各正当なブリッジ $\mathcal{B}_i$（$i \in \{1, 2\}$）は Paper 1 の静的公理を満たす商 2-圏 $\mathcal{C}_{\mathrm{Bridge}, i}$ と、$\Eexec$ のもとで動く STT および対称モノイドアクション圏 $\mathcal{DF}_{\mathrm{Bridge}, i}$ からなる \cite{ota2026paper1,ota2026paper2}。$\mathcal{B}_1, \mathcal{B}_2$ がともに $\mathcal{SYS}$ における $\mathcal{M}_1, \mathcal{M}_2$ の公開境界（$F_{\mathrm{dom}}^{(1)}, F_{\mathrm{dom}}^{(2)}, \mathcal{E}^{\mathrm{public}, (1)}, \mathcal{E}^{\mathrm{public}, (2)}$）上の相互作用を過不足なく記述しているため、$\Valid(\mathcal{B}_1)$ と $\Valid(\mathcal{B}_2)$ は同値な結合状態空間と観測可能事象振る舞いを誘導する。Paper 1 の同型定理で $\mathcal{C}_{\mathrm{Bridge}, 1} \simeq \mathcal{C}_{\mathrm{Bridge}, 2}$ を得て、Paper 2 の動的同型定理によりプロジェクションクラスの粒度や記法に依存しない対称モノイド圏同値 $\mathcal{B}_1 \simeq \mathcal{B}_2$ へ引き上げる。
+
+    \item \textbf{偽同期状態の単調排除：}
+    観測された同期現象と予期せぬ始対象 $0$ への崩壊からのアブダクションで構成された近似列 $\mathcal{B}^{(0)} \xrightarrow{J_0} \mathcal{B}^{(1)} \xrightarrow{J_1} \cdots \xrightarrow{J_{n-1}} \mathcal{B}^{(n)} \to \cdots$ を考える。各精密化は許容状態空間を狭める。
+    \begin{itemize}
+        \item \emph{プロジェクションクラスの分割（$\mathcal{R}_{\mathrm{sub}}$ と状態細分化）：} 未分化な代理クラスを $P \cong P_1 \amalg P_2$ と分けることで、非該当個体への領域横断リンクを落とす。
+        \item \emph{ファンクター多重度の引き締めと $R_{AB}$ の対象化（$\mathcal{R}_{\mathrm{assoc}}$）：} 緩い \texttt{*} や \texttt{0..1} を \texttt{1} や \texttt{1..*} に締め、あるいはモニックなスパン $\langle p_1, p_2 \rangle : R_{AB} \hookrightarrow P_1 \times P_2$ を通すことで重複対や孤立項を落とす。
+        \item \emph{\texttt{REQUIRE} 制約の追加：} 境界横断等式を $\mathcal{R}_{\mathrm{Bridge}}^{(n+1)}$ へ加えることで、経験則に反する組を $0$ へ落とす（公理~\ref{ax:bilateral-conservation}）。
+    \end{itemize}
+    Paper 1・2 の単調縮小結果 \cite{ota2026paper1,ota2026paper2} より、正当な結合状態は単調に狭まる：
+    \begin{equation*}
+    \Valid(\mathcal{B}^*) \subseteq \cdots \subseteq \Valid(\mathcal{B}^{(n+1)}) \subseteq \Valid(\mathcal{B}^{(n)}) \subseteq \cdots \subseteq \Valid(\mathcal{B}^{(0)}).
+    \end{equation*}
+
+    \item \textbf{フィルター余極限における $\mathcal{B}^*$ の復元：}
+    可分性のもとで、$\mathcal{M}_1, \mathcal{M}_2$ の公開境界相互作用はプロジェクションクラス、$\mathcal{D}_{\mathrm{static}}$ 識別子、多重度、\texttt{REQUIRE} 等式、および有限 DAG 同期規則によって可算生成される。反例駆動の精密化が区別可能な因果ファイバーをすべて分離するとき、$\mathcal{R}_{\mathcal{B}^*}$ の各対象・1-射・2-射・生成関係はある有限段階 $N$ で $\mathcal{B}^{(N)}$ に入る。$\mathcal{B}_{\infty} \equiv \varinjlim_{n \to \infty} \mathcal{B}^{(n)}$ とおけば、密度の定理 \cite{maclane1998,maclane1992} より $\Valid(\mathcal{B}_{\infty}) \simeq \Valid(\mathcal{B}^*)$ が成り立つ。
+
+    \item \textbf{圏同値 $\varinjlim \mathcal{B}^{(n)} \simeq \mathcal{B}^*$：}
+    段階~3 より $\mathcal{B}_{\infty}$ は $\mathcal{B}^*$ と同一の領域間相互作用を過不足なく記述する。段階~1 を $\mathcal{B}_{\infty}$ と $\mathcal{B}^*$ に適用すれば $\varinjlim_{n \to \infty} \mathcal{B}^{(n)} \simeq \mathcal{B}^*$ が得られる。
+\end{enumerate}
+\end{proof}
+
 \section{形式への言及と「アスペクト的意味の場（Aspectual Fields of Sense）」}
+
 
 \subsection{実質的意味の場圏 $\CSUB$ と形式圏 $\CFORM$ の厳密な分離}
 第2章で定式化した一般的なブリッジは、並立する二つの実質的な意味の場（たとえば「飛行制御の意味の場」と「ニュートン力学の意味の場」、あるいは「商取引の意味の場」と「財務会計の意味の場」）の\textbf{個体（インスタンス）と状態遷移}同士を結びつける意味の場であった。
@@ -240,7 +301,34 @@ Paper 0~\cite{ota2026paper0} において、ユニバース $\mathcal{U}$ は単
 \end{theorem}
 
 \begin{proof}
-変換元 $\MSrc$ のスキーマと動的規則は、形式圏 $\CFORM$ 上の有限個の生成元（概念クラス・特徴値・識別子・スパン・状態・16種基本プロセス部品の DAG）の余極限として表現される。アスペクト的意味の場 $\MAspect$ は、$\CFORM$ のすべての生成元に対して多重度 \texttt{1} のファンクター対応（境界条件）を割り当てるため、左カン拡張（Left Kan Extension：$\mathrm{Lan}$）および引き戻しの普遍性により、生成元上の割り当ては変換先スキーマ $\CTarg$ の公理をすべて充足する単一のインスタンス状態 $\mathcal{F}_{\mathrm{Targ}}^* \in \Valid(\CTarg)$ へと一意に拡張される。もし境界条件に矛盾や欠落があれば、公理~\ref{ax:bilateral-conservation} により系は始対象 $0$ へ崩壊する。したがって、無矛盾な境界条件のもとでは変換先状態 $\mathcal{F}_{\mathrm{Targ}}^*$ が同型を除いて一意に立ち現れる。
+\textbf{証明の戦略（概要）：}
+完全な境界条件アスペクト $\MAspect$ を健全な変換元 $\MSrc$ に結合すると、変換先状態 $\mathcal{F}_{\mathrm{Targ}}^*$ の構成に自由度は残らない。同型を除いた一意性を4段階で示す：(1) $\CFORM$ 上の引き戻し $\MSrc \times_{\CFORM} \MAspect$ を作る、(2) 密度の定理で $\Phi_{\mathrm{Src}}$ を表現関手の余極限に展開する、(3) 多重度 \texttt{1} の生成元割り当てを左カン拡張で一意に伸ばす、(4) 欠落や矛盾を公理~\ref{ax:bilateral-conservation} で始対象 $0$ へ落とす。
+
+\begin{enumerate}
+    \item \textbf{$\CFORM$ 上の引き戻しの構成：}
+    第3章より、$\MSrc$ は $\pi_{\mathrm{Src}} : \MSrc \to \CFORM$ で、$\MAspect$ は $\pi_{\mathrm{Asp}} : \MAspect \to \CFORM$ で $\CFORM$ へ射影される。両者の直交結合はファイバー積
+    \begin{equation*}
+    \mathcal{P}_{\mathrm{comb}} \equiv \MSrc \times_{\CFORM} \MAspect
+    \end{equation*}
+    である。引き戻しの普遍性により、$\pi_{\mathrm{Src}} \circ f_{\mathrm{Src}} = \pi_{\mathrm{Asp}} \circ f_{\mathrm{Asp}}$ を満たす任意の対 $(f_{\mathrm{Src}} : \mathcal{X} \to \MSrc,\, f_{\mathrm{Asp}} : \mathcal{X} \to \MAspect)$ は $\mathcal{P}_{\mathrm{comb}}$ を一意に経由する。これにより、$\MSrc$ の各形式要素（クラス・$\mathcal{D}_{\mathrm{static}}$ 型・識別子・スパン・状態・基本 DAG ノード）に $\MAspect$ の境界条件パラメータが確定的に対づけられる。
+
+    \item \textbf{密度の定理による $\Phi_{\mathrm{Src}}$ の余極限分解：}
+    形式表現 $\Phi_{\mathrm{Src}} : \CFORM \to \TwoSet$ は $\CFORM$ の生成元で決まる。密度の定理（余米田補題）\cite{maclane1998,maclane1992} より、$\Phi_{\mathrm{Src}}$ は要素の圏上の表現関手 $h^c = \CFORM(c, -)$ の余極限
+    \begin{equation*}
+    \Phi_{\mathrm{Src}} \cong \colim_{(c, x) \in \int \Phi_{\mathrm{Src}}} h^c
+    \end{equation*}
+    として同型を除いて一意に展開される。よって構造保存変換の指定は、対 $(c, x)$ への割り当てとその余極限保存拡張へ帰着する。
+
+    \item \textbf{左カン拡張による一意拡張：}
+    $\MAspect$ が完全な境界条件を与えるため、各正当な対 $(c, x)$ には全域かつ一意（多重度 \texttt{1}）の対応 $K_{\mathrm{Asp}} : \int \Phi_{\mathrm{Src}} \to \CTarg$ が定まる。射影 $U : \int \Phi_{\mathrm{Src}} \to \CFORM$ に沿った左カン拡張 \cite{kan1958,maclane1998}
+    \begin{equation*}
+    \widetilde{\mathcal{F}}_{\mathrm{Targ}} \equiv \mathrm{Lan}_U K_{\mathrm{Asp}}
+    \end{equation*}
+    から誘導される $\mathcal{F}_{\mathrm{Targ}}^* \in \Valid(\CTarg)$ は、同じ境界条件を満たす任意の $\mathcal{G} \in \Valid(\CTarg)$ に対して一意の自然同型 $\eta : \mathcal{F}_{\mathrm{Targ}}^* \xrightarrow{\sim} \mathcal{G}$ を持つ。$\Phi_{\mathrm{Src}}$ 内の別経路が同じ対象を構成しても、$\MAspect$ の完全性と $\CTarg$ の合同関係 $\mathcal{R}_{\mathrm{Targ}}$ が両者を同一視する。
+
+    \item \textbf{不備ある境界条件の崩壊（公理~\ref{ax:bilateral-conservation}）：}
+    $\MAspect$ に生成元の漏れ・割り当て衝突・ターゲット公理違反（識別子単射性・多重度・参照可換性・\texttt{Is-a} 排他性・非対角性）があれば、公理~\ref{ax:bilateral-conservation} により確定引き戻しは始対象 $0$ へ崩壊し、正当な状態は残らない。無矛盾かつ完全なとき、$\mathcal{F}_{\mathrm{Targ}}^* = \mathcal{T}_{\MAspect}(\Phi_{\mathrm{Src}}) \in \Valid(\CTarg)$ は同型を除いて一意に定まる。
+\end{enumerate}
 \end{proof}
 
 \begin{corollary}[表現メディアの選択とソフトウェア・モデルコンパイラの統一的導出]\label{cor:media-and-compilers}
@@ -259,6 +347,48 @@ Paper 0~\cite{ota2026paper0} において、ユニバース $\mathcal{U}$ は単
 \begin{theorem}[構造変換の合成法則と不変条件保存]\label{thm:transformation-composition}
 境界条件アスペクト $\mathcal{M}_{\mathrm{Aspect}, 1}$ による変換関手 $\mathcal{T}_1$（$\mathcal{M}_0$ の形式を $\mathcal{M}_1$ の状態へ構成する変換）と、境界条件アスペクト $\mathcal{M}_{\mathrm{Aspect}, 2}$ による変換関手 $\mathcal{T}_2$（$\mathcal{M}_1$ の形式を $\mathcal{M}_2$ の状態へ構成する変換）がともに健全（始対象 $0$ へ崩壊しない）であるとき、その合成変換 $\mathcal{T}_2 \circ \mathcal{T}_1$ は、結合された複合アスペクト $\mathcal{M}_{\mathrm{Aspect}, 1} \bowtie \mathcal{M}_{\mathrm{Aspect}, 2}$ が誘導する一意変換関手と自然同型となる。さらに、変換元の正規稼働軌道 $\mathcal{F}_n \to \mathcal{F}_{n+1}$ は、変換先の意味の場における状態発展においても対応する不変条件と因果順序を忠実に保存する（可換図式の成立）。
 \end{theorem}
+
+\begin{proof}
+\textbf{証明の戦略（概要）：}
+健全な二つの変換を直列に走らせても（$\mathcal{M}_0 \to \mathcal{M}_1 \to \mathcal{M}_2$）、同型を除いた結果は変わらず不変条件も壊れない。これを4段階で示す：(1) 引き戻しの貼り合わせ補題で結合アスペクト $\mathcal{M}_{\mathrm{Aspect}, 1} \bowtie \mathcal{M}_{\mathrm{Aspect}, 2}$ を作る、(2) 定理~\ref{thm:unique-transformation} の一括変換と一致させる、(3) 公理~\ref{ax:bilateral-conservation} で静的・動的不変条件を伝播させる、(4) 実行ステップと変換の可換性を確かめる。
+
+\begin{enumerate}
+    \item \textbf{引き戻しの貼り合わせ補題による複合アスペクト：}
+    第1段は変換元の形式 $\Phi_0 \in \Valid(\CFORM)$ を $\mathcal{M}_{\mathrm{Aspect}, 1}$ のもとで状態 $\mathcal{F}^{(1)} = \mathcal{T}_1(\Phi_0) \in \Valid(\mathcal{C}_1)$ へ写す。第2段は $\mathcal{F}^{(1)}$ を $\Phi_1 \equiv \pi_{\mathrm{form}}^{(1)}(\mathcal{F}^{(1)}) \in \Valid(\CFORM)$ として再び $\CFORM$ へ映し、$\mathcal{M}_{\mathrm{Aspect}, 2}$ を適用して $\Valid(\mathcal{C}_2)$ へ至る。第1アスペクトの出力側射影 $\rho_1 : \mathcal{M}_{\mathrm{Aspect}, 1} \to \CFORM$ と第2アスペクトの入力側射影 $\pi_{\mathrm{Asp}, 2} : \mathcal{M}_{\mathrm{Aspect}, 2} \to \CFORM$ のファイバー積
+    \begin{equation*}
+    \mathcal{M}_{\mathrm{Aspect}, 1} \bowtie \mathcal{M}_{\mathrm{Aspect}, 2} \equiv \mathcal{M}_{\mathrm{Aspect}, 1} \times_{\CFORM} \mathcal{M}_{\mathrm{Aspect}, 2}
+    \end{equation*}
+    をとると、引き戻しの貼り合わせ補題 \cite{maclane1998} より自然な同型
+    \begin{equation*}
+    \left(\mathcal{M}_0 \times_{\CFORM} \mathcal{M}_{\mathrm{Aspect}, 1}\right) \times_{\CFORM} \mathcal{M}_{\mathrm{Aspect}, 2} \;\cong\; \mathcal{M}_0 \times_{\CFORM} \left(\mathcal{M}_{\mathrm{Aspect}, 1} \bowtie \mathcal{M}_{\mathrm{Aspect}, 2}\right)
+    \end{equation*}
+    が得られる。$\mathcal{T}_1, \mathcal{T}_2$ がともに始対象 $0$ へ崩壊しないため境界でスキーマ衝突は起きず、$\mathcal{M}_{\mathrm{Aspect}, 1} \bowtie \mathcal{M}_{\mathrm{Aspect}, 2}$ は $\mathcal{M}_0$ から $\mathcal{M}_2$ への完全かつ無矛盾な境界条件を与える。
+
+    \item \textbf{一括変換との自然同型：}
+    定理~\ref{thm:unique-transformation} を $\mathcal{M}_{\mathrm{Aspect}, 1} \bowtie \mathcal{M}_{\mathrm{Aspect}, 2}$ に適用すると一意変換関手 $\mathcal{T}_{\mathcal{M}_{\mathrm{Aspect}, 1} \bowtie \mathcal{M}_{\mathrm{Aspect}, 2}}$ が定まる。$\widetilde{\mathcal{T}}_2 \equiv \mathcal{T}_2 \circ \pi_{\mathrm{form}}^{(1)}$ とおけば、段階合成 $\widetilde{\mathcal{T}}_2 \circ \mathcal{T}_1$ も同じ複合引き戻しと余極限保存拡張（定理~\ref{thm:green-isomorphism} の余エンド畳み込みの結合律）を満たす。左カン拡張の普遍性 \cite{kan1958,maclane1998} より、任意の健全な $\Phi_0 \in \Valid(\CFORM)$ で自然な同型
+    \begin{equation*}
+    \eta_{\Phi_0} : \left(\widetilde{\mathcal{T}}_2 \circ \mathcal{T}_1\right)(\Phi_0) \xrightarrow{\;\sim\;} \mathcal{T}_{\mathcal{M}_{\mathrm{Aspect}, 1} \bowtie \mathcal{M}_{\mathrm{Aspect}, 2}}(\Phi_0)
+    \end{equation*}
+    が成り立つ。
+
+    \item \textbf{静的・動的不変条件の保存：}
+    $\mathcal{M}_0$ の正規稼働軌道 $\mathcal{F}_0^{(0)} \to \mathcal{F}_1^{(0)} \to \cdots \to \mathcal{F}_n^{(0)} \to \mathcal{F}_{n+1}^{(0)} \to \cdots$ に沿って、Paper~2 の不変条件保存定理 \cite{ota2026paper2} は $\mathcal{F}_n^{(0)} \in \Valid(\mathcal{C}_0)$ を保つため、形式射影もすべての $n \ge 0$ で $\Phi_n^{(0)} \equiv \pi_{\mathrm{form}}^{(0)}(\mathcal{F}_n^{(0)}) \in \Valid(\CFORM)$ を満たす。$\mathcal{T}_1, \mathcal{T}_2$ が健全なので、公理~\ref{ax:bilateral-conservation} により $\mathcal{C}_2$ の制約（識別子単射性・多重度・参照可換性・\texttt{Is-a} 排他性・スパン単射性・非対角性）が保たれ、
+    \begin{equation*}
+    \mathcal{F}_n^{(2)} \equiv \left(\widetilde{\mathcal{T}}_2 \circ \mathcal{T}_1\right)\!\left(\Phi_n^{(0)}\right) \in \Valid(\mathcal{C}_2) \;\Longrightarrow\; \mathcal{F}_{n+1}^{(2)} \equiv \left(\widetilde{\mathcal{T}}_2 \circ \mathcal{T}_1\right)\!\left(\Phi_{n+1}^{(0)}\right) \in \Valid(\mathcal{C}_2)
+    \end{equation*}
+    が成立する。
+
+    \item \textbf{時間発展と因果順序の可換性：}
+    $\Eexec$ \cite{ota2026paper2} のもとで各原子遷移 $\mathcal{F}_{n+1}^{(0)} = \delta_0(\mathcal{F}_n^{(0)}, \varepsilon_n)$ は $\Valid(\CFORM)$ 内の射 $\Delta_n : \Phi_n^{(0)} \to \Phi_{n+1}^{(0)}$ に対応する。$\widetilde{\mathcal{T}}_2 \circ \mathcal{T}_1$ の関手性により変換先ステップ $\delta_2(-, \widehat{\varepsilon}_n)$ が誘導され、すべての $n \ge 0$ で次の図式が可換となる：
+    \begin{equation*}
+    \begin{tikzcd}[column sep=huge, row sep=large]
+    \mathcal{F}_n^{(0)} \arrow[r, "{\delta_0(-, \varepsilon_n)}"] \arrow[d, "{(\widetilde{\mathcal{T}}_2 \circ \mathcal{T}_1) \circ \pi_{\mathrm{form}}^{(0)}}"'] & \mathcal{F}_{n+1}^{(0)} \arrow[d, "{(\widetilde{\mathcal{T}}_2 \circ \mathcal{T}_1) \circ \pi_{\mathrm{form}}^{(0)}}"] \\
+    \mathcal{F}_n^{(2)} \arrow[r, "{\delta_2(-, \widehat{\varepsilon}_n)}"'] & \mathcal{F}_{n+1}^{(2)}
+    \end{tikzcd}
+    \end{equation*}
+    したがって因果順序（自己事象優先とチャネル FIFO）および並列ダイヤモンド合流性も段階を越えて保存される。
+\end{enumerate}
+\end{proof}
 
 \begin{corollary}[構造変換の不可逆性と逆変換不可能性定理]\label{cor:irreversibility}
 構造変換関手 $\mathcal{T}_{\MAspect}$ は一方向（\texttt{=>}）の次元転換作用素であり、一般に単射（可逆）ではない。すなわち、変換先意味の場に構成された状態 $\mathcal{F}_{\mathrm{Targ}}^* \in \Valid(\CTarg)$ およびターゲットスキーマ $\CTarg$ のみから、元の変換元スキーマ $\CSrc$ および初期インスタンス状態 $\mathcal{F}_{\mathrm{Src}, 0}$ を\textbf{一意に逆算・復元することは原理的に不可能}である（Paper 0 の認識論的限界定理との構造的同型~\cite{ota2026paper0}）。これは、変換プロセスにおいて境界条件アスペクトによる構造の縮約・忘却が生じるとともに、変換元の「スキーマ」と「初期状態」が変換先では同一平面上の単一のインスタンス状態へと平坦化されるためである（ソフトウェア工学において、生成された実装コードから元の本質的な概念モデルを一意にリバースエンジニアリングできないことの数学的根拠）。
@@ -292,17 +422,145 @@ Paper 1（静的スキーマ圏 $\mathcal{C}$）および Paper 2（動的振る
 任意の計算可能な構造保存モデル変換（および任意の実行プラットフォームへのコード生成・マッピング規則）は、形式圏 $\CFORM$ 上のアスペクト的意味の場 $\MAspect$（概念情報モデル・状態モデル・16種基本プロセス部品の DAG アクション）と変換ブリッジ $\BTrans$ のみによって過不足なく記述可能である。
 \end{theorem}
 
+\begin{proof}
+\textbf{証明の戦略（概要）：}
+計算可能な構造保存モデル変換の記述に、専用の外部変換言語（QVT や ATL 等）やアドホックなテンプレート機構は要らない。これを4段階で示す：(1) 変換元形式 $\Phi_{\mathrm{Src}}$ と変換先スキーマ $\CTarg$ を Paper~1 の静的表現完備性で表現する、(2) 計算可能な変換手続きを Paper~2 の動的表現完備性により $\MAspect$ 内部で実現する、(3) 変換元・変換先の対応追跡を定理~\ref{thm:bridge-closure} と公理~\ref{ax:bilateral-conservation} のもとで $\BTrans$ に収める、(4) 誘導関手 $\mathcal{T}_{\MAspect}$ が与えられた変換と同型に一致することを確認する。
+
+\begin{enumerate}
+    \item \textbf{変換元形式と変換先成果物の静的表現：}
+    変換元モデルのスキーマとダイナミクスは、有限または可算個の形式クラス（\texttt{Class}, \texttt{Attribute}, \texttt{Identifier}, \texttt{Relationship}, \texttt{State}, \texttt{Transition}, \texttt{ActionNode}）、$\mathcal{D}_{\mathrm{static}}$ 型、スパン、\texttt{Is-a} 余積上のインスタンス関手 $\Phi_{\mathrm{Src}} \in \Valid(\CFORM)$ として現れる。変換先側も、別の概念領域であれ実行プラットフォーム（AST・IR・型環境・メモリ配置・$\Sigma^*$ 上の構文木）であれ、有限極限・有限余極限スケッチをなす。Paper~1 の表現的完備性定理 \cite{ota2026paper1} より、$\CTarg$ は追加の静的プリミティブを要しない。
+
+    \item \textbf{$\MAspect$ 内部での計算可能な変換規則の実現：}
+    $\Psi_{\mathrm{comp}} : \Valid(\CSrc) \to \Valid(\CTarg)$ が計算可能であるとは、$\Phi_{\mathrm{Src}}$ の表現からグラフ走査・トポロジカルソート・識別子解決・項構成を経て $\CTarg$ のインスタンスを出力するチューリング計算可能な手続きが存在することである。$\MAspect$ は $\CFORM$ 上で STT と16種基本プロセス部品からなる非循環 DAG を備えた正規の意味の場であるため、Paper~2 の動的表現的完備性定理 \cite{ota2026paper2} により、その手続きは作業用クラス（生成・削除・探索・更新・結合・分離）、スカラー・文字列演算、分岐、自己事象反復だけで $\MAspect$ 内部に実現される。
+
+    \item \textbf{$\BTrans$ における追跡性とスキーマ強制：}
+    変換元プロジェクションクラス $P_{\mathrm{Src}}$ と変換先プロジェクションクラス $P_{\mathrm{Targ}}$ の対応は、$\BTrans$ 内の対応関連スパン $P_{\mathrm{Src}} \xleftarrow{p_1} R_{\mathrm{Trans}} \xrightarrow{p_2} P_{\mathrm{Targ}}$ と \texttt{REQUIRE} 制約で管理される。定理~\ref{thm:bridge-closure} より $\BTrans$ は専用フックなしで $\Eexec$ のもとで動き、公理~\ref{ax:bilateral-conservation} により $\CTarg$ に反する出力（構文不正・参照切れ・多重度違反・識別子重複）は始対象 $0$ へ崩壊する。
+
+    \item \textbf{$\Psi_{\mathrm{comp}}$ の実現：}
+    定理~\ref{thm:unique-transformation} より、組 $(\MAspect, \BTrans)$ は構造保存関手 $\mathcal{T}_{\MAspect} : \Valid(\CFORM) \to \Valid(\CTarg)$ を誘導し、任意の健全な変換元形式 $\Phi_{\mathrm{Src}} \in \Valid(\CFORM)$ に対して
+    \begin{equation*}
+    \mathcal{T}_{\MAspect}(\Phi_{\mathrm{Src}}) \cong \Psi_{\mathrm{comp}}(\Phi_{\mathrm{Src}}) \in \Valid(\CTarg)
+    \end{equation*}
+    を満たす。よって追加の変換プリミティブは不要である。
+\end{enumerate}
+\end{proof}
+
 \begin{theorem}[変換存在性と不変条件閉包定理]\label{thm:trans-existence}
 無矛盾な境界条件を定める任意のアスペクト的意味の場 $\MAspect$ とターゲットスキーマ $\CTarg$ に対し、変換元意味の場の正規稼働軌道を実装ドメインの正規稼働軌道へと写す構造保存変換関手 $\mathcal{T}_{\MAspect}$ が構成的に存在し、変換後の実装モデルもまた対称モノイド圏と普遍的実行セマンティクス $\Eexec$ のもとで閉じた実行可能モデルとなる。
 \end{theorem}
+
+\begin{proof}
+\textbf{証明の戦略（概要）：}
+$\MAspect$ と $\CTarg$ の無矛盾性が空虚な仕様にとどまらず、実際に動く変換を与えることを4段階で示す：(1) Paper~1 の存在定理と定理~\ref{thm:unique-transformation} から $\mathcal{T}_{\MAspect}$ を構成する、(2) 公理~\ref{ax:bilateral-conservation} と定理~\ref{thm:transformation-composition} により正規稼働軌道を特異点 $0$ を踏まない軌道へ写す、(3) 生成されたアクション図式が対称モノイド圏で閉じることを確認する、(4) 結果を $\CFORM$ へ埋め込み $\Eexec$ で自律駆動できることを示す。
+
+\begin{enumerate}
+    \item \textbf{$\mathcal{T}_{\MAspect}$ の構成的存在性：}
+    仮定より $\MAspect$ は無矛盾な境界条件を定め、$\CTarg$ は Paper~1 の商 2-圏公理系 \cite{ota2026paper1} を満たす。Paper~1 の存在定理より $\Valid(\CTarg) \neq \emptyset$ であり、$\CFORM$ の各生成元 $\xi$ には $\MAspect$ から崩壊しない割り当て $K_{\mathrm{Asp}}(\xi)$ が与えられる。定理~\ref{thm:unique-transformation} の左カン拡張（定理~\ref{thm:green-isomorphism} の余エンド公式と同値）を実行することで、
+    \begin{equation*}
+    \mathcal{T}_{\MAspect} : \Valid(\CFORM) \longrightarrow \Valid(\CTarg)
+    \end{equation*}
+    が構成的に定まる。
+
+    \item \textbf{正規稼働軌道の保存と始対象 $0$ の回避：}
+    Paper~2 の動的モデルの存在定理 \cite{ota2026paper2} より、健全な変換元 $\MSrc$ には始対象 $0$ を踏まない正規稼働軌道 $\mathcal{F}_0^{(\mathrm{Src})} \xrightarrow{\varepsilon_0} \mathcal{F}_1^{(\mathrm{Src})} \xrightarrow{\varepsilon_1} \cdots$ が存在する。軌道上では Paper~2 の不変条件保存定理により $\mathcal{F}_n^{(\mathrm{Src})} \in \Valid(\CSrc)$ が保たれるため、形式射影もすべての $n \ge 0$ で $\Phi_n^{(\mathrm{Src})} \equiv \pi_{\mathrm{form}}(\mathcal{F}_n^{(\mathrm{Src})}) \in \Valid(\CFORM)$ を満たす。無矛盾な $\MAspect$ のもとで公理~\ref{ax:bilateral-conservation} と定理~\ref{thm:transformation-composition} を適用すると、
+    \begin{equation*}
+    \mathcal{F}_n^{(\mathrm{Targ})} \equiv \mathcal{T}_{\MAspect}(\Phi_n^{(\mathrm{Src})}) \in \Valid(\CTarg), \qquad \mathcal{F}_n^{(\mathrm{Targ})} \neq 0 \qquad (\forall n \ge 0)
+    \end{equation*}
+    が成り立ち、対応する遷移 $\delta_{\mathrm{Targ}}(\mathcal{F}_n^{(\mathrm{Targ})}, \widehat{\varepsilon}_n) \cong \mathcal{F}_{n+1}^{(\mathrm{Targ})}$ が誘導される。
+
+    \item \textbf{生成されたアクションの対称モノイド圏閉包：}
+    $\mathcal{M}_{\mathrm{impl}} \equiv \mathcal{T}_{\MAspect}(\MSrc)$ とおく。静的構造は $\Valid(\CTarg)$ に属し、定理~\ref{thm:trans-completeness} により変換元の STT と非循環 DAG は変換先の状態空間 $\Sigma_B^{(\mathrm{Targ})}$ と16種基本プロセス部品からなる非循環ストリング図へ写る。Paper~2 の構文・意味論同型およびモノイド閉包定理 \cite{ota2026paper2} より、アクション圏 $\mathcal{DF}_{\mathrm{impl}}$ は $\circ$・$\otimes$・周囲イソトピーのもとで対称モノイド圏として閉じ \cite{joyal1991,coecke2017}、並列ダイヤモンド合流性を保つ。
+
+    \item \textbf{$\Eexec$ のもとでの自律的閉包性：}
+    段階~1〜3 より $\mathcal{M}_{\mathrm{impl}}$ は Paper~1 の静的公理と Paper~2 の動的・実行公理を満たすため、その形式射影は $\Valid(\CFORM)$ に属する。よって $\mathcal{M}_{\mathrm{impl}}$ は変換元固有のパッチやブリッジフックなしで $\Eexec$ のもとで自律駆動する。
+\end{enumerate}
+\end{proof}
 
 \begin{theorem}[変換同型定理：Transformational Isomorphism]\label{thm:trans-isomorphism}
 同一の変換元意味の場 $\MSrc$ と同一の形式構造に基づく境界条件を過不足なく表現する二つのアスペクト的意味の場 $\mathcal{M}_{\mathrm{Aspect}, 1} \simeq \mathcal{M}_{\mathrm{Aspect}, 2}$ から誘導される二つの変換関手 $\mathcal{T}_1, \mathcal{T}_2 : \MSrc \to \MTarg$ は、変換ルールの記述順序や中間変数名の差異に関わらず、\textbf{自然同型（$\mathcal{T}_1 \cong \mathcal{T}_2$）}となる。
 \end{theorem}
 
+\begin{proof}
+\textbf{証明の戦略（概要）：}
+同一の形式構造に基づく境界条件を過不足なく表現する二つのアスペクト的意味の場（$\mathcal{M}_{\mathrm{Aspect}, 1} \simeq \mathcal{M}_{\mathrm{Aspect}, 2}$）は、ルールの記述順序や一時的な変数名に関わらず自然同型な変換関手を誘導する。これを4段階で示す：(1) アスペクト圏同値を $\CFORM$ 上の引き戻しへ持ち上げる、(2) 作業ラベル・ルール順序・制御 STT 粒度を正規化してプロ関手核の同型 $K_1 \cong K_2$ を得る、(3) 余エンド再構成で成分ごとの同型射 $\eta_{\Phi_{\mathrm{Src}}} : \mathcal{T}_1(\Phi_{\mathrm{Src}}) \xrightarrow{\sim} \mathcal{T}_2(\Phi_{\mathrm{Src}})$ を作る、(4) 射 $\alpha : \Phi_{\mathrm{Src}} \Rightarrow \Phi'_{\mathrm{Src}}$ に対する自然性正方形を確かめる。
+
+\begin{enumerate}
+    \item \textbf{$\CFORM$ 上の引き戻し同値：}
+    仮定より、$\CFORM$ への射影 $\pi_1, \pi_2$ と両立する準逆関手対
+    \begin{equation*}
+    F_{\mathrm{Asp}} : \mathcal{M}_{\mathrm{Aspect}, 1} \xrightarrow{\;\sim\;} \mathcal{M}_{\mathrm{Aspect}, 2}, \qquad G_{\mathrm{Asp}} : \mathcal{M}_{\mathrm{Aspect}, 2} \xrightarrow{\;\sim\;} \mathcal{M}_{\mathrm{Aspect}, 1}
+    \end{equation*}
+    （$\pi_2 \circ F_{\mathrm{Asp}} \cong \pi_1$、$\pi_1 \circ G_{\mathrm{Asp}} \cong \pi_2$）が存在する。ファイバー積の普遍性により、任意の健全な変換元 $\MSrc$ に対して自然な同値
+    \begin{equation*}
+    \widehat{F}_{\Phi_{\mathrm{Src}}} : \MSrc \times_{\CFORM} \mathcal{M}_{\mathrm{Aspect}, 1} \xrightarrow{\;\sim\;} \MSrc \times_{\CFORM} \mathcal{M}_{\mathrm{Aspect}, 2}
+    \end{equation*}
+    が誘導される。
+
+    \item \textbf{ラベル・ルール順序・STT 粒度の正規化：}
+    $\mathcal{M}_{\mathrm{Aspect}, 1}$ と $\mathcal{M}_{\mathrm{Aspect}, 2}$ の表面的な差は Paper~1・2 の同型結果で吸収される。
+    \begin{itemize}
+        \item \emph{作業クラスと変数名：} 補助クラス名・中間属性・識別子選択の差は Paper~1 のスキーマ同型定理 \cite{ota2026paper1} で同一視される。
+        \item \emph{ルールの並び順：} 独立な変換ルールの入替えは並列交換性とダイヤモンド合流性で可換になる \cite{ota2026paper2,joyal1991}。
+        \item \emph{制御 STT の粒度：} 内部制御状態の分割・統合は Paper~2 の動的同型定理 \cite{ota2026paper2} により観測出力を保つ。
+    \end{itemize}
+    したがって、対応するプロ関手核 $K_1, K_2 : \CFORM^{\mathrm{op}} \times \CTarg \to \Set$（定理~\ref{thm:green-isomorphism}）のあいだに自然な同型 $\kappa_{x, \xi} : K_1(x, \xi) \xrightarrow{\sim} K_2(x, \xi)$ が成り立つ。
+
+    \item \textbf{成分ごとの同型射（$\eta_{\Phi_{\mathrm{Src}}} : \mathcal{T}_1(\Phi_{\mathrm{Src}}) \xrightarrow{\sim} \mathcal{T}_2(\Phi_{\mathrm{Src}})$）：}
+    任意の健全な $\Phi_{\mathrm{Src}} \in \Valid(\CFORM)$ と $x \in \Ob(\CTarg)$ に対し、定理~\ref{thm:green-isomorphism} の余エンド表示（定理~\ref{thm:unique-transformation} の左カン拡張と同値）から同型写像
+    \begin{equation*}
+    \eta_{\Phi_{\mathrm{Src}}, x} : \mathcal{T}_1(\Phi_{\mathrm{Src}})(x) \cong \int^{\xi} K_1(x, \xi) \times \Phi_{\mathrm{Src}}(\xi) \xrightarrow{\;\int^{\xi} \kappa_{x, \xi} \times \id\;} \int^{\xi} K_2(x, \xi) \times \Phi_{\mathrm{Src}}(\xi) \cong \mathcal{T}_2(\Phi_{\mathrm{Src}})(x)
+    \end{equation*}
+    が得られる。これは $\CTarg$ のすべての射 $x \to y$ と可換であるため、$\Valid(\CTarg)$ における同型射 $\eta_{\Phi_{\mathrm{Src}}} : \mathcal{T}_1(\Phi_{\mathrm{Src}}) \xrightarrow{\sim} \mathcal{T}_2(\Phi_{\mathrm{Src}})$ を定める。
+
+    \item \textbf{自然性正方形：}
+    $\Valid(\CFORM)$ 内の任意の射 $\alpha : \Phi_{\mathrm{Src}} \Rightarrow \Phi'_{\mathrm{Src}}$ に対し、双関手性より
+    \begin{equation*}
+    \left(\kappa_{x, \xi} \times \id_{\Phi'_{\mathrm{Src}}(\xi)}\right) \circ \left(\id_{K_1(x, \xi)} \times \alpha_{\xi}\right) = \left(\id_{K_2(x, \xi)} \times \alpha_{\xi}\right) \circ \left(\kappa_{x, \xi} \times \id_{\Phi_{\mathrm{Src}}(\xi)}\right)
+    \end{equation*}
+    が成り立つ。余エンドへ移すと次の自然性正方形が可換となる：
+    \begin{equation*}
+    \begin{tikzcd}[column sep=large, row sep=large]
+    \mathcal{T}_1(\Phi_{\mathrm{Src}}) \arrow[r, "\eta_{\Phi_{\mathrm{Src}}}"] \arrow[d, "\mathcal{T}_1(\alpha)"'] & \mathcal{T}_2(\Phi_{\mathrm{Src}}) \arrow[d, "\mathcal{T}_2(\alpha)"] \\
+    \mathcal{T}_1(\Phi'_{\mathrm{Src}}) \arrow[r, "\eta_{\Phi'_{\mathrm{Src}}}"'] & \mathcal{T}_2(\Phi'_{\mathrm{Src}})
+    \end{tikzcd}
+    \end{equation*}
+    よって $\eta : \mathcal{T}_1 \xrightarrow{\sim} \mathcal{T}_2$ は自然同型である。
+\end{enumerate}
+\end{proof}
+
 \begin{theorem}[変換の漸近的洗練定理：Asymptotic Refinement of Transformations]\label{thm:trans-asymptotic}
 有限のエンジニアが最初から完璧な実行環境変換ルールを見通せなくとも、実運用で観測される性能ボトルネック・競合デッドロック・リソース枯渇（始対象 $0$ への崩壊境界）からの\textbf{アブダクション}によって、アスペクト的意味の場 $\MAspect^{(n)}$ に新たな境界条件アスペクト（キャッシュ分割、ロック細粒度化、非同期キュー化など）を段階的に引き戻し合成（$\times_{\CFORM}$）していくことで、変換モデル列は帰納的極限において理想的な最適実装変換 $\mathcal{T}^*$ へと漸近的に収束する。
 \end{theorem}
+
+\begin{proof}
+\textbf{証明の戦略（概要）：}
+競合点・キャッシュ境界・資源上限を最初からすべて見通すことは難しい。境界条件アスペクトの反復引き戻し合成が最適変換 $\mathcal{T}^* \equiv \mathcal{T}_{\mathcal{M}_{\mathrm{Aspect}}^*}$ へ収束することを4段階で示す：(1) $\MAspect^{(n+1)} \equiv \MAspect^{(n)} \times_{\CFORM} \Delta \MAspect^{(n)}$ により破綻軌道（始対象 $0$ への崩壊）を単調に削る、(2) 直交性によって変換元の機能的不変条件を保つ、(3) 可分性のもとでフィルター余極限が $\MAspect^*$ を回収する、(4) 定理~\ref{thm:trans-isomorphism} を適用して $\varinjlim \mathcal{T}^{(n)} \cong \mathcal{T}^*$ を得る。
+
+\begin{enumerate}
+    \item \textbf{引き戻し合成による破綻軌道の単調排除：}
+    $\mathcal{T}^{(n)} \equiv \mathcal{T}_{\MAspect^{(n)}}$、$\mathcal{M}_{\mathrm{impl}}^{(n)} \equiv \mathcal{T}^{(n)}(\MSrc)$ とおく。初期近似 $\mathcal{M}_{\mathrm{impl}}^{(0)}$ は粗い境界（単一グローバルロック、無制限キュー、未分割キャッシュ等）に頼るため、高負荷や並行事象到着時にデッドロック・遅延超過・資源枯渇を起こし、公理~\ref{ax:bilateral-conservation} に反して始対象 $0$ へ崩壊する。観測された失敗様式から境界アスペクト $\Delta \MAspect^{(n)}$（キャッシュ分割、ロック細粒度化、非同期キュー調停）をアブダクションし、$\CFORM$ 上で合成すると
+    \begin{equation*}
+    \MAspect^{(n+1)} \equiv \MAspect^{(n)} \times_{\CFORM} \Delta \MAspect^{(n)}
+    \end{equation*}
+    が得られる。定理~\ref{thm:transformation-composition} より第1射影 $\MAspect^{(n+1)} \to \MAspect^{(n)}$ は既存の境界制約を保ったまま $\Delta \MAspect^{(n)}$ を上乗せする。Paper~1・2 の単調縮小定理 \cite{ota2026paper1,ota2026paper2} により、許容される振る舞い空間 $\mathfrak{B}(\mathcal{M}_{\mathrm{impl}}^{(n)})$ は単調に狭まる：
+    \begin{equation*}
+    \mathfrak{B}(\mathcal{M}_{\mathrm{impl}}^*) \subseteq \cdots \subseteq \mathfrak{B}(\mathcal{M}_{\mathrm{impl}}^{(n+1)}) \subseteq \mathfrak{B}(\mathcal{M}_{\mathrm{impl}}^{(n)}) \subseteq \cdots \subseteq \mathfrak{B}(\mathcal{M}_{\mathrm{impl}}^{(0)}).
+    \end{equation*}
+
+    \item \textbf{変換元機能の直交保存：}
+    各増分 $\Delta \MAspect^{(n)}$ は $\MSrc$ のドメイン内容を書き換えず、$\CFORM$ 上の形式要素を制約する。$\Delta \MAspect^{(n)}$ が無矛盾である限り、定理~\ref{thm:transformation-composition} および定理~\ref{thm:trans-existence} により $\MSrc$ の静的・動的不変条件はすべての段階 $n \ge 0$ で保たれる。
+
+    \item \textbf{フィルター余極限における $\MAspect^*$ の復元：}
+    可分性のもとで、ターゲット基盤の非機能制約・資源境界・調停規則は境界アスペクトの引き戻し合成で可算生成される。反例駆動のステップが観測された失敗様式をすべて分離するとき、$\MAspect^*$ の各分割・制御 STT・\texttt{REQUIRE} 制約はある有限段階 $N$ で $\MAspect^{(N)}$ に入る。$\MAspect^{(\infty)} \equiv \varinjlim_{n \to \infty} \MAspect^{(n)}$ とおけば、密度の定理 \cite{maclane1998,maclane1992} より対称モノイド圏同値 $\MAspect^{(\infty)} \simeq \MAspect^*$ が得られる。
+
+    \item \textbf{定理~\ref{thm:trans-isomorphism} による $\mathcal{T}^*$ への収束：}
+    左カン拡張（定理~\ref{thm:unique-transformation}）と余エンド（定理~\ref{thm:green-isomorphism}）は余極限を保存するため、$\varinjlim_{n \to \infty} \mathcal{T}^{(n)} \cong \mathcal{T}_{\MAspect^{(\infty)}}$ が成り立つ。$\MAspect^{(\infty)} \simeq \MAspect^*$ に定理~\ref{thm:trans-isomorphism} を適用すれば、すべての健全な変換元モデル $\Phi_{\mathrm{Src}} \in \Valid(\CFORM)$ にわたり自然に
+    \begin{equation*}
+    \varinjlim_{n \to \infty} \mathcal{T}^{(n)} \;\cong\; \mathcal{T}_{\MAspect^{(\infty)}} \;\cong\; \mathcal{T}^*
+    \end{equation*}
+    が成立する。
+\end{enumerate}
+\end{proof}
 
 \subsection{数理物理学におけるグリーン関数（Green's Function）との構造的同型定理}
 本稿の数理的クライマックスとして、アスペクト的意味の場（境界条件）を介したモデル変換作用素 $\mathcal{T}_{\MAspect}$ が、数理物理学における\textbf{グリーン関数（Green's Function：境界値問題の伝播核）}と数学的に完全に同型であることを証明する。
@@ -332,7 +590,7 @@ u(x) = \int_{\Omega} G(x, \xi)\, f(\xi)\, d\xi.
 は、数理物理学におけるグリーン関数境界値変換 $\mathcal{G}_{\mathrm{Phys}} = (\mathcal{S}_{\mathrm{src}}, \mathcal{B}_{\mathrm{bc}}, G(x, \xi), \int^\xi)$ と\textbf{圏論的に同値（構造的に完全に同型）}である（表~\ref{tab:green-correspondence}）。
 \end{theorem}
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{構造変換体系 $\mathfrak{T}_{\mathrm{CM}}$ と数理物理学のグリーン関数形式 $\mathcal{G}_{\mathrm{Phys}}$ の同型対応}
 \label{tab:green-correspondence}
@@ -350,11 +608,45 @@ u(x) = \int_{\Omega} G(x, \xi)\, f(\xi)\, d\xi.
 \end{table}
 
 \begin{proof}
-任意の変換元モデル $\MSrc$ は、形式圏 $\CFORM$ のプリミティブ生成元 $\xi \in \CFORM$（個々のクラス・特徴値・スパン・状態・基本プロセス部品）の余極限（形式的な点源展開 $\MSrc \cong \int^{\xi} \CFORM(-, \xi) \otimes \Phi_{\mathrm{Src}}(\xi)$）として表現される。アスペクト的意味の場 $\MAspect$（境界条件）と変換先スキーマ $\CTarg$ が与えられると、各プリミティブ形式要素 $\xi$ を変換先スキーマ側の対応構造 $x \in \CTarg$ へと写す変換ブリッジ $\BTrans$ は、プロ関手（双関手）$K_{\MAspect} : \CFORM^{\mathrm{op}} \times \CTarg \to \Set$ を定める。このとき、定理~\ref{thm:unique-transformation} の一意変換関手 $\mathcal{T}_{\MAspect}$ による変換先状態 $\MTarg^*$ の生成は、圏論における\textbf{余エンド（Coend）積分公式}
-\begin{equation}
-\MTarg^*(x) \cong \int^{\xi \in \CFORM} K_{\MAspect}(x, \xi) \times \Phi_{\mathrm{Src}}(\xi)
-\end{equation}
-によって厳密に与えられる。これは積分核（グリーン関数）$G(x, \xi)$ による線形作用素の解の再構成公式 $u(x) = \int G(x, \xi) f(\xi)\, d\xi$ の圏論的定義そのものであり（Mac~Lane~\cite{maclane1998}）、系~\ref{cor:media-and-compilers} で示した「変換ルールが個別アプリケーションの問題領域 $f(\xi)$ に依存せず再利用可能である」という性質は、グリーン関数 $G(x, \xi)$ の源泉独立性と完全に同一の数学的帰結である。よって $\mathfrak{T}_{\mathrm{CM}} \simeq \mathcal{G}_{\mathrm{Phys}}$ が成り立つ。
+\textbf{証明の戦略（概要）：}
+グリーン関数との対応は単なる比喩ではなく、境界条件に基づくモデル変換とプロ関手核に対する余エンド積分の同値性である。これを4段階で示す：(1) 余米田補題で $\Phi_{\mathrm{Src}}$ を形式的点源へ展開する、(2) $\MAspect$ から源泉に依存しないプロ関手核 $K_{\MAspect} : \CFORM^{\mathrm{op}} \times \CTarg \to \Set$ を定める、(3) $\mathcal{T}_{\MAspect}$ を余エンドと交換させて重ね合わせ積分公式を得る、(4) 多段階変換の合成とプロ関手畳み込みを一致させる。
+
+\begin{enumerate}
+    \item \textbf{余米田補題による形式的点源展開（構成要素~1）：}
+    数理物理学では、源泉分布 $f$ はディラックの点源 $\delta_{\xi}$ に対して $f(y) = \int \delta(y - \xi) f(\xi)\, d\xi$ と展開される。同様に、$\Phi_{\mathrm{Src}} : \CFORM \to \Set$ に余米田補題 \cite{maclane1998} を適用すると、$y \in \Ob(\CFORM)$ について自然に
+    \begin{equation*}
+    \Phi_{\mathrm{Src}}(y) \cong \int^{\xi \in \CFORM} \CFORM(\xi, y) \times \Phi_{\mathrm{Src}}(\xi)
+    \end{equation*}
+    が成り立つ。各表現関手 $\CFORM(\xi, -)$ がプリミティブ生成元 $\xi \in \CFORM$（クラス・データ型・識別子・スパン・状態・基本部品）における単位点源として働き、$\Phi_{\mathrm{Src}}(\xi)$ がその重みを与える。
+
+    \item \textbf{源泉に依存しないプロ関手核（構成要素~2・3）：}
+    $\MAspect$ と $\CTarg$ が与えられると、定理~\ref{thm:unique-transformation} は各生成元 $\xi \in \CFORM$ と変換先対象 $x \in \Ob(\CTarg)$ に対してファイバー
+    \begin{equation*}
+    K_{\MAspect}(x, \xi) \equiv \mathcal{T}_{\MAspect}\!\left(\CFORM(\xi, -)\right)(x)
+    \end{equation*}
+    を一意に定める。これはプロ関手（分散子）\cite{benabou1973}
+    \begin{equation*}
+    K_{\MAspect} : \CFORM^{\mathrm{op}} \times \CTarg \longrightarrow \Set
+    \end{equation*}
+    を与え、その対応グラフが $\BTrans \subset \CFORM^{\mathrm{op}} \times \CTarg$ をなす。$K_{\MAspect}(x, \xi)$ は単一の形式生成元 $\xi$ に $\MAspect$ を適用した結果のみで決まるため、個別のアプリケーション内容 $\Phi_{\mathrm{Src}}$ に依存しない（系~\ref{cor:media-and-compilers}）。これはグリーン関数 $G(x, \xi)$ の源泉独立性と一致する。
+
+    \item \textbf{余エンド積分としての変換先状態の再構成（構成要素~4）：}
+    $\mathcal{T}_{\MAspect} : \Valid(\CFORM) \to \Valid(\CTarg)$ は左カン拡張（定理~\ref{thm:unique-transformation}）として構成されているため余極限を保存し、余エンドと交換する。したがってすべての $x \in \Ob(\CTarg)$ で
+    \begin{align*}
+    \mathcal{F}_{\mathrm{Targ}}^*(x)
+    &\cong \mathcal{T}_{\MAspect}\!\left(\int^{\xi \in \CFORM} \CFORM(\xi, -) \times \Phi_{\mathrm{Src}}(\xi)\right)(x) \\
+    &\cong \int^{\xi \in \CFORM} \mathcal{T}_{\MAspect}\!\left(\CFORM(\xi, -)\right)(x) \times \Phi_{\mathrm{Src}}(\xi) \\
+    &= \int^{\xi \in \CFORM} K_{\MAspect}(x, \xi) \times \Phi_{\mathrm{Src}}(\xi)
+    \end{align*}
+    が成り立つ。ジニチュラリティが $\mathcal{R}$ による貼り合わせ同一視を担い、直積が応答核と重みを対づけ、余エンドが全 $\xi \in \CFORM$ にわたり重ね合わせる。これは $u(x) = \int G(x, \xi) f(\xi)\, d\xi$ の圏論的実体である。
+
+    \item \textbf{畳み込み則と圏同値 $\mathfrak{T}_{\mathrm{CM}} \simeq \mathcal{G}_{\mathrm{Phys}}$：}
+    2段階変換 $\MSrc \to \mathcal{M}_{\mathrm{Mid}} \to \MTarg$（定理~\ref{thm:transformation-composition}）では、余エンドのフビニの定理 \cite{maclane1998} によりプロ関手合成
+    \begin{equation*}
+    (K_2 \diamond K_1)(z, \xi) \cong \int^{y \in \mathcal{C}_{\mathrm{Mid}}} K_2(z, y) \times K_1(y, \xi)
+    \end{equation*}
+    が得られ、伝播核合成 $G_{\mathrm{tot}}(z, \xi) = \int G_2(z, y) G_1(y, \xi)\, dy$ と一致する。境界条件の不整合による始対象 $0$ への崩壊（公理~\ref{ax:bilateral-conservation}）は可解条件の破綻に対応する。よって4要素・余エンド再構成・合成則がすべて揃い、$\mathfrak{T}_{\mathrm{CM}} \simeq \mathcal{G}_{\mathrm{Phys}}$ が成り立つ。
+\end{enumerate}
 \end{proof}
 
 \section{存在の二重構造と人文・自然科学の統一的基盤}

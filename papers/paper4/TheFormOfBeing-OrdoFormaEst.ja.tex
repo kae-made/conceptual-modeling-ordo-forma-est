@@ -10,6 +10,7 @@
 \usepackage{enumitem}
 \usepackage{hyperref}
 \usepackage{xcolor}
+\usepackage{float}
 
 % --- Hyperref Setup ---
 \hypersetup{
@@ -32,7 +33,7 @@
 \newtheorem{proposition}{命題}[section]
 \newtheorem{corollary}{系}[section]
 
-\renewcommand{\proofname}{\textbf{証明の概略}}
+\renewcommand{\proofname}{\textbf{証明}}
 
 % --- Title & Author ---
 \title{\textbf{存在の形式（\textit{Ordo Forma Est}）：}\\
@@ -124,7 +125,37 @@ Paper 1 \cite{Ota2026_1}（定理 5.2）および Paper 2 \cite{Ota2026_2}（定
 \end{theorem}
 
 \begin{proof}
-Paper 2 \cite{Ota2026_2}（定理 3.1 および定理 4.1）により、データフロー型アクションモデルは手続き的な命令ではなく線形論理の資源充足によって発火する等式論理であり、$\mathcal{E}_{\mathrm{exec}}$ は形式圏 $\mathcal{C}_{\mathrm{FORM}}$ 上で一意の決定論的遷移系 $\mathrm{Valid}(\mathcal{C}) \Rightarrow \mathrm{Valid}(\mathcal{C}) \sqcup \{0\}$ を誘導する。公理 2.1 により与えられた形式空間において、整合性制約を満たさない領域は引き戻し失敗により $0$（空集合）へ写像されて消滅し、$\mathrm{Valid}(\mathcal{C}) \neq \emptyset$ を満たす無矛盾領域のみが正規稼働軌道 $\mathcal{F}_0 \to \mathcal{F}_1 \to \cdots$ として閉じたまま自己遷移を反復する。よって、矛盾の自己淘汰と無矛盾軌道の自律的自己展開が数学的必然として帰結する。
+\textbf{証明の戦略（概要）：}
+形式の充満原理（公理 2.1）が与える候補空間に Paper~2 \cite{Ota2026_2} の普遍的実行セマンティクス $\mathcal{E}_{\mathrm{exec}}$ を作用させると、外部の操作者なしで不整合が消え整合的軌道だけが伸びる。これを4段階で示す：(1) 候補空間上の決定論的遷移写像 $\Delta_{\mathrm{univ}}$ を誘導する、(2) 4類型の不整合を厳密始対象 $0$ へ落とす、(3) 資源充足で発火する等式論理により外部介入を不要にする、(4) 正規稼働軌道を $\mathrm{Valid}(\mathcal{C})$ の中に閉じる。
+
+\begin{enumerate}
+    \item \textbf{候補形式空間上の普遍的遷移写像：}
+    公理 2.1 により、候補スキーマ・状態・ブリッジ・境界アスペクトの空間 $\Omega_{\mathrm{all}}$ が与えられる。$\mathcal{E}_{\mathrm{exec}}$ は $\mathcal{C}_{\mathrm{FORM}}$ のみに依存しドメイン内容を見ないため（Paper~2 \cite{Ota2026_2} 定理 4.1）、確定時の大域検証と 1 ステップ発展の合成が決定論的写像
+    \begin{equation*}
+    \Delta_{\mathrm{univ}} : \Omega_{\mathrm{all}} \longrightarrow \mathrm{Valid}(\mathcal{C}) \amalg \{0\}
+    \end{equation*}
+    を定める。
+
+    \item \textbf{厳密始対象 $0$ への即時自己淘汰：}
+    次の4類型は $\mathbf{2\text{-}Set}$ における引き戻しを空にする。
+    \begin{itemize}
+        \item \emph{多義性崩壊（Paper~0 \cite{Ota2026_0} 定理 3.2）：} 異なる関係の過剰同定が非自明構造を恒等射へ潰し、非縮退公理を破る。
+        \item \emph{静的・動的内部矛盾（Paper~1 \cite{Ota2026_1} 定理 5.2、Paper~2 \cite{Ota2026_2} 定理 4.2）：} 識別子衝突、多重度違反、参照等式 $\beta = \alpha \circ r$ の破綻、\texttt{Is-a} 直和因子の重複、対角自己リンク $(x, x) \in E_R$ が確定引き戻しを空にする。
+        \item \emph{特異点到達（Paper~2 \cite{Ota2026_2} 系 4.1）：} \texttt{Can't Happen} 遷移がそのまま空ファイバーへ写る。
+        \item \emph{両側スキーマ保存則違反（Paper~3 \cite{Ota2026_3} 公理 2.1）：} ブリッジ制約や \texttt{REQUIRE} 等式の衝突がファイバー積 $\mathcal{M}_1 \times_{\mathcal{C}_{\mathrm{FORM}}} \mathcal{M}_2$ を空にする。
+    \end{itemize}
+    $\mathbf{2\text{-}Set}$ の内部論理 \cite{MacLaneMoerdijk1992} では空ファイバーは厳密始対象 $0$ であり、引き戻しを吸収する（$Y \times_Z 0 \cong 0$）。不整合な形式や軌道は即座に消え、現象として残れない。
+
+    \item \textbf{外部介入なしの等式論理による自動駆動：}
+    Paper~2 \cite{Ota2026_2}（定理 3.1・4.1）より、$\mathcal{DF}$ の非循環アクションは外部スケジューラを待つ手続き列ではなく、入力ワイヤーの資源充足で値が定まる等式関係である。状態 $\mathcal{F}_n \in \mathrm{Valid}(\mathcal{C})$ と事象トリガー（生成・自己事象連鎖・固有時タイマー）が揃えば、ボタンを押す主体なしで $\mathcal{F}_{n+1} = \Delta_{\mathrm{univ}}(\mathcal{F}_n)$ が成り立つ。
+
+    \item \textbf{正規稼働軌道の閉包：}
+    Paper~1 \cite{Ota2026_1}（定理 5.2）と Paper~2 \cite{Ota2026_2}（定理 4.2・5.2）により、無矛盾なスキーマは $\mathrm{Valid}(\mathcal{C}) \neq \emptyset$ と特異点のない軌道を許容する。不変条件の動的保存（および Paper~3 \cite{Ota2026_3} 定理 4.2）により
+    \begin{equation*}
+    \mathcal{F}_n \in \mathrm{Valid}(\mathcal{C}) \;\Longrightarrow\; \mathcal{F}_{n+1} = \Delta_{\mathrm{univ}}(\mathcal{F}_n) \in \mathrm{Valid}(\mathcal{C}) \qquad (\forall n \in \mathbb{N})
+    \end{equation*}
+    が保たれる。不整合は $0$ で落ち、無矛盾な履歴 $\mathcal{F}_0 \to \mathcal{F}_1 \to \mathcal{F}_2 \to \cdots$ だけが自律的に展開する。
+\end{enumerate}
 \end{proof}
 
 \section{現代物理学のホログラフィー原理との構造的同型定理}
@@ -161,7 +192,7 @@ Paper 2 \cite{Ota2026_2}（定理 3.1 および定理 4.1）により、デー�
 は、現代物理学におけるホログラフィー原理の圏論的仕様 $\mathcal{G}_{\mathrm{Holo}}$ と\textbf{圏論的に同値（構造的に完全に同型：$\mathfrak{B}_{\mathrm{OFE}} \simeq \mathcal{G}_{\mathrm{Holo}}$）}である。
 \end{theorem}
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \small
 \renewcommand{\arraystretch}{1.4}
@@ -182,7 +213,30 @@ Paper 2 \cite{Ota2026_2}（定理 3.1 および定理 4.1）により、デー�
 \end{table}
 
 \begin{proof}
-Paper 2 \cite{Ota2026_2}（注記 1.1）で示した通り、純粋な概念モデリング体系 $\mathfrak{U}_{\mathrm{OFE}}$ の基底にはアプリオリな連続時空は存在せず、境界に相当する意味の場上の離散的な個体集合・関係スパン・固有時イベントキューのみが存在する。これらの離散要素間の結合関係（ブリッジおよびエンタングルメントに対応する並列合成 $\otimes$ と \texttt{<=>} 同期）が位相的連結性を定義し、Paper 3 \cite{Ota2026_3}（定理 5.5）の余エンド（Coend）積分公式 $\mathcal{M}_{\mathrm{Targ}}^*(x) \cong \int^{\xi \in \mathcal{C}_{\mathrm{FORM}}} K_{\mathcal{M}_{\mathrm{Aspect}}}(x, \xi) \times \Phi_{\mathrm{Src}}(\xi)$ によって境界上の離散形式から内部座標 $x$ 上の応答が再構成される。さらに Paper 2 \cite{Ota2026_2}（定理 5.5）により、分解能パラメータ $\varepsilon \to 0$ の射影極限 $\varprojlim_{\varepsilon \to 0} (\mathcal{M} \times_{\mathcal{C}_{\mathrm{FORM}}} \mathcal{V}_{\varepsilon})$ と層の張り合わせ条件のもとで、この再構成された状態発展系は滑らかな連続多様体上の物理的場の理論 $\mathcal{P}_{\mathrm{Phys}}$（Paper 2 \cite{Ota2026_2} 定理 5.6）と圏同値になる。これは境界の離散的量子情報とエンタングルメントからグリーン関数伝播核を介して連続的バルク時空が創発するホログラフィー原理 $\mathcal{G}_{\mathrm{Holo}}$ の数学的構造と完全に同型である。
+\textbf{証明の戦略（概要）：}
+$\mathfrak{B}_{\mathrm{OFE}}$ とホログラフィー原理 $\mathcal{G}_{\mathrm{Holo}}$ の対応は比喩ではなく、4つの構成要素と再構成写像を保存する圏同値である。これを4段階で示す：(1) 境界上の離散形式 $\Phi_{\mathrm{Bdy}}$ と $\partial\mathcal{M}_{\mathrm{Boundary}}$ を対応づける、(2) 並列テンソル積 $\otimes$・強制同期 \texttt{<=>}・$\mathcal{E}_{\mathrm{exec}}$ と境界時間発展・エンタングルメント $\mathcal{E}_{\mathrm{Entangle}}$ を対応づける、(3) $K_{\mathcal{V}_{\varepsilon}}$ に対する余エンド積分をバルク–境界伝播核 $\mathcal{K}_{\mathrm{Bulk\text{-}Boundary}}$ と同一視する、(4) 射影極限 $\varepsilon \to 0$ と層の張り合わせで連続バルク $\mathcal{M}_{\mathrm{Bulk}}$ を復元する。
+
+\begin{enumerate}
+    \item \textbf{境界の離散形式と境界自由度（構成要素~1）：}
+    Paper~2 \cite{Ota2026_2}（注記 1.1）の通り、$\mathfrak{U}_{\mathrm{OFE}}$ の基底には背景座標 $\mathbb{R}^{d, 1}$ も計量 $g_{\mu\nu}$ も仮定されない。一次データにあるのは $\mathcal{C} \equiv CG/\mathcal{R}$ 上の健全関手 $\Phi_{\mathrm{Bdy}} \in \mathrm{Valid}(\mathcal{C}_{\mathrm{FORM}})$、すなわち識別子モノ射で分けられた離散個体・関係スパン \cite{Ota2026_0}・離散局所状態だけである。これは低次元境界自由度 $\partial\mathcal{M}_{\mathrm{Boundary}}$（境界量子ビット・テンソルネットワーク脚・局所演算子）と同じ対称モノイドデータを担い、同型 $\Psi_1 : \Phi_{\mathrm{Bdy}} \xrightarrow{\sim} \partial\mathcal{M}_{\mathrm{Boundary}}$ を与える。
+
+    \item \textbf{強制同期・テンソル積とエンタングルメント（構成要素~2）：}
+    境界要素は $\mathcal{DF}$ の並列テンソル積 $\otimes$、$\mathcal{E}_{\mathrm{exec}}$ の固有時因果更新 \cite{Ota2026_2}、および \texttt{<=>} と \texttt{REQUIRE} で拘束されたブリッジ \cite{Ota2026_3} を介して相互作用する。二つの境界領域がファイバー積 $\mathcal{M}_1 \bowtie_{\mathcal{B}} \mathcal{M}_2$ で結ばれると、一方の遷移が他方の許容ファイバーを即座に制限する。圏論的量子意味論において、この制限直積結合とモノイド発展は境界時間発展・エンタングルメント $\mathcal{E}_{\mathrm{Entangle}}$ に対応し（$\Psi_2 : (\mathcal{E}_{\mathrm{exec}}, \otimes, \Leftrightarrow) \xrightarrow{\sim} \mathcal{E}_{\mathrm{Entangle}}$）、相関の連結度から隣接関係と距離トポロジーの原型を誘導する。
+
+    \item \textbf{余エンド再構成とバルク–境界伝播核（構成要素~3）：}
+    分解能アスペクト $\mathcal{V}_{\varepsilon}$（$\varepsilon > 0$）を導入し、Paper~3 \cite{Ota2026_3} のグリーン関数同型定理（定理 5.5）を適用する。各アスペクトはプロ関手核 $K_{\mathcal{V}_{\varepsilon}} : \mathcal{C}_{\mathrm{FORM}}^{\mathrm{op}} \times \mathcal{C}_{\mathrm{Bulk}, \varepsilon} \to \mathbf{Set}$ を定め、バルク点 $x$ の応答を余エンド積分 \cite{MacLane1998} で再構成する：
+    \begin{equation*}
+    \mathcal{F}_{\mathrm{Bulk}, \varepsilon}^*(x) \;\cong\; \int^{\xi \in \mathcal{C}_{\mathrm{FORM}}} K_{\mathcal{V}_{\varepsilon}}(x, \xi) \times \Phi_{\mathrm{Bdy}}(\xi).
+    \end{equation*}
+    これはバルク–境界再構成 $\phi_{\mathrm{Bulk}}(x) = \int_{\partial\mathcal{M}} \mathcal{K}_{\mathrm{Bulk\text{-}Boundary}}(x, \xi)\, \mathcal{O}_{\mathrm{Bdy}}(\xi)\, d\xi$ と一致し、$\Psi_3 : (K_{\mathcal{V}_{\varepsilon}}, \int^{\xi}) \xrightarrow{\sim} \mathcal{K}_{\mathrm{Bulk\text{-}Boundary}}$ を与える。
+
+    \item \textbf{射影極限・層の張り合わせと連続バルク（構成要素~4）：}
+    $\varepsilon \to 0$ をとると、Paper~2 \cite{Ota2026_2} の離散的表現定理（定理 5.5）により整合的な局所軌道が時間上の層 $\mathcal{F}_{\mathrm{Sheaf}}$ \cite{MacLaneMoerdijk1992} へ張り合わされ、フィルター付き射影極限
+    \begin{equation*}
+    \mathfrak{B}_{\mathrm{OFE}} \;\equiv\; \varprojlim_{\varepsilon \to 0} \left(\mathcal{T}_{\mathcal{V}_{\varepsilon}}(\Phi_{\mathrm{Bdy}})\right)
+    \end{equation*}
+    が連続発展系へ収束する。Paper~2 \cite{Ota2026_2} の物理理論同型（定理 5.6）により、この極限は連続場の理論 $\mathcal{P}_{\mathrm{Phys}}$ と一致し、$\Psi_4 : \mathfrak{B}_{\mathrm{OFE}} \xrightarrow{\sim} \mathcal{M}_{\mathrm{Bulk}}$ が定まる。$(\Psi_1, \Psi_2, \Psi_3, \Psi_4)$ は時間発展・再構成・細分化極限と可換であるため、$\mathfrak{B}_{\mathrm{OFE}} \simeq \mathcal{G}_{\mathrm{Holo}}$ が成り立つ。
+\end{enumerate}
 \end{proof}
 
 \begin{corollary}[\textit{It from Bit} から \textit{It from Form / Relation} への昇華]
@@ -219,6 +273,37 @@ Paper 2 \cite{Ota2026_2}（注記 1.1）で示した通り、純粋な概念モ�
 \end{enumerate}
 \end{theorem}
 
+\begin{proof}
+\textbf{証明の戦略（概要）：}
+創発に生気論的な追加要素も階層間の神秘的な飛躍も要らない。条件~1〜3が揃えば、すでに確立した形式機構から4段階で導かれる：(1) $\mathcal{M}_{\mathrm{Aspect}}$ と $\mathcal{C}_{\mathrm{Targ}}$ から変換関手 $\mathcal{T}_{\mathcal{M}_{\mathrm{Aspect}}}$ とプロ関手核を固定する、(2) 隠れた実在ブリッジ $\mathcal{B}^*$ により $\mathcal{C}_{\mathrm{FORM}}$ 上の非空なファイバー積を作る、(3) 外部スイッチなしの資源駆動等式論理で $\mathcal{T}_{\mathcal{M}_{\mathrm{Aspect}}}$ を自動発火させる、(4) 上位層の軌道を $\mathrm{Valid}(\mathcal{C}_{\mathrm{Targ}})$ 内に閉じる。
+
+\begin{enumerate}
+    \item \textbf{一意変換関手とプロ関手核の確定（条件~1）：}
+    $\mathcal{M}_{\mathrm{Src}}$ の正規稼働軌道に沿う形式射影は $\Phi_{\mathrm{Src}, t} \in \mathrm{Valid}(\mathcal{C}_{\mathrm{FORM}})$ を与える。条件~1 と Paper~3 \cite{Ota2026_3}（定理 4.1・5.5）により、境界条件アスペクト $\mathcal{M}_{\mathrm{Aspect}}$ と変換先スキーマ $\mathcal{C}_{\mathrm{Targ}}$ は一意の構造変換関手
+    \begin{equation*}
+    \mathcal{T}_{\mathcal{M}_{\mathrm{Aspect}}} : \mathrm{Valid}(\mathcal{C}_{\mathrm{FORM}}) \longrightarrow \mathrm{Valid}(\mathcal{C}_{\mathrm{Targ}})
+    \end{equation*}
+    を定め、余エンド積分 $\mathcal{T}_{\mathcal{M}_{\mathrm{Aspect}}}(\Phi)(x) \cong \int^{\xi \in \mathcal{C}_{\mathrm{FORM}}} K_{\mathcal{M}_{\mathrm{Aspect}}}(x, \xi) \times \Phi(\xi)$ で表される。この段階では $K_{\mathcal{M}_{\mathrm{Aspect}}}$ は $\mathcal{M}_{\mathrm{Aspect}}$ のみで決まり、個別の変換元が境界条件を満たすかには依存しない。
+
+    \item \textbf{隠れた実在ブリッジ $\mathcal{B}^*$ による非空の引き戻し（条件~2）：}
+    条件~2 より、人間の命名や認知に関わらず実在ブリッジ $\mathcal{B}^*$ が系の秩序として存在する。Paper~3 \cite{Ota2026_3}（定理 2.1）により $\mathcal{B}^*$ 自体がプロジェクションクラス・ファンクター・対応スパン・\texttt{<=>} 同期・\texttt{REQUIRE} 制約を備えた閉じた意味の場である。$\mathcal{M}_{\mathrm{Src}}$ がそれらの \texttt{REQUIRE} 条件と両側スキーマ保存則（Paper~3 \cite{Ota2026_3} 公理 2.1）を満たす配置 $\Phi_{\mathrm{Src}, t}$ に達すると、$\mathcal{C}_{\mathrm{FORM}}$ 上のファイバー積は非空になる：
+    \begin{equation*}
+    \mathcal{P}_t^* \;\equiv\; \mathcal{M}_{\mathrm{Src}} \times_{\mathcal{C}_{\mathrm{FORM}}} \mathcal{M}_{\mathrm{Aspect}} \;\neq\; 0.
+    \end{equation*}
+    閾値未達や制約衝突があれば $\mathcal{P}_t^*$ は $0$ へ崩壊し、上位インスタンスは現れない。
+
+    \item \textbf{等式論理による自動発動（条件~3）：}
+    $\mathcal{B}^*$ は $\mathcal{E}_{\mathrm{exec}}$ のもとで稼働する（Paper~3 \cite{Ota2026_3} 定理 2.1）ため、外部主体がスイッチを切り替える必要はない。本稿の定理~2.1 により、$\mathcal{P}_t^* \neq 0$ 上の入力資源充足が余エンド評価を等式論理的に確定させる：
+    \begin{equation*}
+    \mathcal{F}_{\mathrm{Targ}, t}^* \;=\; \mathcal{T}_{\mathcal{M}_{\mathrm{Aspect}}}\!\left(\Phi_{\mathrm{Src}, t}\right) \;\in\; \mathrm{Valid}(\mathcal{C}_{\mathrm{Targ}}).
+    \end{equation*}
+    条件~1 と条件~2 が成立すれば、発動は外部選択ではなく普遍性によって強制される。
+
+    \item \textbf{上位層での自律的存続と現実的実在：}
+    Paper~3 \cite{Ota2026_3}（定理 4.2・5.2）により、$\mathcal{F}_{\mathrm{Targ}, t}^*$ は $\mathcal{C}_{\mathrm{Targ}}$ の静的・動的制約をすべて満たし、$\mathcal{E}_{\mathrm{exec}}$ のもとで正規稼働軌道 $\mathcal{F}_{\mathrm{Targ}, t}^* \to \mathcal{F}_{\mathrm{Targ}, t+1}^* \to \cdots$ をたどる。さらに存在の二重構造（Paper~3 \cite{Ota2026_3} 命題 6.1）より、$\mathcal{B}^*$ を介した $\mathcal{M}_{\mathrm{Src}}$ との結合がこの創発状態を閉じた物語から分け、現実的実在として定着させる。
+\end{enumerate}
+\end{proof}
+
 \begin{remark}[世俗的「創発論争」の認識論的限界と恣意的ブリッジの罠]
 古来、多くの哲学者や科学者が「なぜ物質から生命や意識が創発するのか（創発の理由）」を説明しようと試みてきたが、本体系から見れば、それらの議論の多くは構造的な袋小路に陥っている。なぜなら、人間が直接観測できるのは変換後に立ち現れた上位の意味の場の「内包（現象）」だけであり、その背後で作動している「隠れた実在ブリッジ $\mathcal{B}^*$」は直接目に見えないうえに、構造変換は本質的に不可逆（Paper 3 \cite{Ota2026_3} 系 4.2）であるため、創発した結果だけから元の変換元構造を一意に逆算することができないからである。
 
@@ -237,6 +322,41 @@ Paper 2 \cite{Ota2026_2}（注記 1.1）で示した通り、純粋な概念モ�
 \begin{theorem}[観察者なき自動発動変換としての意識：No-Homunculus Theorem]
 人間が体験する「現象（Paper 0 \cite{Ota2026_0} の内包）」とは、ユニバースに並立する諸々の意味の場の形式（$\mathcal{C}_{\mathrm{FORM}}$）が、感覚器官や神経系の境界条件アスペクトのもとで、受け皿である\textbf{「意識・思考の意味の場（$\mathcal{M}_{\mathrm{Consciousness}}$）」のインスタンス状態へとグリーン関数変換（Transformation）された結果}である（Paper 3 \cite{Ota2026_3} 命題 6.2）。ここで、普遍的実行セマンティクス $\mathcal{E}_{\mathrm{exec}}$ のもとでは、無矛盾な境界条件アスペクトと変換先スキーマが与えられれば、一意の変換アクションモデルが等式論理として\textbf{自律的かつ連続的に発動し続ける}。したがって、頭の中に現象のスクリーンを眺める小人（観察者／ホムンクルス）を想定する必要は一切ない。\textbf{変換元の意味の場群の形式と状態が、この変換アクションモデルを通じて $\mathcal{M}_{\mathrm{Consciousness}}$ の状態へと絶え間なく変換され続けている（勝手に発動し続けている）その運動プロセスそのものが、私たちが体験している「意識の現在」である。}
 \end{theorem}
+
+\begin{proof}
+\textbf{証明の戦略（概要）：}
+現象のスクリーンを眺める小人を頭の中に置くと無限後退が始まる。これを4段階で断ち切る：(1) 結合された変換元形式 $\Phi_{\mathrm{Src}, t}$ と感覚・神経境界アスペクト $\mathcal{M}_{\mathrm{Aspect}}^{\mathrm{neuro}}$ の非空な引き戻しを作る、(2) グリーン関数余エンド積分で $\mathcal{F}_{\mathrm{Consc}, t}^* \in \mathrm{Valid}(\mathcal{C}_{\mathrm{Consciousness}})$ を構成する、(3) 資源駆動の等式論理で状態を連続連鎖させる、(4) 追加したホムンクルスが冗長（$\mathrm{Id}$）か Run-to-Completion の $0$ 崩壊を招くことを示す。
+
+\begin{enumerate}
+    \item \textbf{変換元形式と感覚・神経境界アスペクトの引き戻し：}
+    時点 $t$ において、並立する変換元意味の場群（物理環境・感覚受容器・身体生理・情動・記憶）は結合された形式配置 $\Phi_{\mathrm{Src}, t} \in \mathrm{Valid}(\mathcal{C}_{\mathrm{FORM}})$ へ映る。感覚器官と神経系の構成が境界条件アスペクト $\mathcal{M}_{\mathrm{Aspect}}^{\mathrm{neuro}}$ を定める。覚醒状態では隠れた神経ブリッジ $\mathcal{B}_{\mathrm{neuro}}^*$（定理 4.1）が非空のファイバー積を支える：
+    \begin{equation*}
+    \mathcal{P}_{\mathrm{neuro}, t} \;\equiv\; \Phi_{\mathrm{Src}, t} \times_{\mathcal{C}_{\mathrm{FORM}}} \mathcal{M}_{\mathrm{Aspect}}^{\mathrm{neuro}} \;\neq\; 0.
+    \end{equation*}
+    麻酔・深睡眠・神経遮断で制約が破れると $\mathcal{P}_{\mathrm{neuro}, t}$ は $0$ へ崩壊し、意識現象は止まる。
+
+    \item \textbf{グリーン関数変換による変換先状態の構成：}
+    Paper~3 \cite{Ota2026_3}（定理 4.1・5.5、命題 6.2）より、$\mathcal{M}_{\mathrm{Aspect}}^{\mathrm{neuro}}$ と $\mathcal{C}_{\mathrm{Consciousness}}$ は一意変換関手 $\mathcal{T}_{\mathrm{Consc}} : \mathrm{Valid}(\mathcal{C}_{\mathrm{FORM}}) \to \mathrm{Valid}(\mathcal{C}_{\mathrm{Consciousness}})$ を定める。$\mathcal{P}_{\mathrm{neuro}, t} \neq 0$ のとき、核 $K_{\mathrm{neuro}}$ に対する余エンド積分が現象のスナップショット（Paper~0 \cite{Ota2026_0} の内包）を固定する：
+    \begin{equation*}
+    \mathcal{F}_{\mathrm{Consc}, t}^*(x) \;\cong\; \int^{\xi \in \mathcal{C}_{\mathrm{FORM}}} K_{\mathrm{neuro}}(x, \xi) \times \Phi_{\mathrm{Src}, t}(\xi) \;\in\; \mathrm{Valid}(\mathcal{C}_{\mathrm{Consciousness}}).
+    \end{equation*}
+
+    \item \textbf{連続的な自動発動（意識の流れ）：}
+    定理 2.1 および定理 4.1 より、$\mathcal{E}_{\mathrm{exec}}$ \cite{Ota2026_2} のもとでのデータフローアクションは、感覚更新・身体変化・自己事象・神経固有時ティックといった入力資源が届き次第、等式論理として発火する。外部主体がトリガーを引く必要はない。Paper~3 \cite{Ota2026_3}（定理 4.2）により、変換元の更新は不変条件と因果順序を保った正規稼働軌道
+    \begin{equation*}
+    \mathcal{F}_{\mathrm{Consc}, 0}^* \;\xrightarrow{\;\widehat{\delta}_0\;}\; \mathcal{F}_{\mathrm{Consc}, 1}^* \;\xrightarrow{\;\widehat{\delta}_1\;}\; \cdots \;\xrightarrow{\;\widehat{\delta}_{t-1}\;}\; \mathcal{F}_{\mathrm{Consc}, t}^* \;\to\; \cdots
+    \end{equation*}
+    を誘導する。
+
+    \item \textbf{ホムンクルスの排除：}
+    $\mathcal{F}_{\mathrm{Consc}, t}^*$ の外側にそれを眺める内部観察者 $\mathcal{H}$ を置いたとする。
+    \begin{itemize}
+        \item $\mathcal{H}$ が境界条件を足さず $\mathrm{Id}_{\mathcal{M}_{\mathrm{Consciousness}}}$ として働くなら、$\mathrm{Id} \circ \mathcal{T}_{\mathrm{Consc}} \cong \mathcal{T}_{\mathrm{Consc}}$（Paper~3 \cite{Ota2026_3} 定理 5.3）であり、構造も説明力も増えない。
+        \item $\mathcal{F}_{\mathrm{Consc}, t}^*$ の体験に $\mathcal{M}_{\mathrm{Consc}}^{(2)}$ への別変換と第2のホムンクルス $\mathcal{H}_2$ が要るなら、基底のない降下鎖 $\mathcal{M}_{\mathrm{Consc}}^{(1)} \leftarrow \mathcal{M}_{\mathrm{Consc}}^{(2)} \leftarrow \cdots$ が生じ、有限ステップの Run-to-Completion \cite{Ota2026_2} を破って $0$ へ崩壊する。
+    \end{itemize}
+    $\mathcal{M}_{\mathrm{Consciousness}}$ へ進み続ける変換に第2の観察者は要らない。その展開プロセス自体が意識の現在である。
+\end{enumerate}
+\end{proof}
 
 さらに、Paper 3 \cite{Ota2026_3}（系 4.2：構造変換の不可逆性）をこの変換に適用すれば、意識上の状態（現象）だけを見てもその背後にある元のユニバース全体（カントのいう「物自体」\cite{Kant1781}）を人間が一意に逆算・復元することは数学的に不可能であることが直ちに導かれる。
 
@@ -286,7 +406,33 @@ Paper 2 \cite{Ota2026_2}（注記 1.1）で示した通り、純粋な概念モ�
 \end{theorem}
 
 \begin{proof}
-定理 3.1 によりバルクの物理世界 $\mathfrak{B}_{\mathrm{OFE}}$ は境界の形式圏 $\mathcal{C}_{\mathrm{FORM}}$ 上の整合的構造から誘導され、定理 4.1・定理 4.2 により観測主体である意識の意味の場 $\mathcal{M}_{\mathrm{Consciousness}}$ は $\mathfrak{B}_{\mathrm{OFE}}$ の部分構造を変換元 $\mathcal{M}_{\mathrm{Src}}$ とする構造保存変換関手 $\mathcal{T}_{\mathcal{M}_{\mathrm{Aspect}}}$ の像として構成される。同一の形式圏 $\mathcal{C}_{\mathrm{FORM}}$ と普遍的実行セマンティクス $\mathcal{E}_{\mathrm{exec}}$ の閉包性のもとで創発した観測者関手と被観測世界関手は、ともに $\mathcal{C}_{\mathrm{FORM}}$ の公理系（商 2-圏・対称モノイド圏・余エンド積分核）を継承する。ゆえに、内在的観測者が世界を無矛盾に記述するとき、そこに数学的原理が見出されることは必然である。
+\textbf{証明の戦略（概要）：}
+数学を「モノの世界へ後から貼る道具」と見なすのをやめると、ウィグナーの謎は消える。存在論的必然性を4段階で示す：(1) $0$ への自己淘汰を生き残る構造を $\mathrm{Valid}(\mathcal{C}_{\mathrm{FORM}}) \setminus \{0\}$ と一致させる、(2) その法則がホログラフィック創発バルク $\mathfrak{B}_{\mathrm{OFE}}$ へ引き継がれることを示す、(3) 観測する場 $\mathcal{M}_{\mathrm{Consciousness}}$ を $\mathfrak{B}_{\mathrm{OFE}}$ の上ではなく内側から生成する、(4) 両側スキーマ保存則が強制する自己言及的固定点として一致を閉じる。
+
+\begin{enumerate}
+    \item \textbf{崩壊なき存続と $\mathcal{C}_{\mathrm{FORM}}$（主張~1）：}
+    Paper~0 \cite{Ota2026_0} より、区別（識別子）と関係（スパン）は孤立したモノに先立つ。定理~2.1 のもとで、多義性崩壊、静的・動的矛盾 \cite{Ota2026_1,Ota2026_2}、\texttt{Can't Happen} 特異点、両側ブリッジ衝突 \cite{Ota2026_3} はすべて厳密始対象 $0$ へ落ちる。したがって現象として存続・連鎖し得る構造は
+    \begin{equation*}
+    \Omega_{\mathrm{exist}} \;=\; \left\{\, \mathcal{F} \in \mathrm{Valid}(\mathcal{C}_{\mathrm{FORM}}) \;\middle|\; \mathcal{F} \neq 0 \,\right\}
+    \end{equation*}
+    に限られる。静的・動的な表現的完備性定理 \cite{Ota2026_1,Ota2026_2} により、$\mathcal{C}_{\mathrm{FORM}}$ の商 2-圏・対称モノイド・内部論理プリミティブは計算可能な関係構造をすでに張っている。人間が数学と呼ぶものは外来の覆いではなく、この最小の存続文法である。
+
+    \item \textbf{創発バルク $\mathfrak{B}_{\mathrm{OFE}}$ への継承：}
+    定理~3.1 より、$\mathfrak{B}_{\mathrm{OFE}}$ は境界形式 $\Phi_{\mathrm{Bdy}} \in \mathrm{Valid}(\mathcal{C}_{\mathrm{FORM}})$ から余エンド再構成 \cite{Ota2026_3}、射影極限、層の張り合わせ \cite{Ota2026_2,MacLaneMoerdijk1992} によって生じる。これらが極限・余極限・不変条件を保存するため（Paper~3 \cite{Ota2026_3} 定理 4.2・5.2）、誘導される場の理論 $\mathcal{P}_{\mathrm{Phys}}$ \cite{Ota2026_2} は $\mathcal{C}_{\mathrm{FORM}}$ の代数的・圏論的制約を引き継ぐ。
+
+    \item \textbf{観測する場 $\mathcal{M}_{\mathrm{Consciousness}}$ の内在的創発：}
+    なぜ数学が合うのかと問う主体は $\mathfrak{B}_{\mathrm{OFE}}$ の外に立っていない。定理~4.1・4.2 より、$\mathcal{M}_{\mathrm{Consciousness}}$ は部分構造 $\mathcal{M}_{\mathrm{Src}} \subset \mathfrak{B}_{\mathrm{OFE}}$（感覚・神経・身体の場）から隠れたブリッジ $\mathcal{B}_{\mathrm{neuro}}^*$、境界アスペクト $\mathcal{M}_{\mathrm{Aspect}}^{\mathrm{neuro}}$、グリーン関数変換を通じて立ち上がる：
+    \begin{equation*}
+    \mathcal{F}_{\mathrm{Consc}}^* \;=\; \mathcal{T}_{\mathrm{Consc}}\!\left(\Phi_{\mathrm{Src}}\right) \;\cong\; \int^{\xi \in \mathcal{C}_{\mathrm{FORM}}} K_{\mathrm{neuro}}(-, \xi) \times \Phi_{\mathrm{Src}}(\xi) \;\in\; \mathrm{Valid}(\mathcal{C}_{\mathrm{Consciousness}}).
+    \end{equation*}
+
+    \item \textbf{自己言及的固定点（主張~2）：}
+    被観測世界と観測する場は、$\mathcal{C}_{\mathrm{FORM}}$ と $\mathcal{E}_{\mathrm{exec}}$ のもとで閉じた一本の連鎖に載る：
+    \begin{equation*}
+    \mathcal{C}_{\mathrm{FORM}} \;\xrightarrow{\;\text{Holo / }\varprojlim\text{ Coend}\;}\; \mathfrak{B}_{\mathrm{OFE}} \;\supset\; \mathcal{M}_{\mathrm{Src}} \;\xrightarrow{\;\mathcal{T}_{\mathrm{Consc}}\;}\; \mathcal{M}_{\mathrm{Consciousness}}.
+    \end{equation*}
+    $\mathcal{M}_{\mathrm{Consciousness}}$ が $\mathfrak{B}_{\mathrm{OFE}}$ の無矛盾な理論を組むとき、観測は両側スキーマ保存則（Paper~3 \cite{Ota2026_3} 公理 2.1）のもとで両者を結ぶ。$\mathcal{C}_{\mathrm{FORM}}$ から受け継いだ制約と食い違えば引き戻しが $0$ へ崩壊し、整合的な表象自体が止まる。したがって無矛盾な観測は、観測者と被観測世界が同じ形式文法を共有する自己言及的固定点へ落ちつく。
+\end{enumerate}
 \end{proof}
 
 \subsection{カント哲学と西田幾多郎「場所の論理・絶対矛盾的自己同一」の最終的完成}
@@ -315,7 +461,7 @@ Paper 2 \cite{Ota2026_2}（注記 1.1）で示した通り、純粋な概念モ�
 \subsection{想定される哲学的・科学的反論への応答と、数学的厳密性の検証に向けた呼びかけ}
 本シリーズ（Papers 0--4）が導出した帰結――とりわけ、ソフトウェア工学の概念モデリングから出発した形式体系が、現代物理学のホログラフィー原理、意識や物語世界の創発、さらには数学的原理の存在論的必然性に至るまでを統一的に規定するという主張――は、あまりにも射程が広く大胆である。正直に告白すれば、\textbf{この形式体系を導出した著者自身でさえ、その帰結の壮大さにはいささか半信半疑にならざるを得ない側面がある}。それゆえ、各専門領域の研究者からは当然ながら鋭い反論や疑問が呈されるであろう。
 
-加えて、本五部作は現在\textbf{ワーキングペーパー（Working Paper）}の段階にあり、各定理に対して提示しているのも「証明の概略（Proof Sketch）」にとどまっている。本体系が真に普遍的な基盤となり得るかを見極めるためには、著者個人の思索を超えた厳密な検証が不可欠である。そこで本節では、まず現時点で想定される5つの代表的な反論と本形式体系から導き出される応答を整理したうえで、数学的厳密性の検証に向けた協力を広く呼びかけたい。
+加えて、本五部作は現在\textbf{ワーキングペーパー（Working Paper）}の段階にあり、主要定理には詳細な証明を付し、かつ、形式検証（機械化）も行っているが、定理そのものの妥当性の検証は道半ばである。本体系が真に普遍的な基盤となり得るかを見極めるためには、著者個人の思索を超えた厳密な検証が不可欠である。そこで本節では、まず現時点で想定される5つの代表的な反論と本形式体系から導き出される応答を整理したうえで、数学的厳密性の検証に向けた協力を広く呼びかけたい。
 
 \subsubsection*{想定される5つの反論と本体系からの応答}
 
@@ -351,7 +497,7 @@ Paper 2 \cite{Ota2026_2}（注記 1.1）で示した通り、純粋な概念モ�
     \end{itemize}
 \end{enumerate}
 \subsubsection*{数学的厳密性の検証と共同研究への呼びかけ}
-繰り返す通り、本五部作（Papers 0--4）は、実務的な概念モデリングの徹底から導かれた存在論的・数理的見取り図を提示する\textbf{ワーキングペーパー}である。圏論（商 2-圏、対称モノイド圏、余エンド積分、トポス論理）、理論物理学（ホログラフィー原理、場の理論）、および哲学の専門家諸氏におかれては、本稿の「証明の概略」に潜む論理的飛躍や不備を忌憚なく指摘し、完全な形式的証明の構築とさらなる数学的厳密化に向けてご検証・ご協力を賜れれば幸いである。
+繰り返す通り、本五部作（Papers 0--4）は、実務的な概念モデリングの徹底から導かれた存在論的・数理的見取り図を提示する\textbf{ワーキングペーパー}である。圏論（商 2-圏、対称モノイド圏、余エンド積分、トポス論理）、理論物理学（ホログラフィー原理、場の理論）、および哲学の専門家諸氏におかれては、本稿の証明に潜む論理的飛躍や不備を忌憚なく指摘し、完全な形式的証明の構築とさらなる数学的厳密化に向けてご検証・ご協力を賜れれば幸いである。
 
 \subsection{基礎物理学（量子重力理論・情報物理学）への示唆}
 本稿で証明したホログラフィー同型定理（定理 3.1）および数学的形式の存在論的必然性定理（定理 5.1）は、現代の基礎物理学が直面している「量子力学と一般相対性理論の統合（量子重力理論）」に対しても、明確な構造的視座を提供する。

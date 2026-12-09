@@ -63,19 +63,22 @@ Rigorous Schema Representation, Isomorphism, and Asymptotic Refinement under Cog
 \maketitle
 
 \begin{abstract}
-In my preceding paper (Paper 0) \cite{ota2026paper0}, I established an ontology grounded in relations (span structures) rather than isolated objects, formalizing how the world is partitioned into a Universe of multiple ``Fields of Sense'' connected by ``Bridges'' in order to avoid structural collapse caused by the inherent polysemy of everyday language. Furthermore, I demonstrated that observed ``phenomena'' constitute the ``intension'' of this Universe, and proved that it is in principle impossible to uniquely invert or reconstruct the global underlying structure solely from observed phenomena.
+In an earlier preprint \cite{ota2026paper0}, I outlined a relation-based working ontology that partitions descriptions into separate ``Fields of Sense'' connected by ``Bridges'' to avoid polysemous collapse, and treated observed ``phenomena'' as non-invertible boundary projections. This paper does not rely on that preprint as an established theorem. Instead, I adopt its single-field boundary as a working assumption and study one closed schema category on its own terms.
 
-Accepting this epistemological limitation, the present paper (Paper 1) aims to provide affirmative mathematical answers to three fundamental questions: (1) For any given Field of Sense, does a valid schema governing its semantic structure necessarily exist? (2) If such a schema exists, is it unique---or mutually isomorphic across different representations? (3) Can human beings, possessing only finite memory and finite cognitive capacity, asymptotically approach the true underlying schema through iterative inquiry?
+Within that boundary, three questions remain open: (1) For a given Field of Sense, does a valid schema governing its semantic structure exist? (2) If so, is it unique up to categorical equivalence across different representations? (3) Can modelers with finite memory and finite cognitive capacity asymptotically approach that schema through iterative inquiry?
 
-While modeling (abstraction) is commonly misunderstood as discarding details to render descriptions vague, this paper argues the exact opposite: eliminating ambiguity and establishing a concrete, rigorous structure is a necessary condition for a sound instance model (Field of Sense) to exist without contradiction. Specifically, I formalize the schema governing a single Field of Sense as a finitely complete and finitely cocomplete quotient 2-category equipped with identifiers (monomorphisms), strictly bounded data types, referential properties factored via commutative diagrams, bidirectional relationships bearing semantic phrases (2-morphisms) and four primitive multiplicities, exclusive coproduct decompositions (\texttt{Is-a}), multi-legged spans (associative classes), and axioms prohibiting self-loops (identity-link collapse). Within this rigorous framework, I prove: (i) the expressive completeness of this minimal formalism and the constructive existence of sound models, (ii) the categorical equivalence (isomorphism) of models that adequately capture the same Field of Sense, and (iii) an asymptotic convergence theorem---grounded in the Yoneda Lemma and the Density Theorem---showing how finite human cognition refines initial approximate models (containing \texttt{0..1} or \texttt{Nullable} ambiguities) into the true schema via subclassing and associative-class reification. Finally, I demonstrate that existing visual notations such as UML and ER diagrams function as rigorous, meaningful schema representations only when grounded in the category-theoretic semantics derived herein.
+While modeling (abstraction) is commonly misunderstood as discarding details to render descriptions vague, this paper argues the exact opposite: eliminating ambiguity and establishing a concrete, rigorous structure is a necessary condition for a sound instance model (Field of Sense \cite{gabriel2015}) to exist without contradiction. Specifically, I formalize the schema governing a single Field of Sense as a finitely complete and finitely cocomplete quotient 2-category equipped with identifiers (monomorphisms), strictly bounded data types, referential properties factored via commutative diagrams, bidirectional relationships bearing semantic phrases (2-morphisms) and four primitive multiplicities, exclusive coproduct decompositions (\texttt{Is-a}), multi-legged spans (associative classes), and axioms prohibiting self-loops (identity-link collapse). Within this rigorous framework, I prove: (i) the expressive completeness of this minimal formalism and the constructive existence of sound models, (ii) the categorical equivalence (isomorphism) of models that adequately capture the same Field of Sense, and (iii) an asymptotic convergence theorem---grounded in the Yoneda Lemma and the Density Theorem---showing how finite human cognition refines initial approximate models (containing \texttt{0..1} or \texttt{Nullable} ambiguities) into the true schema via subclassing and associative-class reification. Finally, I demonstrate that existing visual notations such as UML and ER diagrams function as rigorous, meaningful schema representations only when grounded in the category-theoretic semantics derived herein.
 \end{abstract}
 
 \section{Introduction}
 
 \subsection{Background and Problem Statement: From Limits of Observation to Ontology of Schemas}
-In Paper 0 \cite{ota2026paper0}, starting from an ontology in which relations (span structures) rather than standalone objects (``things'') serve as the primary substrate of reality, I formalized in category-theoretic terms how the world is partitioned into a Universe $\mathcal{U}$ comprising multiple ``Fields of Sense'' \cite{gabriel2015} governed by schema categories and connected via ``Bridges,'' thereby preventing semantic structures from collapsing into trivial identity morphisms under linguistic polysemy. Moreover, I proved that humanly observed ``phenomena'' manifest as the ``intension'' (projection via forgetful functors) of this Universe, and that it is fundamentally impossible to uniquely invert or reconstruct the global underlying structure (schema categories and states) solely from observed phenomena.
+\paragraph{Working assumptions and scope.}
+In an earlier preprint \cite{ota2026paper0}, I argued that forcing distinct contexts through one unpartitioned vocabulary collapses relational structure, and proposed partitioning descriptions into separate schema categories connected by bridges. This paper does not rely on that ontological argument as an established theorem. Instead, I adopt its architectural split as a working assumption: each conceptual model is developed inside one closed schema category $\mathcal{C}$, with its own vocabulary, constraints, and valid instances $\Valid(\mathcal{C})$.
 
-This proof of epistemological limitation immediately confronts this inquiry with three fundamental and practical questions:
+That boundary makes the problem self-contained. Even inside a single schema, informal modeling leaves identifiers, referential attributes, associative spans, and exclusive specializations loose enough to admit invalid states. Here I fix those constraints inside a quotient 2-category $\mathcal{C} \equiv CG/\mathcal{R}$ and study its models alone. Cross-schema bridges, state transitions, and model transformations lie outside this paper; citing \cite{ota2026paper0} supplies motivation, not a missing step in any proof below.
+
+Inside that working boundary, three questions govern the rest of this paper:
 \begin{enumerate}
     \item \textbf{The Question of Existence:} If the underlying structure cannot be uniquely inverted from observation, can one assert that for any given Field of Sense, a valid schema consistently governing its semantic structure \emph{necessarily exists}?
     \item \textbf{The Question of Uniqueness and Isomorphism:} Assuming a valid schema exists, is it uniquely determined? Or, when multiple models are constructed using different representational forms, do they essentially reduce to being \emph{isomorphic} (categorically equivalent)?
@@ -91,7 +94,7 @@ In conventional software engineering and general modeling practice, there persis
 
 For a Field of Sense to be said to ``reliably exist as a meaningful structure,'' there must exist non-trivial structure-preserving functors $\mathcal{F}$ (instance models) defined on the schema category $\mathcal{C}$ without internal contradiction ($\Valid(\mathcal{C}) \neq \emptyset$). If a schema is left ambiguous---for instance, if data-type value domains are ill-defined, injective individual identifiers are missing, or undifferentiated exceptions such as \texttt{0..1}, \texttt{Nullable}, and self-referential loops are permitted---then either constraints clash so that no sound model exists at all (structural breakdown), or infinitely many spurious models intrude, making it impossible to claim that the intended Field of Sense uniquely exists (explosion of indeterminacy).
 
-Consequently, \textbf{modeling is not making things vague; rather, it must be the disciplined act of stripping away ambiguity to establish concrete, rigorous boundaries and constraints}. As demonstrated in this paper, the structural constructs of conceptual information modeling---data types, single and composite identifiers, referential properties via commutative diagrams, bidirectional relationships with semantic phrases and four multiplicities, exclusive coproduct decompositions (\texttt{Is-a}), and multi-legged spans (associative classes)---are not mere empirical rules of thumb or notational conventions. They are the \textbf{mathematically necessary and sufficient conditions required for the Universe and Fields of Sense introduced in Paper 0 to subsist without contradiction as forms of reality}.
+Consequently, \textbf{modeling is not making things vague; rather, it must be the disciplined act of stripping away ambiguity to establish concrete, rigorous boundaries and constraints}. As demonstrated in this paper, the structural constructs of conceptual information modeling---data types, single and composite identifiers, referential properties via commutative diagrams, bidirectional relationships with semantic phrases and four multiplicities, exclusive coproduct decompositions (\texttt{Is-a}), and multi-legged spans (associative classes)---are not mere empirical rules of thumb or notational conventions. They are the \textbf{mathematically necessary and sufficient conditions required for a single schema category $\mathcal{C}$ to admit consistent models}.
 
 \subsection{Separation of Syntax and Semantics, and Structure of This Paper}
 
@@ -340,13 +343,33 @@ First, I prove that the minimal primitives defined in Sections~2--4 suffice to e
 The static semantic structure of any Field of Sense $\mathcal{SYS}$ axiomatizable within the geometric fragment of first-order logic (Geometric Logic) and locally presentable categories is adequately representable as an appropriate quotient 2-category $\mathcal{C} \equiv CG/\mathcal{R}$ adhering to the axioms of Sections~2--4. No additional primitives (such as direct $n$-ary relationship symbols for $n \ge 3$ or array types) are required.
 \end{theorem}
 
-\begin{proof}[Proof Sketch]
+\begin{proof}
+\textbf{Proof Strategy (Overview):}
+To establish expressive completeness, I invoke the standard correspondence between geometric logic, locally presentable categories, and categorical sketches. Specifically, any static semantic structure formalizable in geometric logic can be represented as a finite-limit, finite-colimit sketch $\mathbb{S}$. I demonstrate in four steps that every structural primitive of $\mathbb{S}$ reduces without loss of information to the minimal primitives of the quotient 2-category $\mathcal{C} \equiv CG/\mathcal{R}$.
+
 \begin{enumerate}
-    \item \textbf{Reduction of Arbitrary $n$-ary Relations to Associative Classes:} Any $n$-ary relation $R \subseteq X_1 \times \dots \times X_n$ ($n \ge 3$) is losslessly reduced to binary relationships by introducing an associative class $A_R \in \mathcal{K}$ with $n$ projection morphisms $p_k : A_R \to X_k$ (multiplicity \texttt{1}) and a monic mediating morphism $\langle p_1, \dots, p_n \rangle : A_R \to \prod_{k=1}^n X_k$ (extending Definition~\ref{def:associative}).
-    \item \textbf{Reduction of Classification and Cardinality Topologies:} Any exclusive partitioning or conditional attribute structure reduces to coproduct decompositions $S \cong \coprod_{i=1}^m C_i$ (\texttt{Is-a}, Definition~\ref{def:isa}) and finite enumerations ($\Denumint, \Denumext$), while relational connection topologies are exhaustively spanned by the $2 \times 2 = 4$ combinations of totality and functionality encoded in $\{\mathbf{1}, \mathbf{0..1}, \mathbf{1..*}, \mathbf{*}\}$.
-    \item \textbf{Universality via Sketch Theory:} By standard theorems of categorical sketch theory \cite{gabriel1971,barr1990}, a quotient category equipped with finite products (identifiers and composite structures), finite coproducts (\texttt{Is-a}), pullbacks/spans (associative classes and referential properties), and commutative diagrams (congruence $\mathcal{R}$) possesses the full expressive power of finite limit-colimit sketches, whose model categories are precisely the locally presentable categories axiomatizable by geometric logic. \qedhere
+    \item \textbf{Reduction of Arbitrary $n$-ary Relations to Associative Class Spans:}
+    Suppose the target domain contains an arbitrary $n$-ary relation $R \subseteq X_1 \times X_2 \times \dots \times X_n$ ($n \ge 2$). Introduce an independent associative conceptual class $A_R \in \mathcal{K}$ equipped with $n$ projection morphisms $p_k : A_R \to X_k$ (each having multiplicity \texttt{1} on the $A_R$ end) and require the universal mediating morphism
+    \begin{equation*}
+    \langle p_1, p_2, \dots, p_n \rangle : A_R \hookrightarrow \prod_{k=1}^n X_k
+    \end{equation*}
+    to be monic (the natural $n$-legged span extension of Definition~\ref{def:associative}). Under any structure-preserving 2-functor $\mathcal{F}$, the elements of $\mathcal{F}(A_R)$ are canonically identified with a subobject of $\prod_{k=1}^n \mathcal{F}(X_k)$, and any higher-order attributes attached to the relation itself become standard properties of $A_R$. Thus, all $n$-ary relations reduce to binary relationships and associative classes.
+
+    \item \textbf{Reduction of Finite Products, Equalizers, and Pullbacks to Identifiers and Referential Commutativity:}
+    A binary product $A \times B$ is represented by a surjective associative span $A \xleftarrow{p_A} P \xrightarrow{p_B} B$ with multiplicity \texttt{1} on both ends whose carrier exhausts the Cartesian product. Equalizers of parallel morphism pairs $f, g : A \rightrightarrows B$ and general pullbacks $A \times_C B$ are uniquely realized through the commutative diagram equations imposed by the congruence relation $\mathcal{R}$ (specifically, $\beta_{B \to A} = \alpha_I \circ r$ in Definition~\ref{def:ref-prop}) together with monic identifier morphisms $\alpha_I$ (Definition~\ref{def:identifier}).
+
+    \item \textbf{Reduction of Finite Coproducts and Subobject Classification to \texttt{Is-a}, Enumerations, and the Four Multiplicities:}
+    Any disjoint union decomposition (finite coproduct) in the domain is captured by the exclusive and exhaustive \texttt{Is-a} partition $S \cong \coprod_{i=1}^m C_i$ (Definition~\ref{def:isa}), while finite sets of constant alternatives are represented by intrinsic or extrinsic enumeration types ($\Denumint, \Denumext$). Furthermore, any binary cardinality constraint is topologically spanned by the $2 \times 2 = 4$ combinations of totality (lower bound $0$ vs.\ $1$) and functionality/injectivity (upper bound $1$ vs.\ countable infinity $\infty$), corresponding precisely to the four multiplicity primitives (\texttt{1}, \texttt{0..1}, \texttt{1..*}, \texttt{*}).
+
+    \item \textbf{Categorical Equivalence of Model Categories (Sketch Theorem):}
+    By the reductions above, the category of models $\mathrm{Mod}(\mathbb{S})$ of the geometric sketch $\mathbb{S}$ is canonically equivalent to $\Valid(\mathcal{C})$ over $\mathcal{C} \equiv CG/\mathcal{R}$ \cite{gabriel1971,barr1990}:
+    \begin{equation*}
+    \mathrm{Mod}(\mathbb{S}) \simeq \Valid(\mathcal{C}).
+    \end{equation*}
+    Hence, no additional primitives are required to express any static semantic structure.
 \end{enumerate}
 \end{proof}
+
 
 \subsection{Existence Theorem: Constructive Reality of Rigorous Schema Categories}
 Next, I prove that imposing strict consistency constraints does not render a schema category vacuous; rather, any well-formed schema category $\mathcal{C}$ admits non-trivial sound instance models.
@@ -359,13 +382,35 @@ For any schema category $\mathcal{C} \equiv CG/\mathcal{R}$ satisfying all axiom
 Hence, $\mathcal{C}$ exists as a consistent, effective form of reality.
 \end{theorem}
 
-\begin{proof}[Proof Sketch]
-I construct $\mathcal{F} \in \Valid(\mathcal{C})$ by structural induction:
+\begin{proof}
+\textbf{Proof Strategy (Overview):}
+I prove $\Valid(\mathcal{C}) \neq \emptyset$ by constructive induction. By the universal property of $\mathcal{C} \equiv CG/\mathcal{R}$, constructing $\mathcal{F} \in \Valid(\mathcal{C})$ is equivalent to constructing a 2-functor $\widetilde{\mathcal{F}} : CG \to \TwoSet$ on the free 2-category $CG$ that respects $\mathcal{R}$ and Axioms~C-0--C-5. I proceed via four lemmas: (1) populating the \texttt{Is-a} hierarchy inductively from leaf classes, (2) embedding identifiers injectively into static data types, (3) constructing links via bijections and cyclic shift permutations to satisfy both multiplicity constraints and non-diagonality simultaneously, and (4) descending to $\mathcal{C} \equiv CG/\mathcal{R}$.
+
 \begin{enumerate}
-    \item \textbf{Base Assignment:} Assign to each static data type $T \in \Dstatic$ its non-empty canonical value set $\mathcal{F}(T)$ per Section~2.5 ($\mathbb{Z}$, $\mathbb{R}$, $\Sigma^*$, countable injective $\Duid$, finite lattices $\Denumint, \Denumext$), fixing minimal interface domains for $\mathcal{EE}$.
-    \item \textbf{Coproduct Class Population:} Populate conceptual classes bottom-up along \texttt{Is-a} hierarchies. Assign disjoint non-empty finite sets $\mathcal{F}(C_i)$ to leaf subclasses and define $\mathcal{F}(S) = \coprod_{i=1}^n \mathcal{F}(C_i)$ for superclasses, automatically satisfying Definition~\ref{def:isa} ($C_i \times_S C_j \cong 0$).
-    \item \textbf{Injective Identifiers and Commutative References:} Choose $\lvert \mathcal{F}(A) \rvert \le \lvert \prod_{j=1}^k \mathcal{F}(T_{i_j}) \rvert$ and fix injective maps $\mathcal{F}(\alpha_I)$. Construct bipartite link sets respecting the multiplicity basis $\{\mathbf{1}, \mathbf{0..1}, \mathbf{1..*}, \mathbf{*}\}$ and irreflexivity ($\mathcal{F}(\mu_r)(a, a) = \mathrm{False}$), and define referential values via composition $\mathcal{F}(\beta_{B \to A}) = \mathcal{F}(\alpha_I) \circ \mathcal{F}(r)$.
-    \item \textbf{Preservation of Congruence:} By construction, all commutative diagrams and propositional truth evaluations (Proposition~\ref{prop:propositions} and Proposition~\ref{prop:trichotomy}) hold identically, yielding $\mathcal{F} \in \Valid(\mathcal{C})$. \qedhere
+    \item \textbf{Lemma 1 (Acyclicity of the \texttt{Is-a} Hierarchy and Inductive Class Population):}
+    In any conceptual class set $\mathcal{K}$ satisfying Definition~\ref{def:isa} and Definition~\ref{def:non-degeneracy}, the specialization graph formed by inclusion morphisms $\iota_i : C_i \to S$ is a finite directed acyclic graph (DAG). Any cycle $A_0 \to A_1 \to \dots \to A_m = A_0$ ($m \ge 1$) would either force $A_0$ to be isomorphic to a proper summand of itself or collapse a non-trivial composite path to $\id_{A_0}$, contradicting Definition~\ref{def:isa} and Definition~\ref{def:non-degeneracy}.
+    By topological sorting, there exists a non-empty set of leaf classes $\mathcal{K}_{\mathrm{leaf}}$ with no subclasses. Assign to each $L \in \mathcal{K}_{\mathrm{leaf}}$ a pairwise disjoint, non-empty finite set $\widetilde{\mathcal{F}}(L)$ of cardinality $N \ge 2$. Inductively, for any superclass $S$ whose subclasses $\{C_1, \dots, C_n\}$ have already been populated, define
+    \begin{equation*}
+    \widetilde{\mathcal{F}}(S) \equiv \coprod_{i=1}^n \widetilde{\mathcal{F}}(C_i)
+    \end{equation*}
+    and map each $\iota_i$ to the canonical injection $\mathrm{in}_i$. Consequently, for all $i \neq j$, $\widetilde{\mathcal{F}}(C_i) \times_{\widetilde{\mathcal{F}}(S)} \widetilde{\mathcal{F}}(C_j) = \emptyset$ (the initial object $0$), satisfying Definition~\ref{def:isa}.
+
+    \item \textbf{Lemma 2 (Data Type Assignment and Injective Identifier Embeddings):}
+    To each $T \in \Dstatic$, assign its standard non-empty carrier set $\widetilde{\mathcal{F}}(T)$ per Section~2.5 (corresponding number sets for $\Dscalar$, $\mathbb{N}$ for $\Duid$, finite complete lattices of size $\ge 2$ for $\Denumint, \Denumext$, and $\Sigma^*$ for $\Dext$). For every $A \in \mathcal{K}$ and candidate identifier $I = \{i_1, \dots, i_k\} \in \mathcal{U}_A$, let $\mathcal{P}_I \equiv \prod_{j=1}^k \widetilde{\mathcal{F}}(T_{i_j})$. Choosing $N \ge 2$ in Lemma~1 so that $N \le \min_{A, I} \lvert \mathcal{P}_I \rvert$ guarantees $\lvert \widetilde{\mathcal{F}}(A) \rvert \le \lvert \mathcal{P}_I \rvert$. Fixing an injection into $\prod_{i \in \Lambda_A} \widetilde{\mathcal{F}}(T_i)$ and projecting onto each $I$ yields an injective map $\widetilde{\mathcal{F}}(\alpha_I)$ (Definition~\ref{def:identifier}).
+
+    \item \textbf{Lemma 3 (Construction of Semantic Links Satisfying Multiplicities and Non-Diagonality):}
+    \begin{itemize}
+        \item \emph{Distinct Classes ($O \neq T$):} Balancing carrier cardinalities to a common integer $M \ge 2$ compatible with \texttt{Is-a} sum constraints yields a bijective link graph $E_R = \{(o_s, t_s) \mid 1 \le s \le M\} \subseteq \widetilde{\mathcal{F}}(O) \times \widetilde{\mathcal{F}}(T)$. Because every fiber has cardinality $1$, $E_R$ satisfies all four multiplicity primitives (\texttt{1}, \texttt{0..1}, \texttt{1..*}, \texttt{*}).
+        \item \emph{Recursive Relationships ($O = T$):} For $r : A \to A$, write $\widetilde{\mathcal{F}}(A) = \{a_0, a_1, \dots, a_{M-1}\}$ ($M \ge 2$) and define $E_R$ as the graph of the cyclic shift $\sigma(a_s) \equiv a_{(s+1) \bmod M}$:
+        \begin{equation*}
+        E_R = \{(a_s, a_{(s+1) \bmod M}) \mid 0 \le s < M\}.
+        \end{equation*}
+        Since $M \ge 2$, $a_s \neq a_{(s+1) \bmod M}$ for all $s$, so $(a, a) \notin E_R$ ($\widetilde{\mathcal{F}}(\mu_r)(a, a) = \mathrm{False}$, Definition~\ref{def:non-degeneracy}). Because $\sigma$ is a bijection, all four multiplicity constraints hold simultaneously.
+        \item \emph{Associative Classes and Commutative Cycles:} For an associative class $R_{\mathrm{assoc}}$, set $\widetilde{\mathcal{F}}(R_{\mathrm{assoc}}) \equiv E_R$ with component projections $\widetilde{\mathcal{F}}(p_O), \widetilde{\mathcal{F}}(p_T)$, making $\langle \widetilde{\mathcal{F}}(p_O), \widetilde{\mathcal{F}}(p_T) \rangle : E_R \hookrightarrow \widetilde{\mathcal{F}}(O) \times \widetilde{\mathcal{F}}(T)$ monic (Definition~\ref{def:associative}). Assigning powers of a common cyclic group $\mathbb{Z}/M\mathbb{Z}$ along cycles preserves path-composition equalities.
+    \end{itemize}
+
+    \item \textbf{Lemma 4 (Referential Properties and Descent to the Quotient 2-Category):}
+    Define $\widetilde{\mathcal{F}}(\beta_{B \to A}) \equiv \widetilde{\mathcal{F}}(\alpha_I) \circ \widetilde{\mathcal{F}}(r)$ (Definition~\ref{def:ref-prop}), assign to each 2-morphism $\widetilde{\mathcal{F}}(\mu)$ the characteristic truth map on $E_R$ (Proposition~\ref{prop:propositions}), and map external vocabulary to $0$ (Proposition~\ref{prop:trichotomy}). Since $\widetilde{\mathcal{F}}$ preserves all relations generating $\mathcal{R}$, the universal property of $\mathcal{C} \equiv CG/\mathcal{R}$ induces a unique $\mathcal{F} : \mathcal{C} \to \TwoSet$ with $\widetilde{\mathcal{F}} = \mathcal{F} \circ \pi_{\mathcal{R}}$ and $\mathcal{F}(A) \neq \emptyset$ for all $A \in \mathcal{K}$. Hence $\mathcal{F} \in \Valid(\mathcal{C})$ and $\Valid(\mathcal{C}) \neq \emptyset$.
 \end{enumerate}
 \end{proof}
 
@@ -382,11 +427,35 @@ Let $\Omega_{\mathcal{SYS}}$ denote the valid state space of a target Field of S
 Any two schema categories $\mathcal{C}_1$ and $\mathcal{C}_2$ that adequately represent the same Field of Sense $\mathcal{SYS}$ are \textbf{categorically equivalent} ($\mathcal{C}_1 \simeq \mathcal{C}_2$), and their valid model categories are naturally equivalent ($\Valid(\mathcal{C}_1) \simeq \Valid(\mathcal{C}_2)$).
 \end{theorem}
 
-\begin{proof}[Proof Sketch]
-Adequacy induces a natural equivalence $\Phi : \Valid(\mathcal{C}_1) \xrightarrow{\sim} \Valid(\mathcal{C}_2)$ preserving internal logical truth across all states.
+\begin{proof}
+\textbf{Proof Strategy (Overview):}
+When $\mathcal{C}_1$ and $\mathcal{C}_2$ are both adequate for the same Field of Sense $\mathcal{SYS}$ (Definition~\ref{def:adequacy}), their categories of valid instance models are canonically equivalent via $\Omega_{\mathcal{SYS}}$. I apply Lawvere functorial semantics and Gabriel--Ulmer reconstruction using evaluation 2-functors to construct quasi-inverse 2-functors $F : \mathcal{C}_1 \to \mathcal{C}_2$ and $G : \mathcal{C}_2 \to \mathcal{C}_1$, proving $\mathcal{C}_1 \simeq \mathcal{C}_2$.
+
 \begin{enumerate}
-    \item \textbf{Normalization via Quotient Congruence:} Whether a relation is expressed explicitly via a relationship morphism $r : B \to A$ in $\mathcal{C}_1$ or via a referential property pullback $\beta_{B \to A} = \alpha_I \circ r$ in $\mathcal{C}_2$, Definition~\ref{def:schema-cat} and Definition~\ref{def:ref-prop} equate them under the congruence $\mathcal{R}$. Similarly, associative spans (Definition~\ref{def:associative}) and \texttt{Is-a} coproducts (Definition~\ref{def:isa}) are defined by universal properties, which are unique up to unique isomorphism.
-    \item \textbf{Gabriel--Ulmer / Lawvere Reconstruction Duality:} By standard reconstruction theorems in functorial semantics \cite{lawvere1963,gabriel1971}, an equivalence of finite-limit/colimit-preserving functor categories $\Valid(\mathcal{C}_1) \simeq \Valid(\mathcal{C}_2)$ uniquely induces a categorical equivalence $F : \mathcal{C}_1 \simeq \mathcal{C}_2$ between the underlying schema categories. \qedhere
+    \item \textbf{Embedding Schemas via Evaluation 2-Functors:}
+    By adequacy, there exists an equivalence of model categories
+    \begin{equation*}
+    \Phi : \Valid(\mathcal{C}_1) \xrightarrow{\;\sim\;} \Valid(\mathcal{C}_2), \qquad \Psi : \Valid(\mathcal{C}_2) \xrightarrow{\;\sim\;} \Valid(\mathcal{C}_1)
+    \end{equation*}
+    preserving all internal logical truth evaluations, with $\Psi \circ \Phi \cong \mathrm{Id}_{\Valid(\mathcal{C}_1)}$ and $\Phi \circ \Psi \cong \mathrm{Id}_{\Valid(\mathcal{C}_2)}$. For each $i \in \{1, 2\}$, consider the contravariant evaluation 2-functor
+    \begin{equation*}
+    \Upsilon_i : \mathcal{C}_i^{\mathrm{op}} \longrightarrow \mathbf{2\text{-}Cat}\!\left(\Valid(\mathcal{C}_i),\, \TwoSet\right), \qquad X \longmapsto \mathrm{Ev}_X^{(i)},
+    \end{equation*}
+    where $\mathrm{Ev}_X^{(i)}(\mathcal{F}) \equiv \mathcal{F}(X)$. Because each $\mathcal{C}_i \equiv CG_i/\mathcal{R}_i$ is finitely complete and finitely cocomplete and admits a separating family of models (Theorem~\ref{thm:existence}), $\Upsilon_i$ is fully faithful, and its essential image consists of the continuous 2-functors preserving finite limits and filtered colimits \cite{lawvere1963,gabriel1971}.
+
+    \item \textbf{Construction of $F : \mathcal{C}_1 \to \mathcal{C}_2$ and Canonical Normalization:}
+    For any $X \in \Ob(\mathcal{C}_1)$, $\mathrm{Ev}_X^{(1)} \circ \Psi : \Valid(\mathcal{C}_2) \to \TwoSet$ preserves finite limits and filtered colimits. By essential surjectivity of $\Upsilon_2$ onto such functors, there exists $F(X) \in \Ob(\mathcal{C}_2)$, unique up to canonical isomorphism, such that
+    \begin{equation*}
+    \mathrm{Ev}_{F(X)}^{(2)} \cong \mathrm{Ev}_X^{(1)} \circ \Psi.
+    \end{equation*}
+    By full faithfulness of $\Upsilon_2$, every 1-morphism $f : X \to Y$ and 2-morphism $\mu$ in $\mathcal{C}_1$ induces a unique $F(f) : F(X) \to F(Y)$ and $F(\mu)$ in $\mathcal{C}_2$. Representational differences are normalized by $\mathcal{R}_i$ and universal properties: e.g., $\beta_{B \to A} = \alpha_I \circ r$ (Definition~\ref{def:ref-prop}) yields naturally isomorphic fibers under $\mathrm{Ev}^{(i)}$, and associative spans (Definition~\ref{def:associative}) and \texttt{Is-a} coproducts (Definition~\ref{def:isa}) are preserved up to unique isomorphism.
+
+    \item \textbf{Establishment of the Categorical Equivalence $\mathcal{C}_1 \simeq \mathcal{C}_2$:}
+    Symmetrically, $\Phi$ yields $G : \mathcal{C}_2 \to \mathcal{C}_1$ with $\mathrm{Ev}_{G(Y)}^{(1)} \cong \mathrm{Ev}_Y^{(2)} \circ \Phi$. For every $X \in \Ob(\mathcal{C}_1)$,
+    \begin{equation*}
+    \mathrm{Ev}_{G(F(X))}^{(1)} \cong \mathrm{Ev}_{F(X)}^{(2)} \circ \Phi \cong \mathrm{Ev}_X^{(1)} \circ \Psi \circ \Phi \cong \mathrm{Ev}_X^{(1)}.
+    \end{equation*}
+    Full faithfulness of $\Upsilon_1$ induces $\eta : \mathrm{Id}_{\mathcal{C}_1} \xrightarrow{\sim} G \circ F$, and symmetrically $\varepsilon : F \circ G \xrightarrow{\sim} \mathrm{Id}_{\mathcal{C}_2}$. Thus $\mathcal{C}_1 \simeq \mathcal{C}_2$ and $\Valid(\mathcal{C}_1) \simeq \Valid(\mathcal{C}_2)$.
 \end{enumerate}
 \end{proof}
 
@@ -425,8 +494,39 @@ be a sequence of approximate schemas generated via abductive refinement operator
 \end{enumerate}
 \end{theorem}
 
-\begin{proof}[Proof Sketch]
-Each application of $\Rsub$ (coproduct splitting) or $\Rassoc$ (span vertex introduction) adjoins new objects, monic identifiers, and universal constraints to the generating graph of $\mathcal{C}^{(n)}$, strengthening the congruence $\mathcal{R}^{(n)} \subset \mathcal{R}^{(n+1)}$. The induced forgetful projection $\Valid(\mathcal{C}^{(n+1)}) \to \Valid(\mathcal{C}^{(n)})$ monotonically prunes spurious models permitted by \texttt{0..1} or undifferentiated \texttt{*}-to-\texttt{*} configurations. Under separability (countable dense generation of $\mathcal{SYS}$), the Yoneda Lemma and the Density Theorem guarantee that the colimit of representable approximations uniquely recovers $\mathcal{F}$ up to natural isomorphism, ensuring asymptotic convergence $\varinjlim \mathcal{C}^{(n)} \simeq \mathcal{C}^*$. \qedhere
+\begin{proof}
+\textbf{Proof Strategy (Overview):}
+Let $\mathcal{C}^{(0)} \xrightarrow{J_0} \mathcal{C}^{(1)} \xrightarrow{J_1} \cdots \xrightarrow{J_{n-1}} \mathcal{C}^{(n)} \to \cdots$ be the sequence of approximate schema categories generated by iterative abduction and refinement ($\Rsub, \Rassoc$), with structural embeddings $I_n : \mathcal{C}^{(n)} \to \mathcal{C}^*$ into the true schema category $\mathcal{C}^*$. I prove: (1) the induced restriction functors monotonically shrink the space of spurious states, (2) the filtered colimit converges to $\mathcal{C}^*$ by the Density Theorem, and (3) any finite truncation stage $N$ remains valid and adequate on its refined sub-domain.
+
+\begin{enumerate}
+    \item \textbf{Monotonic Inclusion of Model Spaces and Elimination of Spurious States:}
+    \begin{itemize}
+        \item \emph{Under Subclass Partitioning ($\Rsub$):} When a class $S$ in $\mathcal{C}^{(n)}$ carries a \texttt{0..1} relationship $r : S \to B$ or conditional attributes, $\Valid(\mathcal{C}^{(n)})$ admits spurious states. Applying $\Rsub$ splits $S \cong C_1 \amalg C_2$ (Definition~\ref{def:isa}) and tightens $r$ to a mandatory \texttt{1}-multiplicity morphism $r' : C_1 \to B$. Precomposition along $J_n : \mathcal{C}^{(n)} \to \mathcal{C}^{(n+1)}$ induces
+        \begin{equation*}
+        J_n^* : \Valid(\mathcal{C}^{(n+1)}) \longrightarrow \Valid(\mathcal{C}^{(n)}), \qquad \mathcal{F} \longmapsto \mathcal{F} \circ J_n,
+        \end{equation*}
+        which is injective on isomorphism classes of objects and faithful, pruning models where $C_2$-instances participate in $r$.
+        \item \emph{Under Associative Reification ($\Rassoc$):} Reifying an undifferentiated many-to-many relation $O \leftrightarrow T$ into an associative class $A$ with monic $\langle p_O, p_T \rangle : A \hookrightarrow O \times T$ (Definition~\ref{def:associative}) eliminates duplicate pairs and inconsistent link attributes.
+    \end{itemize}
+    Consequently, valid model spaces contract monotonically:
+    \begin{equation*}
+    \Valid(\mathcal{C}^*) \subseteq \cdots \subseteq \Valid(\mathcal{C}^{(n+1)}) \subseteq \Valid(\mathcal{C}^{(n)}) \subseteq \cdots \subseteq \Valid(\mathcal{C}^{(0)}).
+    \end{equation*}
+
+    \item \textbf{Convergence in the Inductive Limit via the Density Theorem:}
+    Because $\mathcal{SYS}$ is spanned by a countable set of conceptual classes and relationships (separability), when each refinement step strictly increases fiber separation, every object $X$ and morphism $f$ of $\mathcal{C}^*$ enters the image of $\mathcal{C}^{(N)}$ for some finite $N$, and $\mathcal{R}^*$ is exhausted by $\bigcup_{n=0}^{\infty} \mathcal{R}^{(n)}$. Hence the filtered colimit in $\mathbf{2\text{-}Cat}$ satisfies
+    \begin{equation*}
+    \mathcal{C}_{\infty} \equiv \varinjlim_{n \to \infty} \mathcal{C}^{(n)} \simeq \mathcal{C}^*.
+    \end{equation*}
+    By the Density Theorem \cite{maclane1998,maclane1992}, every $\mathcal{F} \in \Valid(\mathcal{C}^*)$ is canonically a colimit of representable functors $h^X = \mathcal{C}^*(X, -)$:
+    \begin{equation*}
+    \mathcal{F} \cong \colim_{(X, a) \in \int \mathcal{F}} h^X.
+    \end{equation*}
+    Thus $\Valid(\mathcal{C}_{\infty}) \simeq \Valid(\mathcal{C}^*)$.
+
+    \item \textbf{Practical Adequacy at Finite Stages:}
+    If refinement halts at a finite stage $N$, let $\mathcal{C}_{\mathrm{sub}}^{(N)} \subseteq \mathcal{C}^{(N)}$ be the full sub-2-category whose partitions and spans have stabilized. The restricted embedding $I_N|_{\mathcal{C}_{\mathrm{sub}}^{(N)}}$ is fully faithful and preserves finite limits and coproducts, so $\mathcal{F}^*|_{\mathcal{C}_{\mathrm{sub}}^{(N)}} \in \Valid(\mathcal{C}_{\mathrm{sub}}^{(N)})$ for every $\mathcal{F}^* \in \Valid(\mathcal{C}^*)$.
+\end{enumerate}
 \end{proof}
 
 In real-world modeling practice, the quintessential trajectory of Theorem~\ref{thm:convergence} is the gradual elimination of \texttt{0..1} and \texttt{0..*} (\texttt{Nullable} or optional) multiplicities: beginning from a coarse model $\mathcal{C}^{(0)}$ riddled with conditional exceptions, the modeler repeatedly applies subclassing ($\Rsub$) to replace \texttt{0..1} with mandatory \texttt{1} and associative reification ($\Rassoc$) to structure \texttt{0..*} entanglements, steadily converging toward $\mathcal{C}^*$.

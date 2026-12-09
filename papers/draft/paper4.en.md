@@ -70,9 +70,30 @@ Under the Principle of Plenitude of Forms (Axiom 2.1) and the universal executio
 1. **Immediate Self-Elimination of Inconsistent Structures (Collapse into the Initial Object $0$):** Any form or trajectory containing internal contradictions, structural breakdown due to linguistic polysemy (Paper 0, Theorem 3.2), arrival at singularities (Paper 2, Corollary 4.1), or violations of bilateral schema conservation (Paper 3, Axiom 2.1) immediately self-collapses into the initial object $0$ (empty space) of the internal logic of a topos and cannot persist as a phenomenon.
 2. **Autonomous Self-Unfolding of Consistent Trajectories (Automatic Driving of Equational Logic):** Consistent fields of sense and normal operational trajectories that escape collapse into the initial object $0$ autonomously and continuously evolve (self-unfold) over time without external intervention, governed by the equational logic of $\mathcal{E}_{\mathrm{exec}}$ (automatic firing of actions upon satisfaction of input conditions and chaining of self-events).
 
-**Proof Sketch:**
+#### Proof
 
-By Paper 2 (Theorems 3.1 and 4.1), the data-flow action model is not an imperative procedure but an equational logic triggered by resource satisfaction in linear logic, and $\mathcal{E}_{\mathrm{exec}}$ induces a unique deterministic transition system $\mathrm{Valid}(\mathcal{C}) \Rightarrow \mathrm{Valid}(\mathcal{C}) \sqcup \{0\}$ over the category of form $\mathcal{C}_{\mathrm{FORM}}$. In the space of forms granted by Axiom 2.1, regions failing to satisfy consistency constraints map to $0$ (the empty set) via pullback failure and vanish, while only consistent regions satisfying $\mathrm{Valid}(\mathcal{C}) \neq \emptyset$ repeatedly undergo closed self-transitions as normal operational trajectories $\mathcal{F}_0 \to \mathcal{F}_1 \to \cdots$. Consequently, the self-elimination of contradictions and the autonomous self-unfolding of consistent trajectories follow as a mathematical necessity. $\blacksquare$
+**Proof Strategy (Overview):**
+Given the mathematical space of candidate forms supplied by the Principle of Plenitude of Forms (Axiom 2.1), applying Paper 2's universal execution semantics $\mathcal{E}_{\mathrm{exec}}$ eliminates inconsistent structures and drives consistent ones without any external operator pressing a button. I show this in four steps: (1) inducing a deterministic transition map $\Delta_{\mathrm{univ}}$ over the candidate space, (2) collapsing four classes of inconsistency into the strict initial object $0$, (3) driving valid transitions by resource-triggered equational logic rather than imperative control, and (4) closing regular trajectories inside $\mathrm{Valid}(\mathcal{C})$.
+
+1. **Universal Transition Map Induced over Candidate Forms:**
+   By Axiom 2.1, the space $\Omega_{\mathrm{all}}$ of candidate schemas, states, bridges, and boundary aspects is given in advance. Because $\mathcal{E}_{\mathrm{exec}}$ depends only on $\mathcal{C}_{\mathrm{FORM}}$ and never inspects domain content (Paper 2, Theorem 4.1), global commit verification plus single-step evolution induces a deterministic map
+   $$\Delta_{\mathrm{univ}} : \Omega_{\mathrm{all}} \longrightarrow \mathrm{Valid}(\mathcal{C}) \amalg \{0\}.$$
+
+2. **Immediate Self-Elimination into the Strict Initial Object $0$:**
+   Four failure modes empty the governing pullback in $\mathbf{2\text{-}Set}$:
+   - *Polysemy collapse (Paper 0, Theorem 3.2):* Over-identifying distinct relations collapses non-trivial structure into identities, violating non-degeneracy.
+   - *Static or dynamic internal contradiction (Paper 1, Theorem 5.2; Paper 2, Theorem 4.2):* Identifier collisions, multiplicity breaches, broken referential equations $\beta = \alpha \circ r$, overlapping `Is-a` summands, or diagonal self-links $(x, x) \in E_R$ empty the commit pullback.
+   - *Singularity arrival (Paper 2, Corollary 4.1):* A `Can't Happen` transition maps directly to the empty fiber.
+   - *Bilateral schema breach (Paper 3, Axiom 2.1):* Conflicting bridge constraints or `REQUIRE` equations empty the fiber product $\mathcal{M}_1 \times_{\mathcal{C}_{\mathrm{FORM}}} \mathcal{M}_2$.
+   In the internal logic of $\mathbf{2\text{-}Set}$, the empty fiber is the strict initial object $0$, which absorbs pullbacks ($Y \times_Z 0 \cong 0$). Any inconsistent form or trajectory therefore vanishes immediately and cannot persist as a phenomenon.
+
+3. **Equational Self-Driving Without External Intervention:**
+   In Paper 2 (Theorems 3.1 and 4.1), an acyclic data-flow action in $\mathcal{DF}$ is not an imperative script waiting for an outside scheduler; it is an equational relation fixed as soon as its input wires hold resources. Once a state $\mathcal{F}_n \in \mathrm{Valid}(\mathcal{C})$ and an event trigger (creation, self-event chain, or proper-time timer) are present, $\mathcal{F}_{n+1} = \Delta_{\mathrm{univ}}(\mathcal{F}_n)$ holds equationally without an outside button-pusher.
+
+4. **Closure of Regular Trajectories:**
+   By Paper 1 (Theorem 5.2) and Paper 2 (Theorems 4.2 and 5.2), consistent schemas satisfy $\mathrm{Valid}(\mathcal{C}) \neq \emptyset$ and admit singularity-free trajectories. By dynamic invariant preservation (and Paper 3, Theorem 4.2),
+   $$\mathcal{F}_n \in \mathrm{Valid}(\mathcal{C}) \;\Longrightarrow\; \mathcal{F}_{n+1} = \Delta_{\mathrm{univ}}(\mathcal{F}_n) \in \mathrm{Valid}(\mathcal{C}) \qquad (\forall n \in \mathbb{N}).$$
+   Inconsistent structures drop out at $0$, while consistent histories $\mathcal{F}_0 \to \mathcal{F}_1 \to \mathcal{F}_2 \to \cdots$ keep unfolding autonomously. $\blacksquare$
 
 ## 3. Structural Isomorphism Theorem with the Holographic Principle of Modern Physics
 
@@ -112,9 +133,26 @@ Then $\mathfrak{B}_{\mathrm{OFE}}$ is **categorically equivalent (structurally c
 | **3. Green's Function Transformation Kernel and Projective Limit**<br>(Coend integral $\int^{\xi} K(x,\xi) \times \Phi(\xi)$ and $\varprojlim_{\varepsilon \to 0}$) | **Bulk-to-Boundary Propagator $\mathcal{K}_{\mathrm{Bulk\text{-}Boundary}}$**<br>(Green's function kernel reconstructing bulk fields from boundary states) | Local values inside the bulk are uniquely reconstructed from discrete boundary forms via limit operations on boundary-condition aspects and superpositions of Green's function kernels. |
 | **4. Emergent Continuous Spacetime and Physical World**<br>(Sheaf gluing $\mathcal{F}_{\mathrm{Sheaf}}$ and physical theory isomorphism $\mathcal{P}_{\mathrm{Phys}}$) | **Emergent Higher-Dimensional Continuous Bulk $\mathcal{M}_{\mathrm{Bulk}}$**<br>(Emergence of Einsteinian spacetime, metric, and gravitational fields) | Smooth continuous spacetime and physical laws (Paper 2, Theorem 5.6) emerge without information loss as the limit structure of discrete relations and forms. |
 
-**Proof Sketch:**
+#### Proof
 
-As shown in Paper 2 (Remark 1.1), the foundation of the pure conceptual modeling system $\mathfrak{U}_{\mathrm{OFE}}$ contains no *a priori* continuous spacetime; rather, there exist only discrete sets of individuals, relational spans, and proper-time event queues on fields of sense corresponding to the boundary. The couplings among these discrete elements (parallel composition $\otimes$ and `<=>` synchronization corresponding to bridges and entanglement) define topological connectivity, while the coend integral formula of Paper 3 (Theorem 5.5), $\mathcal{M}_{\mathrm{Targ}}^*(x) \cong \int^{\xi \in \mathcal{C}_{\mathrm{FORM}}} K_{\mathcal{M}_{\mathrm{Aspect}}}(x, \xi) \times \Phi_{\mathrm{Src}}(\xi)$, reconstructs responses at interior coordinates $x$ from discrete forms on the boundary. Furthermore, by Paper 2 (Theorem 5.5), under the projective limit $\varprojlim_{\varepsilon \to 0} (\mathcal{M} \times_{\mathcal{C}_{\mathrm{FORM}}} \mathcal{V}_{\varepsilon})$ as the resolution parameter $\varepsilon \to 0$ and the sheaf gluing conditions, this reconstructed state-evolution system becomes categorically equivalent to a physical field theory $\mathcal{P}_{\mathrm{Phys}}$ on a smooth continuous manifold (Paper 2, Theorem 5.6). This is completely isomorphic to the mathematical structure of the Holographic Principle $\mathcal{G}_{\mathrm{Holo}}$, in which continuous bulk spacetime emerges from discrete quantum information and entanglement on the boundary via Green's function propagation kernels. $\blacksquare$
+**Proof Strategy (Overview):**
+The correspondence between $\mathfrak{B}_{\mathrm{OFE}}$ and the Holographic Principle $\mathcal{G}_{\mathrm{Holo}}$ is not a loose metaphor: it is an equivalence preserving all four components and reconstruction maps. I show this in four steps: (1) matching discrete boundary forms $\Phi_{\mathrm{Bdy}}$ with $\partial\mathcal{M}_{\mathrm{Boundary}}$, (2) matching parallel tensoring $\otimes$, forced synchronization `<=>`, and $\mathcal{E}_{\mathrm{exec}}$ with boundary evolution and entanglement $\mathcal{E}_{\mathrm{Entangle}}$, (3) identifying coend integration against $K_{\mathcal{V}_{\varepsilon}}$ with the bulk-to-boundary propagator $\mathcal{K}_{\mathrm{Bulk\text{-}Boundary}}$, and (4) taking the projective limit $\varepsilon \to 0$ with sheaf gluing to recover the continuous bulk $\mathcal{M}_{\mathrm{Bulk}}$.
+
+1. **Discrete Boundary Forms vs. Boundary Degrees of Freedom (Component 1):**
+   As noted in Paper 2 (Remark 1.1), the base layer of $\mathfrak{U}_{\mathrm{OFE}}$ presupposes no background coordinates $\mathbb{R}^{d, 1}$ or metric $g_{\mu\nu}$. Primary data consist solely of a valid instance functor $\Phi_{\mathrm{Bdy}} \in \mathrm{Valid}(\mathcal{C}_{\mathrm{FORM}})$ over $\mathcal{C} \equiv CG/\mathcal{R}$: discrete individuals separated by identifier monomorphisms, relational spans, and discrete local states. This carries the same symmetric-monoidal data as lower-dimensional boundary degrees of freedom $\partial\mathcal{M}_{\mathrm{Boundary}}$ (boundary qubits, tensor-network legs, or local operators), yielding $\Psi_1 : \Phi_{\mathrm{Bdy}} \xrightarrow{\sim} \partial\mathcal{M}_{\mathrm{Boundary}}$.
+
+2. **Forced Synchronization and Tensoring vs. Entanglement (Component 2):**
+   Boundary elements interact through parallel tensoring $\otimes$ in $\mathcal{DF}$, proper-time causal updates under $\mathcal{E}_{\mathrm{exec}}$, and bridges constrained by `<=>` and `REQUIRE`. When two boundary regions couple via a fiber product $\mathcal{M}_1 \bowtie_{\mathcal{B}} \mathcal{M}_2$, transitions on one side immediately restrict admissible fibers on the other. In categorical quantum semantics, this restricted-product coupling and monoidal evolution match boundary evolution and entanglement $\mathcal{E}_{\mathrm{Entangle}}$ via $\Psi_2 : (\mathcal{E}_{\mathrm{exec}}, \otimes, \Leftrightarrow) \xrightarrow{\sim} \mathcal{E}_{\mathrm{Entangle}}$, inducing adjacency and distance topology from correlation connectivity.
+
+3. **Coend Reconstruction vs. Bulk-to-Boundary Propagator (Component 3):**
+   Introduce resolution aspects $\mathcal{V}_{\varepsilon}$ ($\varepsilon > 0$) and apply Paper 3's Green's Function Isomorphism Theorem (Theorem 5.5). Each aspect induces a profunctor kernel $K_{\mathcal{V}_{\varepsilon}} : \mathcal{C}_{\mathrm{FORM}}^{\mathrm{op}} \times \mathcal{C}_{\mathrm{Bulk}, \varepsilon} \to \mathbf{Set}$ reconstructing the bulk response at $x$ by coend integration:
+   $$\mathcal{F}_{\mathrm{Bulk}, \varepsilon}^*(x) \;\cong\; \int^{\xi \in \mathcal{C}_{\mathrm{FORM}}} K_{\mathcal{V}_{\varepsilon}}(x, \xi) \times \Phi_{\mathrm{Bdy}}(\xi).$$
+   This matches bulk-to-boundary reconstruction $\phi_{\mathrm{Bulk}}(x) = \int_{\partial\mathcal{M}} \mathcal{K}_{\mathrm{Bulk\text{-}Boundary}}(x, \xi)\, \mathcal{O}_{\mathrm{Bdy}}(\xi)\, d\xi$, giving $\Psi_3 : (K_{\mathcal{V}_{\varepsilon}}, \int^{\xi}) \xrightarrow{\sim} \mathcal{K}_{\mathrm{Bulk\text{-}Boundary}}$.
+
+4. **Projective Limit and Sheaf Gluing vs. Continuous Bulk (Component 4):**
+   Letting $\varepsilon \to 0$, Paper 2's discrete representation theorem (Theorem 5.5) glues compatible local trajectories into a temporal sheaf $\mathcal{F}_{\mathrm{Sheaf}}$, and the filtered projective limit
+   $$\mathfrak{B}_{\mathrm{OFE}} \;\equiv\; \varprojlim_{\varepsilon \to 0} \left(\mathcal{T}_{\mathcal{V}_{\varepsilon}}(\Phi_{\mathrm{Bdy}})\right)$$
+   converges to a continuous evolution system. By Paper 2's physical-theory isomorphism (Theorem 5.6), this limit matches a continuous field theory $\mathcal{P}_{\mathrm{Phys}}$, giving $\Psi_4 : \mathfrak{B}_{\mathrm{OFE}} \xrightarrow{\sim} \mathcal{M}_{\mathrm{Bulk}}$. Since $(\Psi_1, \Psi_2, \Psi_3, \Psi_4)$ commute with evolution, reconstruction, and refinement limits, $\mathfrak{B}_{\mathrm{OFE}} \simeq \mathcal{G}_{\mathrm{Holo}}$. $\blacksquare$
 
 **Corollary 3.1 (Sublimation from *It from Bit* to *It from Form / Relation*)**
 
@@ -148,6 +186,29 @@ In conventional science and philosophy, emergence has often been spoken of as "t
 2. Between the source $\mathcal{M}_{\mathrm{Src}}$ (referred to via the aspectual field of sense) and $\mathcal{M}_{\mathrm{Aspect}}$, a fiber product (pullback $\mathcal{M}_{\mathrm{Src}} \times_{\mathcal{C}_{\mathrm{FORM}}} \mathcal{M}_{\mathrm{Aspect}}$) holds via a **"Hidden Real Bridge ($\mathcal{B}^*$)" that already exists in reality as part of the world's order (merely not yet recognized or verbalized by humans)**.
 3. The instant the above pullback condition is satisfied, under the equational logic of the universal execution semantics $\mathcal{E}_{\mathrm{exec}}$, **the unique structural transformation $\mathcal{T}_{\mathcal{M}_{\mathrm{Aspect}}}$ automatically triggers (without anyone needing to press a switch)**, autonomously bringing forth the instance state of the target field of sense $\mathcal{M}_{\mathrm{Targ}}$.
 
+#### Proof
+
+**Proof Strategy (Overview):**
+Emergence needs neither a vitalist add-on nor a mysterious gap between levels. Given conditions (1)–(3), it follows from three formal pieces already in place: (1) fixing the transformation functor $\mathcal{T}_{\mathcal{M}_{\mathrm{Aspect}}}$ and its profunctor kernel from $\mathcal{M}_{\mathrm{Aspect}}$ and $\mathcal{C}_{\mathrm{Targ}}$, (2) forming a non-empty fiber product over $\mathcal{C}_{\mathrm{FORM}}$ via the hidden real bridge $\mathcal{B}^*$, (3) firing $\mathcal{T}_{\mathcal{M}_{\mathrm{Aspect}}}$ automatically by resource-driven equational logic without an external switch, and (4) closing the resulting higher-level trajectory inside $\mathrm{Valid}(\mathcal{C}_{\mathrm{Targ}})$.
+
+1. **Unique Transformation Functor and Kernel (Condition 1):**
+   Along a regular trajectory of $\mathcal{M}_{\mathrm{Src}}$, formal reflection produces $\Phi_{\mathrm{Src}, t} \in \mathrm{Valid}(\mathcal{C}_{\mathrm{FORM}})$. By Condition 1 and Paper 3 (Theorems 4.1 and 5.5), the boundary-condition aspect $\mathcal{M}_{\mathrm{Aspect}}$ and target schema $\mathcal{C}_{\mathrm{Targ}}$ determine a unique transformation functor
+   $$\mathcal{T}_{\mathcal{M}_{\mathrm{Aspect}}} : \mathrm{Valid}(\mathcal{C}_{\mathrm{FORM}}) \longrightarrow \mathrm{Valid}(\mathcal{C}_{\mathrm{Targ}}),$$
+   represented by coend integration $\mathcal{T}_{\mathcal{M}_{\mathrm{Aspect}}}(\Phi)(x) \cong \int^{\xi \in \mathcal{C}_{\mathrm{FORM}}} K_{\mathcal{M}_{\mathrm{Aspect}}}(x, \xi) \times \Phi(\xi)$. At this stage, $K_{\mathcal{M}_{\mathrm{Aspect}}}$ depends only on $\mathcal{M}_{\mathrm{Aspect}}$ and not yet on whether a given source satisfies its boundary conditions.
+
+2. **Non-Empty Pullback via the Hidden Real Bridge $\mathcal{B}^*$ (Condition 2):**
+   By Condition 2, a real bridge $\mathcal{B}^*$ exists as part of the system's order regardless of whether human observers have named it. By Paper 3 (Theorem 2.1), $\mathcal{B}^*$ is itself a closed Field of Sense carrying Projection Classes, Functors, correspondence spans, `<=>` synchronization, and `REQUIRE` constraints. When $\mathcal{M}_{\mathrm{Src}}$ reaches a configuration $\Phi_{\mathrm{Src}, t}$ satisfying those `REQUIRE` conditions and bilateral schema conservation (Paper 3, Axiom 2.1), the fiber product over $\mathcal{C}_{\mathrm{FORM}}$ is non-empty:
+   $$\mathcal{P}_t^* \;\equiv\; \mathcal{M}_{\mathrm{Src}} \times_{\mathcal{C}_{\mathrm{FORM}}} \mathcal{M}_{\mathrm{Aspect}} \;\neq\; 0.$$
+   If the threshold fails or constraints clash, $\mathcal{P}_t^*$ collapses to $0$ and no higher-level instance manifests.
+
+3. **Automatic Triggering via Equational Logic (Condition 3):**
+   Because $\mathcal{B}^*$ runs under $\mathcal{E}_{\mathrm{exec}}$ (Paper 3, Theorem 2.1), no outside agent needs to toggle a switch. By Theorem 2.1 of this paper, satisfying the input resources on $\mathcal{P}_t^* \neq 0$ fixes the coend evaluation equationally:
+   $$\mathcal{F}_{\mathrm{Targ}, t}^* \;=\; \mathcal{T}_{\mathcal{M}_{\mathrm{Aspect}}}\!\left(\Phi_{\mathrm{Src}, t}\right) \;\in\; \mathrm{Valid}(\mathcal{C}_{\mathrm{Targ}}).$$
+   Once Conditions 1 and 2 hold, triggering is forced by the universal property rather than chosen externally.
+
+4. **Autonomous Higher-Level Persistence and Real Actuality:**
+   By Paper 3 (Theorems 4.2 and 5.2), $\mathcal{F}_{\mathrm{Targ}, t}^*$ obeys every static and dynamic constraint of $\mathcal{C}_{\mathrm{Targ}}$ and evolves along a regular trajectory $\mathcal{F}_{\mathrm{Targ}, t}^* \to \mathcal{F}_{\mathrm{Targ}, t+1}^* \to \cdots$ under $\mathcal{E}_{\mathrm{exec}}$. Moreover, by Paper 3's dual-being distinction (Proposition 6.1), coupling to $\mathcal{M}_{\mathrm{Src}}$ through $\mathcal{B}^*$ separates this emergent state from a self-enclosed narrative: it holds as real actuality, not just internal coherence. $\blacksquare$
+
 **Remark 4.1 (Epistemological Limitations of Conventional "Emergence Debates" and the Trap of Arbitrary Bridges):**
 
 Since antiquity, many philosophers and scientists have attempted to explain "why life or consciousness emerges from matter (the reason for emergence)." From the perspective of our framework, however, most of these debates fall into a structural dead end. This is because what humans can directly observe is solely the "intension (phenomenon)" of the higher-level field of sense that manifests after transformation; not only is the "hidden real bridge $\mathcal{B}^*$" operating behind the scenes directly invisible, but structural transformation is also inherently irreversible (Paper 3, Corollary 4.2), making it mathematically impossible to uniquely back-calculate the original source structure from the emergent result alone.
@@ -165,6 +226,31 @@ Applying Theorem 4.1 to human "consciousness and phenomena" puts a complete end 
 **Theorem 4.2 (Consciousness as an Automatically Triggered Transformation Without an Observer: No-Homunculus Theorem)**
 
 The "phenomena (intensions in Paper 0)" experienced by humans are the result of the forms ($\mathcal{C}_{\mathrm{FORM}}$) of various fields of sense standing side by side in the universe undergoing a **Green's function transformation (Transformation) into instance states of the receiving "field of sense of consciousness and thought ($\mathcal{M}_{\mathrm{Consciousness}}$)"** under the boundary-condition aspects of sensory organs and the nervous system (Paper 3, Proposition 6.2). Here, under the universal execution semantics $\mathcal{E}_{\mathrm{exec}}$, once consistent boundary-condition aspects and a target schema are given, a unique transformation action model **continuously and autonomously triggers** as equational logic. Therefore, there is no need whatsoever to posit a little person (an observer / homunculus) inside the head watching a screen of phenomena. **The very kinetic process whereby the forms and states of source fields of sense are ceaselessly transformed (continuously and spontaneously triggered) into states of $\mathcal{M}_{\mathrm{Consciousness}}$ via this transformation action model is itself the "present moment of consciousness" that we experience.**
+
+#### Proof
+
+**Proof Strategy (Overview):**
+Positing a little observer inside the head watching a screen of phenomena starts an infinite regress. I avoid that regress in four steps: (1) forming a non-empty pullback between coupled source forms $\Phi_{\mathrm{Src}, t}$ and sensory–neural boundary aspects $\mathcal{M}_{\mathrm{Aspect}}^{\mathrm{neuro}}$, (2) constructing $\mathcal{F}_{\mathrm{Consc}, t}^* \in \mathrm{Valid}(\mathcal{C}_{\mathrm{Consciousness}})$ by Green's-function coend integration, (3) chaining states continuously under resource-triggered equational logic, and (4) showing that an added homunculus is either redundant ($\mathrm{Id}$) or collapses Run-to-Completion into $0$.
+
+1. **Pullback of Source Forms with Sensory–Neural Boundary Aspects:**
+   At instant $t$, parallel source fields (physical environment, sensory receptors, somatic physiology, affect, and memory) reflect into a combined formal configuration $\Phi_{\mathrm{Src}, t} \in \mathrm{Valid}(\mathcal{C}_{\mathrm{FORM}})$. Sensory and neural organization fixes the boundary-condition aspect $\mathcal{M}_{\mathrm{Aspect}}^{\mathrm{neuro}}$. Along waking states, the hidden neural bridge $\mathcal{B}_{\mathrm{neuro}}^*$ (Theorem 4.1) sustains a non-empty fiber product:
+   $$\mathcal{P}_{\mathrm{neuro}, t} \;\equiv\; \Phi_{\mathrm{Src}, t} \times_{\mathcal{C}_{\mathrm{FORM}}} \mathcal{M}_{\mathrm{Aspect}}^{\mathrm{neuro}} \;\neq\; 0.$$
+   When anesthesia, deep sleep, or neural disruption breaks those constraints, $\mathcal{P}_{\mathrm{neuro}, t}$ collapses to $0$ and conscious phenomena cease.
+
+2. **Target-State Construction via Green's-Function Transformation:**
+   By Paper 3 (Theorems 4.1 and 5.5, and Proposition 6.2), $\mathcal{M}_{\mathrm{Aspect}}^{\mathrm{neuro}}$ and $\mathcal{C}_{\mathrm{Consciousness}}$ determine a unique transformation functor $\mathcal{T}_{\mathrm{Consc}} : \mathrm{Valid}(\mathcal{C}_{\mathrm{FORM}}) \to \mathrm{Valid}(\mathcal{C}_{\mathrm{Consciousness}})$. Whenever $\mathcal{P}_{\mathrm{neuro}, t} \neq 0$, coend integration against the kernel $K_{\mathrm{neuro}}$ fixes the phenomenal snapshot (Paper 0's intension):
+   $$\mathcal{F}_{\mathrm{Consc}, t}^*(x) \;\cong\; \int^{\xi \in \mathcal{C}_{\mathrm{FORM}}} K_{\mathrm{neuro}}(x, \xi) \times \Phi_{\mathrm{Src}, t}(\xi) \;\in\; \mathrm{Valid}(\mathcal{C}_{\mathrm{Consciousness}}).$$
+
+3. **Continuous Spontaneous Triggering (Stream of Consciousness):**
+   By Theorem 2.1 and Theorem 4.1, data-flow actions under $\mathcal{E}_{\mathrm{exec}}$ fire equationally as soon as input resources arrive—sensory updates, somatic changes, self-events, and neural proper-time ticks. No outside agent presses a trigger. By Paper 3 (Theorem 4.2), source updates induce a regular trajectory
+   $$\mathcal{F}_{\mathrm{Consc}, 0}^* \;\xrightarrow{\;\widehat{\delta}_0\;}\; \mathcal{F}_{\mathrm{Consc}, 1}^* \;\xrightarrow{\;\widehat{\delta}_1\;}\; \cdots \;\xrightarrow{\;\widehat{\delta}_{t-1}\;}\; \mathcal{F}_{\mathrm{Consc}, t}^* \;\to\; \cdots,$$
+   preserving invariants and causal ordering.
+
+4. **Elimination of the Homunculus:**
+   Suppose an internal observer $\mathcal{H}$ sits outside $\mathcal{F}_{\mathrm{Consc}, t}^*$ to view it:
+   - If $\mathcal{H}$ adds no boundary conditions and acts as $\mathrm{Id}_{\mathcal{M}_{\mathrm{Consciousness}}}$, then $\mathrm{Id} \circ \mathcal{T}_{\mathrm{Consc}} \cong \mathcal{T}_{\mathrm{Consc}}$ (Paper 3, Theorem 5.3), so $\mathcal{H}$ adds neither structure nor explanatory work.
+   - If experiencing $\mathcal{F}_{\mathrm{Consc}, t}^*$ requires another transformation into $\mathcal{M}_{\mathrm{Consc}}^{(2)}$ viewed by $\mathcal{H}_2$, repeating the step yields an ungrounded descent $\mathcal{M}_{\mathrm{Consc}}^{(1)} \leftarrow \mathcal{M}_{\mathrm{Consc}}^{(2)} \leftarrow \cdots$, breaking finite-step Run-to-Completion and collapsing to $0$.
+   The ongoing transformation into $\mathcal{M}_{\mathrm{Consciousness}}$ needs no second viewer; that unfolding process is the present moment of consciousness. $\blacksquare$
 
 Furthermore, applying Paper 3 (Corollary 4.2: irreversibility of structural transformation) to this transformation immediately entails that it is mathematically impossible for humans to uniquely back-calculate or reconstruct the original universe as a whole (what Kant called the "thing-in-itself") solely from states (phenomena) within consciousness.
 

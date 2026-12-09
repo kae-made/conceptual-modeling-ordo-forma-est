@@ -20,7 +20,7 @@
 \theoremstyle{remark}
 \newtheorem{remark}{注記}[section]
 
-\renewcommand{\proofname}{\textbf{証明の概略}}
+\renewcommand{\proofname}{\textbf{証明}}
 
 
 % カスタムマクロ（英語版と共通）
@@ -64,19 +64,22 @@
 \maketitle
 
 \begin{abstract}
-前稿（Paper 0）\cite{ota2026paper0} において、著者は関係（スパン構造）を実在の基底とする存在論を出発点とし、日常言語の多義性による構造崩壊を回避するために世界が複数の「意味の場（Fields of Sense）」と「ブリッジ」からなるユニバースとして分節化されていることを定式化した。さらに、観測される「現象」はユニバースの「内包」であり、観測結果のみから背後の全体構造を一意に逆算することは原理的に不可能であることを証明した。
+前稿のプレプリント（Paper 0）\cite{ota2026paper0} において、著者は多義性による崩壊を避けるために記述を「ブリッジ」で結ばれた個別の「意味の場（Fields of Sense）」へ分割する関係基底の作業仮説を提示し、観測される「現象」を逆算不能な境界射影として扱った。本稿はその議論を証明済みの前提にはしない。代わりに単一の意味の場という境界設定を作業仮説として採用し、閉じた一つのスキーマ圏そのものを検討する。
 
-本稿（Paper 1）は、この認識論的限界を受け止めた上で、次の3つの根源的問いに肯定的な解答を与えることを目的とする。すなわち、(1) 任意の意味の場に対して、その意味構造を規定する妥当なスキーマは本当に存在するのか、(2) 存在するとすれば、それは一意（あるいは表現を超えて互いに同型）なのか、(3) 有限の思考能力しか持たない人間は、存在するはずの真のスキーマへと近づいていくことができるのか、である。
+その境界の内側には、3つの問いが残る。すなわち、(1) 与えられた意味の場に対して、その意味構造を規定する妥当なスキーマは存在するのか、(2) 存在するとすれば、異なる表現を超えて圏同値の範囲で一意なのか、(3) 有限の記憶と思考能力しか持たないモデラーは、反復的な探究を通じてそのスキーマへ漸近できるのか、である。
 
-一般にモデリング（抽象化）は「細部を捨てて曖昧にすること」と誤解されがちであるが、本稿では逆に、曖昧さを徹底的に排除し、具体的かつ厳密な構造を確定することこそが、健全なインスタンスモデル（意味の場）が矛盾なく実在するための必要条件であることを論証する。具体的には、単一の意味の場を規定するスキーマを、識別子（モノ射）、厳密に値域・演算を制限されたデータ型、可換図式として分解される参照特徴値、両端に意味的フレーズ（2-射）と4種の多重度を持つ双方向リレーションシップ、排他直和分解としての \texttt{Is-a}、多脚スパンとしての関連クラス、および自己ループ（恒等射リンク）の排除公理を備えた有限完備・余完備な商 2-圏として定式化する。この厳密な枠組みのもとで、(i) この最小形式の表現的完備性と健全なモデルの構成的存在保証、(ii) 同一の意味の場を充足するモデルの圏同値性（同型定理）、および (iii) 米田の補題と密度の定理に基づき、人間の有限性ゆえの初期近似（\texttt{0..1} や \texttt{Nullable} を含む未分化モデル）からサブクラス化と関連クラス化を経て真のスキーマへと収束する漸近的接近定理を証明する。最後に、UML や ER図といった既存の視覚記法も、本稿が導出した圏論的意味論を背景に据えて記述されることで初めて、厳密で有意味なスキーマ表現として機能することを明らかにする。
+一般にモデリング（抽象化）は「細部を捨てて曖昧にすること」と誤解されがちであるが、本稿では逆に、曖昧さを徹底的に排除し、具体的かつ厳密な構造を確定することこそが、健全なインスタンスモデル（意味の場 \cite{gabriel2015}）が矛盾なく実在するための必要条件であることを論証する。具体的には、単一の意味の場を規定するスキーマを、識別子（モノ射）、厳密に値域・演算を制限されたデータ型、可換図式として分解される参照特徴値、両端に意味的フレーズ（2-射）と4種の多重度を持つ双方向リレーションシップ、排他直和分解としての \texttt{Is-a}、多脚スパンとしての関連クラス、および自己ループ（恒等射リンク）の排除公理を備えた有限完備・余完備な商 2-圏として定式化する。この厳密な枠組みのもとで、(i) この最小形式の表現的完備性と健全なモデルの構成的存在保証、(ii) 同一の意味の場を充足するモデルの圏同値性（同型定理）、および (iii) 米田の補題と密度の定理に基づき、人間の有限性ゆえの初期近似（\texttt{0..1} や \texttt{Nullable} を含む未分化モデル）からサブクラス化と関連クラス化を経て真のスキーマへと収束する漸近的接近定理を証明する。最後に、UML や ER図といった既存の視覚記法も、本稿が導出した圏論的意味論を背景に据えて記述されることで初めて、厳密で有意味なスキーマ表現として機能することを明らかにする。
 \end{abstract}
 
 \section{序論（Introduction）}
 
 \subsection{背景と問題設定：観測の限界からスキーマの存在論へ}
-前稿（Paper 0）\cite{ota2026paper0} において、著者は「対象（モノ）」ではなく「関係（スパン構造）」を実在の基底とする存在論を出発点とし、日常言語の多義性による意味構造の崩壊（恒等射への縮退）を回避するために、世界がスキーマ圏に支配された複数の「意味の場（Fields of Sense）」\cite{gabriel2015} と「ブリッジ」からなるユニバース $\mathcal{U}$ として分節化されていることを圏論的に定式化した。さらに、人間が観測する「現象」とはこのユニバースの「内包（忘却関手による射影）」にほかならず、観測された現象のみから背後の全体構造（スキーマ圏と状態）を一意に逆算・復元することは原理的に不可能であることを証明した。
+\paragraph{作業仮説と射程．}
+前稿のプレプリント \cite{ota2026paper0} において、著者は異なる文脈を未分割の単一語彙へ押し込めると関係構造が崩壊すると論じ、記述をブリッジで結ばれた個別のスキーマ圏へ分割することを提案した。本稿はその存在論的議論を確立済みの定理としては前提にしない。代わりにその構成上の分割を作業仮説として採用し、各概念モデルを固有の語彙・制約・健全なインスタンス集合 $\Valid(\mathcal{C})$ を持つ閉じた一つのスキーマ圏 $\mathcal{C}$ の内部で扱う。
 
-この認識論的限界の証明は、直ちに次の3つの根源的かつ実践的な問いを我々に突きつける。
+この境界によって問題は自己完結する。単一スキーマの内部であっても、非形式的なモデリングでは識別子・参照属性・関連スパン・排他的特化が緩く、不正な状態が紛れ込む。本稿ではそれらの制約を商 2-圏 $\mathcal{C} \equiv CG/\mathcal{R}$ に固定し、そのモデルだけを対象とする。スキーマ間のブリッジ、状態遷移、モデル変換は本稿の射程外であり、\cite{ota2026paper0} の引用は動機の共有であって、以下の証明で欠けた段階を埋めるものではない。
+
+この作業境界の内側で、本稿の残りを貫くのは次の3つの問いである。
 \begin{enumerate}
     \item \textbf{存在の問い（Existence）：} 観測から一意に逆算できないのであれば、そもそも任意の意味の場に対して、その意味構造を矛盾なく規定する妥当なスキーマは「必ず存在する」と言えるのか。
     \item \textbf{一意性と同型性の問い（Uniqueness and Isomorphism）：} 仮に妥当なスキーマが存在するとして、それはただ一つに定まるのか。あるいは、異なる表現形式によって複数のモデルが記述された場合、それらは本質的に「同型（圏同値）」に帰着するのか。
@@ -92,7 +95,8 @@
 
 ある意味の場が「意味のある構造として確実に存在する」と言えるためには、スキーマ圏 $\mathcal{C}$ を定義域とする構造保存関手 $\mathcal{F}$（インスタンスモデル）が、矛盾なく・非自明に構成可能でなければならない（$\Valid(\mathcal{C}) \neq \emptyset$）。もしスキーマの定義が曖昧なまま放置されれば――たとえば、データ型の値域が未確定であったり、個体を識別する単射性が欠落していたり、\texttt{0..1} や \texttt{Nullable} といった未分化な例外や自己参照ループが許容されていたりすれば――、制約同士が矛盾して健全なモデルが一つも存在しなくなる（構造の破綻）か、あるいは無数の偽モデルが紛れ込んで「本来の意味の場がそこに一意に存在する」と言えなくなる（不定性の爆発）。
 
-したがって、\textbf{モデリングとは曖昧化ではなく、曖昧さを徹底的に削ぎ落とし、具体的かつ厳密な構造（境界と制約）を確定する営みでなければならない}。本稿が示すように、データ型、単一・複合識別子、可換図式としての参照特徴値、両端に意味的フレーズと4種の多重度を持つ双方向リレーションシップ、排他直和分解としての \texttt{Is-a}、多脚スパンとしての関連クラスといった「概念情報モデルの記述体系」は、単なる実務上の経験則や便利な慣習ではない。それらは、\textbf{Paper 0 で提示したユニバースと意味の場が実在の形式として矛盾なく成立するために数学的に要請される必要十分条件}にほかならない。
+したがって、\textbf{モデリングとは曖昧化ではなく、曖昧さを徹底的に削ぎ落とし、具体的かつ厳密な構造（境界と制約）を確定する営みでなければならない}。本稿が示すように、データ型、単一・複合識別子、可換図式としての参照特徴値、両端に意味的フレーズと4種の多重度を持つ双方向リレーションシップ、排他直和分解としての \texttt{Is-a}、多脚スパンとしての関連クラスといった「概念情報モデルの記述体系」は、単なる実務上の経験則や便利な慣習ではない。それらは、\textbf{単一のスキーマ圏 $\mathcal{C}$ が無矛盾なモデルを許容するために数学的に要請される必要十分条件}にほかならない。
+
 
 \subsection{記法と意味論の分離、および本稿の構成}
 この結論は、現実のモデリング実務に対しても決定的な指針を与える。UML（統一モデリング言語）のクラス図や ER図（実体関連図）\cite{chen1976} といった既存の図式表現は、それ自体としては単なる「箱と線を描くための視覚記法（Syntax）」に過ぎず、記法そのものにモデルの正しさを保証する力はない。もっとも、UML の背後にはメタモデル基盤として \textbf{MOF（Meta-Object Facility）}\cite{omg2019mof} が定義されているものの、MOF は単一の特権的な最上位メタモデル（M3）を頂点に据えてすべてをトップダウンに階層化する一元論的枠組みに依拠しているため、本稿（および Paper 0）が前提とする「特権的全体宇宙を否定し、対等な意味の場がフラットに並立する多元的・存在論的要件」を満たすことができない。しかし、こうした一元論的メタ階層ではなく、本稿が導出する圏論的・存在論的な意味論（Semantics）を背後に据え、厳密な構造制約を踏まえて記述するならば、UML や ER図のような既存の記法であっても、そのまま厳密で有意味な「意味の場のスキーマ」を表現する言語として完全に機能する。
@@ -147,7 +151,7 @@
 \end{equation}
 \end{definition}
 
-この商圏構成により、異なるナビゲーション経路や参照表現であっても、同一の識別子や意味的到達点に帰着する射の合成は、スキーマ空間 $\mathcal{C}$ の内部で最初から同一の同値類（等しい射）へと統合される。したがって、スキーマ圏 $\mathcal{C}$ が「無矛盾な実在の形式として存在する」とは、この商 2-圏 $\mathcal{C}$ が始対象 $0$（空空間）へと自壊することなく、非自明な構造保存関手を許容することにほかならない。
+この商圏構成により、異なるナビゲーション経路や参照表現であっても、同一の識別子や意味的到達点に帰着する射の合成は、スキーマ空間 $\mathcal{C}$ の内部で最初から同一の同値類（等しい射）へと統合される。したがって、スキーマ圏 $\mathcal{C}$ が「無矛盾な実在の形式として存在する」とは、この商 2-圏 $\mathcal{C}$ が始対象 $0$（空空間）へと自壊することなく、非自明な構造保存関手を許容することにほかならない（2-圏論的枠組みとサイズの扱いについては浅芝 \cite{Asashiba2019} も参照）。
 
 \subsection{インスタンス関手とインスタンス圏の等価性（要素の圏による翻訳）}
 スキーマ圏 $\mathcal{C}$ をひな型として立ち現れる「意味の場の具体的な状態（インスタンスモデル）」は、関手意味論の視座からは $\mathcal{C}$ を定義域とする構造保存関手として定式化される。
@@ -343,11 +347,29 @@ S \cong \coprod_{i=1}^n C_i, \qquad C_i \times_S C_j \cong 0 \quad (\forall i \n
 \end{theorem}
 
 \begin{proof}
-任意の静的意味構造を規定する要素が、本稿の基底へと完全に還元可能であることを示す。
+\textbf{戦略（概要）：}
+表現的完備性を示すため、幾何学的論理・局所表示可能圏・圏論的スケッチの標準対応を用いる。幾何学的論理で定式化可能な任意の静的意味構造は、有限極限・有限余極限スケッチ $\mathbb{S}$ として表せる。$\mathbb{S}$ の各構成要素が、商 2-圏 $\mathcal{C} \equiv CG/\mathcal{R}$ の最小基底へ情報損失なく還元されることを4段階で示す。
+
 \begin{enumerate}
-    \item \textbf{任意多項関係（$n$-ary Relations）の関連クラスへの還元：} 領域内に任意の $n$ 項関係 $R \subseteq X_1 \times X_2 \times \dots \times X_n$（$n \ge 3$）が存在する場合であっても、関連クラス $A_R \in \mathcal{K}$ を導入し、$n$ 本の射影射 $p_k : A_R \to X_k$（多重度 \texttt{1}）と単射媒介射 $\langle p_1, \dots, p_n \rangle : A_R \to \prod_{k=1}^n X_k$（定義~\ref{def:associative} の自然な拡張）を構成することで、すべての多項関係は二項リレーションシップの組み合わせへと情報損失なく等価変換される。
-    \item \textbf{分類・制約トポロジーの直和分解と4種多重度への還元：} 対象領域における任意の排他的分類や条件付き構造は、\texttt{Is-a} による余積分解 $S \cong \coprod_{i=1}^m C_i$（定義~\ref{def:isa}）および内因性・外因性列挙型（$\Denumint, \Denumext$）によって表現され、要素間の対応関係は全域性・単射性の有無の直積（$2 \times 2 = 4$ 通り）に対応する4種の多重度基底（\texttt{1}, \texttt{0..1}, \texttt{1..*}, \texttt{*}）によってトポロジー的に完全に網羅される。
-    \item \textbf{スケッチ定理による普遍性：} 圏論におけるスケッチ理論（Sketch Theory）の標準定理 \cite{gabriel1971,barr1990} により、有限積（識別子・構造型）、有限余積（\texttt{Is-a}）、引き戻し・スパン（関連クラス・参照特徴値）、および可換図式（合同関係 $\mathcal{R}$）を備えた商圏の記述力は、幾何学的論理（Geometric Logic）で公理化可能なあらゆる数理的・概念的構造のモデル圏（局所表示可能圏）と圏同値となる表現能力を持つ。 \qedhere
+    \item \textbf{任意多項関係（$n$ 項関係）の関連クラススパンへの還元：}
+    対象領域に任意の $n$ 項関係 $R \subseteq X_1 \times X_2 \times \dots \times X_n$（$n \ge 2$）があるとき、独立した関連クラス $A_R \in \mathcal{K}$ と $n$ 本の射影射 $p_k : A_R \to X_k$（$A_R$ 側の多重度はすべて \texttt{1}）を導入し、普遍媒介射
+    \begin{equation*}
+    \langle p_1, p_2, \dots, p_n \rangle : A_R \hookrightarrow \prod_{k=1}^n X_k
+    \end{equation*}
+    にモニック性を課す（定義~\ref{def:associative} の自然な $n$ 脚スパン拡張）。任意の構造保存 2-関手 $\mathcal{F}$ のもとで $\mathcal{F}(A_R)$ は $\prod_{k=1}^n \mathcal{F}(X_k)$ の部分対象と同一視され、関係自体に付随する属性も $A_R$ の特徴値になる。
+
+    \item \textbf{有限積・イコライザー・引き戻しの識別子と参照可換図式への還元：}
+    二項積 $A \times B$ は両端多重度 \texttt{1} で台集合が直積全体を満たす全射的関連スパン $A \xleftarrow{p_A} P \xrightarrow{p_B} B$ として表される。平行射 $f, g : A \rightrightarrows B$ のイコライザーや一般の引き戻し $A \times_C B$ は、合同関係 $\mathcal{R}$ が課す可換図式（定義~\ref{def:ref-prop} の $\beta_{B \to A} = \alpha_I \circ r$）と識別子のモニック射 $\alpha_I$（定義~\ref{def:identifier}）によって一意に実現される。
+
+    \item \textbf{有限余積と部分対象分類の \texttt{Is-a}・列挙型・4種多重度への還元：}
+    排他的な直和分解（有限余積）は \texttt{Is-a} 分割 $S \cong \coprod_{i=1}^m C_i$（定義~\ref{def:isa}）が担い、有限個の定数選択肢は $\Denumint, \Denumext$ が担う。二項の濃度制約は全域性（下限 $0$ か $1$）と関数性・単射性（上限 $1$ か可算無限 $\infty$）の $2 \times 2 = 4$ 通りであり、4種の多重度基底（\texttt{1}, \texttt{0..1}, \texttt{1..*}, \texttt{*}）と一致する。
+
+    \item \textbf{モデル圏の圏同値（スケッチ定理）：}
+    以上により、幾何学的スケッチ $\mathbb{S}$ のモデル圏 $\mathrm{Mod}(\mathbb{S})$ は $\mathcal{C} \equiv CG/\mathcal{R}$ 上の $\Valid(\mathcal{C})$ と自然に圏同値となる \cite{gabriel1971,barr1990}：
+    \begin{equation*}
+    \mathrm{Mod}(\mathbb{S}) \simeq \Valid(\mathcal{C}).
+    \end{equation*}
+    よって、新たなプリミティブを追加せずに任意の静的意味構造を記述できる。
 \end{enumerate}
 \end{proof}
 
@@ -363,12 +385,34 @@ S \cong \coprod_{i=1}^n C_i, \qquad C_i \times_S C_j \cong 0 \quad (\forall i \n
 \end{theorem}
 
 \begin{proof}
-構成的帰納法（Constructive Induction）により、$\mathcal{C}$ を充足するインスタンス関手 $\mathcal{F}$ を実際に構築する。
+\textbf{戦略（概要）：}
+構成的帰納法によって $\Valid(\mathcal{C}) \neq \emptyset$ を示す。商 2-圏 $\mathcal{C} \equiv CG/\mathcal{R}$ の普遍性より、$\mathcal{F} \in \Valid(\mathcal{C})$ の構成は、自由 2-圏 $CG$ 上で $\mathcal{R}$ と公理 C-0〜C-5 を保存する 2-関手 $\widetilde{\mathcal{F}} : CG \to \TwoSet$ の構成と同値である。4つの補題で進める：(1) 葉クラスから \texttt{Is-a} 階層を帰納的に埋める、(2) 識別子を静的データ型へ単射埋め込みする、(3) 全単射と巡回置換で多重度と非対角性を同時に満たすリンクを作る、(4) $\mathcal{C} \equiv CG/\mathcal{R}$ へ降下させる。
+
 \begin{enumerate}
-    \item \textbf{基底の割り当て（データ型と外部実体）：} 各静的データ型 $T \in \Dstatic$ に対し、第2.5節の定義に従い対応する非空の値集合 $\mathcal{F}(T)$（整数・実数・自由モノイド $\Sigma^*$・単射生成可能な $\Duid$・有限完備束 $\Denumint, \Denumext$ 等）を割り当てる。外部実体 $\mathcal{EE}$ については最小インターフェース値域のみを固定する。
-    \item \textbf{直和分解（\texttt{Is-a}）に基づく概念クラスの個体配置：} 概念クラス集合 $\mathcal{K}$ を \texttt{Is-a} 階層に沿って最下層の葉クラス（サブ側）から順に関手値を構成する。各葉クラス $C_i$ に非空の互いに素な有限個体集合 $\mathcal{F}(C_i)$ を割り当て、スーパークラス $S$ に対してはその非交和 $\mathcal{F}(S) = \coprod_{i=1}^n \mathcal{F}(C_i)$ を割り当てる。これにより定義~\ref{def:isa}（排他直和性 $C_i \times_S C_j \cong 0$）が自動的に満たされる。
-    \item \textbf{識別子の単射埋め込みと参照特徴値の可換構成：} 各クラスの個体集合 $\mathcal{F}(A)$ の濃度を、識別子積集合 $\prod_{j=1}^k \mathcal{F}(T_{i_j})$ の濃度以下（$\Duid$ を含む場合は可算無限まで許容）に選び、識別子射 $\mathcal{F}(\alpha_I)$ を単射（モニック射）として定める。二項リレーションシップおよび関連クラスについては、指定された多重度基底（\texttt{1}, \texttt{0..1}, \texttt{1..*}, \texttt{*}）のファイバー条件および非対角性（$\mathcal{F}(\mu_r)(a, a) = \mathrm{False}$）を満たすよう bipartite（二部グラフ）的なリンク集合を構成し、参照特徴値 $\mathcal{F}(\beta_{B \to A})$ を合成 $\mathcal{F}(\alpha_I) \circ \mathcal{F}(r)$ によって定義する。
-    \item \textbf{商圏合同関係の保存：} 上記の構成において、すべての可換図式（参照整合性および閉路の可換性）と 2-射による命題評価（命題~\ref{prop:propositions} および命題~\ref{prop:trichotomy}）は定義により等式拘束を満たすため、誘導される関手 $\mathcal{F}$ は商 2-圏 $\mathcal{C} \equiv CG/\mathcal{R}$ のすべての制約を保存する $\Valid(\mathcal{C})$ の元となる。 \qedhere
+    \item \textbf{補題 1（\texttt{Is-a} 階層の非循環性と帰納的個体配置）：}
+    定義~\ref{def:isa} と定義~\ref{def:non-degeneracy} を満たす概念クラス集合 $\mathcal{K}$ では、包含射 $\iota_i : C_i \to S$ が張る特化関係は有限 DAG をなす。閉路 $A_0 \to A_1 \to \dots \to A_m = A_0$（$m \ge 1$）があれば、$A_0$ が自身の真直和因子と同型になるか、非自明な合成路が $\id_{A_0}$ へ潰れて前提に反する。
+    トポロジカルソートによりサブクラスを持たない葉クラス集合 $\mathcal{K}_{\mathrm{leaf}} \neq \emptyset$ が得られる。各 $L \in \mathcal{K}_{\mathrm{leaf}}$ に互いに素な濃度 $N \ge 2$ の有限集合 $\widetilde{\mathcal{F}}(L)$ を割り当て、サブクラス群 $\{C_1, \dots, C_n\}$ が定まったスーパークラス $S$ には
+    \begin{equation*}
+    \widetilde{\mathcal{F}}(S) \equiv \coprod_{i=1}^n \widetilde{\mathcal{F}}(C_i)
+    \end{equation*}
+    と標準単射 $\mathrm{in}_i$ を割り当てる。すると $i \neq j$ で $\widetilde{\mathcal{F}}(C_i) \times_{\widetilde{\mathcal{F}}(S)} \widetilde{\mathcal{F}}(C_j) = \emptyset$（始対象 $0$）となり、定義~\ref{def:isa} を満たす。
+
+    \item \textbf{補題 2（データ型割り当てと識別子の単射埋め込み）：}
+    各 $T \in \Dstatic$ に第2.5節の非空台集合 $\widetilde{\mathcal{F}}(T)$（$\Dscalar$ の数集合、$\Duid$ の $\mathbb{N}$、$\Denumint, \Denumext$ の位数 $2$ 以上の有限完備束、$\Dext$ の $\Sigma^*$ 等）を割り当てる。各 $A \in \mathcal{K}$ と識別子 $I = \{i_1, \dots, i_k\} \in \mathcal{U}_A$ に対し $\mathcal{P}_I \equiv \prod_{j=1}^k \widetilde{\mathcal{F}}(T_{i_j})$ とおき、補題 1 の $N \ge 2$ を $N \le \min_{A, I} \lvert \mathcal{P}_I \rvert$ に選ぶと $\lvert \widetilde{\mathcal{F}}(A) \rvert \le \lvert \mathcal{P}_I \rvert$ が保たれる。$\prod_{i \in \Lambda_A} \widetilde{\mathcal{F}}(T_i)$ への単射を固定して各 $I$ へ射影すれば、単射 $\widetilde{\mathcal{F}}(\alpha_I)$ が得られる（定義~\ref{def:identifier}）。
+
+    \item \textbf{補題 3（多重度と非対角性を同時に満たすリンク構成）：}
+    \begin{itemize}
+        \item \emph{異なるクラス間（$O \neq T$）：} \texttt{Is-a} の和制約と整合する共通濃度 $M \ge 2$ に揃えると、全単射グラフ $E_R = \{(o_s, t_s) \mid 1 \le s \le M\} \subseteq \widetilde{\mathcal{F}}(O) \times \widetilde{\mathcal{F}}(T)$ が作れる。各ファイバー濃度が $1$ のため、4種の多重度（\texttt{1}, \texttt{0..1}, \texttt{1..*}, \texttt{*}）を同時に満たす。
+        \item \emph{再帰的リレーションシップ（$O = T$）：} $r : A \to A$ では $\widetilde{\mathcal{F}}(A) = \{a_0, a_1, \dots, a_{M-1}\}$（$M \ge 2$）上の巡回置換 $\sigma(a_s) \equiv a_{(s+1) \bmod M}$ のグラフ
+        \begin{equation*}
+        E_R = \{(a_s, a_{(s+1) \bmod M}) \mid 0 \le s < M\}
+        \end{equation*}
+        をとる。$M \ge 2$ より $a_s \neq a_{(s+1) \bmod M}$ なので $(a, a) \notin E_R$（$\widetilde{\mathcal{F}}(\mu_r)(a, a) = \mathrm{False}$、定義~\ref{def:non-degeneracy}）。かつ全単射なので4種の多重度を同時に満たす。
+        \item \emph{関連クラスと可換閉路：} 関連クラス $R_{\mathrm{assoc}}$ には $\widetilde{\mathcal{F}}(R_{\mathrm{assoc}}) \equiv E_R$ と成分射影を割り当てると、媒介射 $\langle \widetilde{\mathcal{F}}(p_O), \widetilde{\mathcal{F}}(p_T) \rangle : E_R \hookrightarrow \widetilde{\mathcal{F}}(O) \times \widetilde{\mathcal{F}}(T)$ は単射になる（定義~\ref{def:associative}）。閉路には共通の巡回群 $\mathbb{Z}/M\mathbb{Z}$ の冪を割り当てて合成等式を保つ。
+    \end{itemize}
+
+    \item \textbf{補題 4（参照特徴値と商 2-圏への降下）：}
+    $\widetilde{\mathcal{F}}(\beta_{B \to A}) \equiv \widetilde{\mathcal{F}}(\alpha_I) \circ \widetilde{\mathcal{F}}(r)$（定義~\ref{def:ref-prop}）と定め、2-射 $\widetilde{\mathcal{F}}(\mu)$ には $E_R$ 上の特性写像（命題~\ref{prop:propositions}）を与え、外部語彙は $0$ へ写す（命題~\ref{prop:trichotomy}）。$\widetilde{\mathcal{F}}$ は $\mathcal{R}$ の生成関係をすべて保存するため、$\mathcal{C} \equiv CG/\mathcal{R}$ の普遍性により $\widetilde{\mathcal{F}} = \mathcal{F} \circ \pi_{\mathcal{R}}$ と $\mathcal{F}(A) \neq \emptyset$（$\forall A \in \mathcal{K}$）を満たす $\mathcal{F} : \mathcal{C} \to \TwoSet$ が一意に誘導される。よって $\mathcal{F} \in \Valid(\mathcal{C})$ かつ $\Valid(\mathcal{C}) \neq \emptyset$。
 \end{enumerate}
 \end{proof}
 
@@ -386,10 +430,34 @@ S \cong \coprod_{i=1}^n C_i, \qquad C_i \times_S C_j \cong 0 \quad (\forall i \n
 \end{theorem}
 
 \begin{proof}
-$\mathcal{C}_1$ と $\mathcal{C}_2$ がともに同一の意味の場 $\mathcal{SYS}$ を過不足なく記述しているとき、両者の正当なインスタンスモデル空間 $\Valid(\mathcal{C}_1)$ と $\Valid(\mathcal{C}_2)$ の間には、各状態における有意味命題の真偽（内部論理のモデル）を保存する自然同型対応 $\Phi : \Valid(\mathcal{C}_1) \xrightarrow{\sim} \Valid(\mathcal{C}_2)$ が誘導される。
+\textbf{戦略（概要）：}
+$\mathcal{C}_1, \mathcal{C}_2$ がともに同一の意味の場 $\mathcal{SYS}$ を充足するとき（定義~\ref{def:adequacy}）、正当なモデル圏は $\Omega_{\mathcal{SYS}}$ を介して自然に圏同値となる。評価 2-関手による Lawvere 関手意味論と Gabriel--Ulmer 再構成を適用し、準逆 2-関手 $F : \mathcal{C}_1 \to \mathcal{C}_2$ と $G : \mathcal{C}_2 \to \mathcal{C}_1$ を構成して $\mathcal{C}_1 \simeq \mathcal{C}_2$ を示す。
+
 \begin{enumerate}
-    \item \textbf{商圏の合同関係による正規化：} たとえば、$\mathcal{C}_1$ がリレーションシップ $r : B \to A$ を基本射として明示し、$\mathcal{C}_2$ が参照特徴値 $\beta_{B \to A}$ と識別子 $\alpha_I$ の引き戻しによって同等の関係を表現している場合であっても、定義~\ref{def:schema-cat} および定義~\ref{def:ref-prop} の可換図式 $\beta_{B \to A} = \alpha_I \circ r$ により、両者は商 2-圏の合同関係 $\mathcal{R}$ のもとで同一の普遍的対象・射を張る。同様に、関連クラスのスパン頂点（定義~\ref{def:associative}）と \texttt{Is-a} の余積分解（定義~\ref{def:isa}）もそれぞれ普遍性（Universal Property）によって定義されているため、普遍性の一意性（Unique up to unique isomorphism）により同型な構造を誘導する。
-    \item \textbf{Lawvere 関手意味論の双対性（再構成定理）：} 関手意味論（Lawvere Theories および有限完備・余完備圏における Gabriel-Ulmer 双対性 \cite{lawvere1963,gabriel1971}）の標準定理により、有限極限・余極限を保存するモデル圏の間の圏同値 $\Valid(\mathcal{C}_1) \simeq \Valid(\mathcal{C}_2)$ は、元のスキーマ圏の間の本質的な圏同値 $F : \mathcal{C}_1 \simeq \mathcal{C}_2$ を一意に誘導する。 \qedhere
+    \item \textbf{評価 2-関手によるスキーマの埋め込み：}
+    充足性より、内部論理の真理値評価を保存するモデル圏同値
+    \begin{equation*}
+    \Phi : \Valid(\mathcal{C}_1) \xrightarrow{\;\sim\;} \Valid(\mathcal{C}_2), \qquad \Psi : \Valid(\mathcal{C}_2) \xrightarrow{\;\sim\;} \Valid(\mathcal{C}_1)
+    \end{equation*}
+    （$\Psi \circ \Phi \cong \mathrm{Id}_{\Valid(\mathcal{C}_1)}$、$\Phi \circ \Psi \cong \mathrm{Id}_{\Valid(\mathcal{C}_2)}$）が得られる。各 $i \in \{1, 2\}$ に対し、$\mathrm{Ev}_X^{(i)}(\mathcal{F}) \equiv \mathcal{F}(X)$ とおく反変評価 2-関手
+    \begin{equation*}
+    \Upsilon_i : \mathcal{C}_i^{\mathrm{op}} \longrightarrow \mathbf{2\text{-}Cat}\!\left(\Valid(\mathcal{C}_i),\, \TwoSet\right), \qquad X \longmapsto \mathrm{Ev}_X^{(i)}
+    \end{equation*}
+    を考える。各 $\mathcal{C}_i \equiv CG_i/\mathcal{R}_i$ は有限完備・有限余完備であり、定理~\ref{thm:existence} により分離族を持つため、$\Upsilon_i$ は忠実充満であり、その本質的像は有限極限とフィルター余極限を保存する連続 2-関手からなる \cite{lawvere1963,gabriel1971}。
+
+    \item \textbf{$F : \mathcal{C}_1 \to \mathcal{C}_2$ の構成と正規化：}
+    任意の $X \in \Ob(\mathcal{C}_1)$ に対し、$\mathrm{Ev}_X^{(1)} \circ \Psi : \Valid(\mathcal{C}_2) \to \TwoSet$ は有限極限とフィルター余極限を保存する。$\Upsilon_2$ の本質的全射性により、同型を除いて一意な $F(X) \in \Ob(\mathcal{C}_2)$ が定まり、
+    \begin{equation*}
+    \mathrm{Ev}_{F(X)}^{(2)} \cong \mathrm{Ev}_X^{(1)} \circ \Psi
+    \end{equation*}
+    を満たす。$\Upsilon_2$ の忠実充満性から 1-射 $F(f)$ と 2-射 $F(\mu)$ も一意に定まる。表現形式の差は $\mathcal{R}_i$ と普遍性で吸収され、$\beta_{B \to A} = \alpha_I \circ r$（定義~\ref{def:ref-prop}）は $\mathrm{Ev}^{(i)}$ のもとで自然同型なファイバーを与え、関連スパン（定義~\ref{def:associative}）と \texttt{Is-a} 余積（定義~\ref{def:isa}）も同型を除いて一意に保たれる。
+
+    \item \textbf{圏同値 $\mathcal{C}_1 \simeq \mathcal{C}_2$ の成立：}
+    対称に $\Phi$ から $G : \mathcal{C}_2 \to \mathcal{C}_1$（$\mathrm{Ev}_{G(Y)}^{(1)} \cong \mathrm{Ev}_Y^{(2)} \circ \Phi$）を作ると、すべての $X \in \Ob(\mathcal{C}_1)$ で
+    \begin{equation*}
+    \mathrm{Ev}_{G(F(X))}^{(1)} \cong \mathrm{Ev}_{F(X)}^{(2)} \circ \Phi \cong \mathrm{Ev}_X^{(1)} \circ \Psi \circ \Phi \cong \mathrm{Ev}_X^{(1)}
+    \end{equation*}
+    が成り立つ。$\Upsilon_1$ の忠実充満性から自然同型 $\eta : \mathrm{Id}_{\mathcal{C}_1} \xrightarrow{\sim} G \circ F$ が得られ、同様に $\varepsilon : F \circ G \xrightarrow{\sim} \mathrm{Id}_{\mathcal{C}_2}$ が得られる。よって $\mathcal{C}_1 \simeq \mathcal{C}_2$ かつ $\Valid(\mathcal{C}_1) \simeq \Valid(\mathcal{C}_2)$。
 \end{enumerate}
 \end{proof}
 
@@ -430,7 +498,38 @@ $\mathcal{C}_1$ と $\mathcal{C}_2$ がともに同一の意味の場 $\mathcal{
 \end{theorem}
 
 \begin{proof}
-精密化演算 $\Rsub$（余積分解）および $\Rassoc$（スパン頂点の導入）は、いずれもスキーマ圏の生成グラフに新たな対象・識別子・直和／スパン制約を追加し、合同関係 $\mathcal{R}^{(n)} \subset \mathcal{R}^{(n+1)}$ を強める操作であるため、対応するインスタンス空間の忘却射影 $\Valid(\mathcal{C}^{(n+1)}) \to \Valid(\mathcal{C}^{(n)})$ は、過剰に許容されていた偽モデル（\texttt{0..1} や未分化多対多が許していた不正状態）を段階的に排除する単射的制限を与える。対象領域 $\mathcal{SYS}$ が可算個の生成要素（クラスと関係）によって稠密に張られる（可分性の公理）とき、圏論の密度の定理（Density Theorem）により、すべての表現関手 $h^X$ の有限余極限の増大列の極限は元の関手 $\mathcal{F}$ を自然同型を除いて一意に復元する。したがって、有限の人間による段階的なアブダクションと構造精密化は、数学的に必ず真のスキーマ圏 $\mathcal{C}^*$ へと漸近収束する。 \qedhere
+\textbf{戦略（概要）：}
+アブダクションと精密化（$\Rsub, \Rassoc$）で得られる近似スキーマ列を $\mathcal{C}^{(0)} \xrightarrow{J_0} \mathcal{C}^{(1)} \xrightarrow{J_1} \cdots \xrightarrow{J_{n-1}} \mathcal{C}^{(n)} \to \cdots$、真のスキーマ圏 $\mathcal{C}^*$ への埋め込みを $I_n : \mathcal{C}^{(n)} \to \mathcal{C}^*$ とする。(1) 制限関手が偽状態の空間を単調に削ること、(2) 密度の定理によりフィルター余極限が $\mathcal{C}^*$ へ収束すること、(3) 有限段階 $N$ でも安定部分領域では健全に機能することを示す。
+
+\begin{enumerate}
+    \item \textbf{モデル空間の単調包含と偽状態の排除：}
+    \begin{itemize}
+        \item \emph{サブクラス化（$\Rsub$）：} $\mathcal{C}^{(n)}$ のクラス $S$ が \texttt{0..1} 関係 $r : S \to B$ や条件的属性を持つと $\Valid(\mathcal{C}^{(n)})$ に偽状態が混じる。$\Rsub$ で $S \cong C_1 \amalg C_2$（定義~\ref{def:isa}）へ分け、$r$ を必須 \texttt{1} の $r' : C_1 \to B$ へ締めると、$J_n : \mathcal{C}^{(n)} \to \mathcal{C}^{(n+1)}$ による前合成
+        \begin{equation*}
+        J_n^* : \Valid(\mathcal{C}^{(n+1)}) \longrightarrow \Valid(\mathcal{C}^{(n)}), \qquad \mathcal{F} \longmapsto \mathcal{F} \circ J_n
+        \end{equation*}
+        は対象の同型類上で単射かつ忠実になり、$C_2$ 個体が $r$ に参加するモデルを落とす。
+        \item \emph{関連クラス化（$\Rassoc$）：} 未分化な多対多 $O \leftrightarrow T$ をモニックな $\langle p_O, p_T \rangle : A \hookrightarrow O \times T$ を持つ関連クラス $A$（定義~\ref{def:associative}）にすると、重複対やリンク属性の不整合が落ちる。
+    \end{itemize}
+    したがって正当なモデル空間は単調に縮小する：
+    \begin{equation*}
+    \Valid(\mathcal{C}^*) \subseteq \cdots \subseteq \Valid(\mathcal{C}^{(n+1)}) \subseteq \Valid(\mathcal{C}^{(n)}) \subseteq \cdots \subseteq \Valid(\mathcal{C}^{(0)}).
+    \end{equation*}
+
+    \item \textbf{密度の定理による帰納的極限での収束：}
+    $\mathcal{SYS}$ が可算個の概念クラスと関係で張られる（可分性）とき、各段でファイバー分離が厳密に増すなら、$\mathcal{C}^*$ の各対象 $X$ と射 $f$ はある有限段階 $N$ で $\mathcal{C}^{(N)}$ の像に入り、$\mathcal{R}^*$ も $\bigcup_{n=0}^{\infty} \mathcal{R}^{(n)}$ で尽くされる。よって $\mathbf{2\text{-}Cat}$ のフィルター余極限は
+    \begin{equation*}
+    \mathcal{C}_{\infty} \equiv \varinjlim_{n \to \infty} \mathcal{C}^{(n)} \simeq \mathcal{C}^*
+    \end{equation*}
+    を満たす。密度の定理 \cite{maclane1998,maclane1992} より任意の $\mathcal{F} \in \Valid(\mathcal{C}^*)$ は表現関手 $h^X = \mathcal{C}^*(X, -)$ の余極限
+    \begin{equation*}
+    \mathcal{F} \cong \colim_{(X, a) \in \int \mathcal{F}} h^X
+    \end{equation*}
+    となるため、$\Valid(\mathcal{C}_{\infty}) \simeq \Valid(\mathcal{C}^*)$ が従う。
+
+    \item \textbf{有限段階での実用的健全性：}
+    有限段階 $N$ で止めても、分割とスパンが安定した充満部分 2-圏 $\mathcal{C}_{\mathrm{sub}}^{(N)} \subseteq \mathcal{C}^{(N)}$ 上では $I_N|_{\mathcal{C}_{\mathrm{sub}}^{(N)}}$ が忠実充満かつ有限極限・余積を保存するため、任意の $\mathcal{F}^* \in \Valid(\mathcal{C}^*)$ について $\mathcal{F}^*|_{\mathcal{C}_{\mathrm{sub}}^{(N)}} \in \Valid(\mathcal{C}_{\mathrm{sub}}^{(N)})$ が成り立つ。
+\end{enumerate}
 \end{proof}
 
 実務のモデリングにおいて最も典型的に観察される漸近的接近の軌道は、多重度に \texttt{0..1} や \texttt{0..*}（すなわち \texttt{Nullable} な属性や、成立するかどうか不確定な任意関係）を多く含む粗い初期モデル $\mathcal{C}^{(0)}$ から出発し、業務や対象領域の観察を深めながらそれらを厳密化していく過程である。初期段階では「ある条件のときだけ値が入る」「特定の状況でのみリンクが張られる」といった現象を \texttt{0..1} や \texttt{0..*} で暫定的に受容せざるを得ないが、それらの例外や条件の背後にある本質的な区分をアブダクションによって見出し、サブクラス化（排他直和分解）によって \texttt{0..1} を必須の \texttt{1} へと置き換え、さらに未分化な多対多（\texttt{0..*} と \texttt{0..*}）を関連クラス（多脚スパン）へと対象化していく一連のステップこそが、定理~\ref{thm:convergence} が定式化した $\mathcal{C}^{(0)} \to \mathcal{C}^{(1)} \to \dots \to \mathcal{C}^*$ の漸近的収束プロセスそのものである。

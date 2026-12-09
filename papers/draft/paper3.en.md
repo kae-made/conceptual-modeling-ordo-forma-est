@@ -59,6 +59,28 @@ The conceptual information model $\mathcal{C}_{\mathrm{Bridge}}$ of a Bridge $\m
 **Theorem 2.1 (Intra-System Closure of Bridges and Applicability of Execution Semantics)**
 The conceptual information model $\mathcal{C}_{\mathrm{Bridge}}$ of a Bridge equipped with the above Projection Classes, Functors, and Associative Correspondence Classes satisfies all axioms of the quotient 2-category of Paper 1 (finite completeness, finite cocompleteness, span monicity, and multiplicity constraints). Moreover, its state models and data-flow action models can be **driven and executed directly by the universal execution semantics $\mathcal{E}_{\mathrm{exec}}$ (formal category $\mathcal{C}_{\mathrm{FORM}}$) of Paper 2 without adding any special exceptional rules**.
 
+#### Proof
+
+**Proof Strategy (Overview):**
+The point is that a Bridge connecting distinct Fields of Sense is not a meta-level glue script outside the framework, but a first-class Field of Sense closed under Paper 1's static axioms and Paper 2's universal execution semantics $\mathcal{E}_{\mathrm{exec}}$. I show this in four steps: (1) reducing Projection Classes, Functors, and Associative Correspondence Classes to Paper 1's quotient 2-category primitives, (2) encoding `=>`, `<=>`, and `REQUIRE` as congruence constraints, ordinary STTs, and acyclic DAGs, (3) embedding the resulting Bridge into $\mathcal{C}_{\mathrm{FORM}}$, and (4) applying $\mathcal{E}_{\mathrm{exec}}$ and dynamic invariant preservation without extra rules.
+
+1. **Reduction of Static Bridge Elements to Paper 1's Quotient 2-Category (Axioms C-0–C-5):**
+   Each construct of Definition 2.1 reduces directly to the minimal primitives of a quotient 2-category $\mathcal{C} \equiv CG/\mathcal{R}$:
+   - *Projection Classes ($P_1, P_2 \in \mathcal{K}_{\mathrm{Bridge}}$):* Proxy classes reflecting only the public boundary of $\mathcal{M}_i$ ($i \in \{1, 2\}$). Their properties lie strictly in the seven static data types $\mathcal{D}_{\mathrm{static}}$ (notably public identifiers in $\mathcal{D}_{\mathrm{UID}}$ or $\mathcal{D}_{\mathrm{Scalar}}$), satisfying identifier monicity (Axiom C-1) and domain bounds.
+   - *Functor Ports:* Morphisms exchanging strictly $\mathcal{D}_{\mathrm{static}}$ values with each domain's public domain functions $F_{\mathrm{dom}}^{(i)}$ and public events $\mathcal{E}^{\mathrm{public}, (i)}$. Private internal topology of $\mathcal{M}_i$ remains opaque (Axiom C-5).
+   - *Associative Correspondence Class ($R_{AB} \in \mathcal{K}_{\mathrm{Bridge}}$):* A span $P_1 \xleftarrow{p_1} R_{AB} \xrightarrow{p_2} P_2$ whose mediating morphism $\langle p_1, p_2 \rangle : R_{AB} \hookrightarrow P_1 \times P_2$ is monic (Axiom C-2). Endpoint cardinalities use the four multiplicities (`1`, `0..1`, `1..*`, `*`), referential properties factor as $\beta_{R_{AB} \to P_i} = \alpha_{I_i} \circ p_i$ (Axioms C-1.5, C-4), and correspondence variants split via exclusive `Is-a` coproducts (Axiom C-3).
+   Thus $\mathcal{C}_{\mathrm{Bridge}}$ introduces no extra static primitives and satisfies finite completeness, finite cocompleteness, span monicity, and multiplicity constraints.
+
+2. **Internalizing `=>`, `<=>`, and `REQUIRE` into Congruence Relations and Acyclic DAGs:**
+   - `REQUIRE` constraints over projected values and $R_{AB}$ act as equalizer and pullback equations in $\mathcal{R}_{\mathrm{Bridge}}$; any violation collapses to the initial object $0$, enforcing Axiom 2.1.
+   - `=>` and `<=>` compile into ordinary lifecycle state transition tables (STTs) and acyclic string diagrams in $\mathcal{DF}_{\mathrm{Bridge}}$ built from the 16 primitive process components (instance creation/deletion, property updates, link/unlink, branching, and public event emission).
+
+3. **Faithful Embedding into the Category of Form ($\Phi_{\mathrm{Bridge}} \in \mathrm{Valid}(\mathcal{C}_{\mathrm{FORM}})$):**
+   As established in Paper 2 and Section 3, $\mathcal{C}_{\mathrm{FORM}}$ abstracts over domain content and indexes classes, data types, identifiers, multiplicities, spans, `Is-a` coproducts, STTs, and acyclic primitive DAGs. By Steps 1 and 2, every static and dynamic element of $\mathcal{C}_{\mathrm{Bridge}}$ lies inside this signature, yielding a faithful formal representation $\Phi_{\mathrm{Bridge}} \in \mathrm{Valid}(\mathcal{C}_{\mathrm{FORM}})$.
+
+4. **Direct Applicability of $\mathcal{E}_{\mathrm{exec}}$ and Dynamic Invariant Preservation:**
+   Because $\Phi_{\mathrm{Bridge}} \in \mathrm{Valid}(\mathcal{C}_{\mathrm{FORM}})$, Paper 2's universal execution semantics $\mathcal{E}_{\mathrm{exec}}$ (Run-to-Completion atomicity, proper-time causal ordering, and parallel interchange) drives the Bridge without runtime exceptions or special hooks. By Paper 2's invariant-preservation theorem, every regular trajectory of the Bridge preserves span monicity, multiplicities, and `REQUIRE` constraints. $\blacksquare$
+
 ---
 
 ### 2.3 Permissibility of Arbitrary Correspondences, Bilateral Schema Conservation, and Forced Synchronization (`=>`, `<=>`, `REQUIRE`)
@@ -90,6 +112,28 @@ Moreover, since Theorem 2.1 proves that "a Bridge is itself an independent Field
 
 **Theorem 2.2 (Bridge Isomorphism Theorem and Asymptotic Approximation Theorem via Abduction)**
 Any two Bridge models $\mathcal{B}_1$ and $\mathcal{B}_2$ that rigorously and completely describe the interaction between two Fields of Sense $\mathcal{M}_1$ and $\mathcal{M}_2$ in a target real-world system $\mathcal{SYS}$ are **categorically equivalent (isomorphic: $\mathcal{B}_1 \simeq \mathcal{B}_2$)**, regardless of differences in Projection Class granularity or representational notation. Furthermore, even if cognitively finite human modelers cannot foresee the hidden true Bridge $\mathcal{B}^*$ from the outset, by constructing an approximation sequence $\mathcal{B}^{(0)} \to \mathcal{B}^{(1)} \to \cdots$ through iterative **abduction** from observed inter-domain synchronization phenomena and inconsistencies (collapses to the initial object $0$)—refining Projection Class partitions, tightening Functor multiplicities, and adding `REQUIRE` constraints—the sequence converges asymptotically in the inductive limit to the true Bridge $\mathcal{B}^*$ ($\varinjlim \mathcal{B}^{(n)} \simeq \mathcal{B}^*$).
+
+#### Proof
+
+**Proof Strategy (Overview):**
+Theorem 2.1 already places a Bridge inside the same static and dynamic formalism as an ordinary Field of Sense. That lets me lift the isomorphism and asymptotic convergence theorems of Papers 1 and 2 to inter-field synchronization in four steps: (1) deriving $\mathcal{B}_1 \simeq \mathcal{B}_2$ from adequacy over the shared public boundary, (2) showing that abductive refinements shrink spurious synchronization states monotonically, (3) recovering every generator and congruence relation of $\mathcal{B}^*$ in the filtered colimit under separability, and (4) applying the first part to conclude $\varinjlim \mathcal{B}^{(n)} \simeq \mathcal{B}^*$.
+
+1. **Bridge Isomorphism ($\mathcal{B}_1 \simeq \mathcal{B}_2$):**
+   By Theorem 2.1, each valid Bridge $\mathcal{B}_i$ ($i \in \{1, 2\}$) consists of a quotient 2-category $\mathcal{C}_{\mathrm{Bridge}, i}$ satisfying Paper 1's static axioms together with STTs and a symmetric monoidal action category $\mathcal{DF}_{\mathrm{Bridge}, i}$ governed by $\mathcal{E}_{\mathrm{exec}}$. Because $\mathcal{B}_1$ and $\mathcal{B}_2$ both capture the interaction between $\mathcal{M}_1$ and $\mathcal{M}_2$ in $\mathcal{SYS}$ across their public ports ($F_{\mathrm{dom}}^{(1)}, F_{\mathrm{dom}}^{(2)}, \mathcal{E}^{\mathrm{public}, (1)}, \mathcal{E}^{\mathrm{public}, (2)}$), $\mathrm{Valid}(\mathcal{B}_1)$ and $\mathrm{Valid}(\mathcal{B}_2)$ induce equivalent coupled state spaces and observable event behaviors. Applying Paper 1's isomorphism theorem yields $\mathcal{C}_{\mathrm{Bridge}, 1} \simeq \mathcal{C}_{\mathrm{Bridge}, 2}$, and applying Paper 2's dynamic isomorphism theorem upgrades this to a symmetric monoidal equivalence $\mathcal{B}_1 \simeq \mathcal{B}_2$, independent of Projection Class granularity or surface notation.
+
+2. **Monotonic Elimination of Spurious Synchronization States:**
+   Consider an approximation sequence $\mathcal{B}^{(0)} \xrightarrow{J_0} \mathcal{B}^{(1)} \xrightarrow{J_1} \cdots \xrightarrow{J_{n-1}} \mathcal{B}^{(n)} \to \cdots$ built abductively from observed synchronization behavior and unexpected collapses to $0$. Each refinement step tightens the admitted state space:
+   - *Partitioning Projection Classes ($\mathcal{R}_{\mathrm{sub}}$ and state splitting):* Splitting an undifferentiated proxy class $P \cong P_1 \amalg P_2$ removes cross-domain links attached to inapplicable instances.
+   - *Tightening Functor multiplicities and reifying $R_{AB}$ ($\mathcal{R}_{\mathrm{assoc}}$):* Replacing loose `*` or `0..1` links with `1` or `1..*`, or reifying pairs through a monic span $\langle p_1, p_2 \rangle : R_{AB} \hookrightarrow P_1 \times P_2$, prunes duplicate pairs and orphan entries.
+   - *Adding `REQUIRE` constraints:* Adjoining cross-boundary equations to $\mathcal{R}_{\mathrm{Bridge}}^{(n+1)}$ sends empirically invalid pairs to $0$ (Axiom 2.1).
+   By the monotonic contraction results of Papers 1 and 2, valid coupled states shrink monotonically:
+   $$\mathrm{Valid}(\mathcal{B}^*) \subseteq \cdots \subseteq \mathrm{Valid}(\mathcal{B}^{(n+1)}) \subseteq \mathrm{Valid}(\mathcal{B}^{(n)}) \subseteq \cdots \subseteq \mathrm{Valid}(\mathcal{B}^{(0)}).$$
+
+3. **Recovery of $\mathcal{B}^*$ in the Filtered Colimit:**
+   Under separability, the public-boundary interaction of $\mathcal{M}_1$ and $\mathcal{M}_2$ is countably generated by Projection Classes, $\mathcal{D}_{\mathrm{static}}$ identifiers, multiplicities, `REQUIRE` equations, and finite primitive DAG synchronization rules. When counterexample-driven steps separate every distinguishable causal fiber, every object, morphism, 2-morphism, and defining relation of $\mathcal{R}_{\mathcal{B}^*}$ enters $\mathcal{B}^{(N)}$ for some finite $N$. Setting $\mathcal{B}_{\infty} \equiv \varinjlim_{n \to \infty} \mathcal{B}^{(n)}$, the Density Theorem gives $\mathrm{Valid}(\mathcal{B}_{\infty}) \simeq \mathrm{Valid}(\mathcal{B}^*)$.
+
+4. **Equivalence $\varinjlim \mathcal{B}^{(n)} \simeq \mathcal{B}^*$:**
+   Step 3 implies that $\mathcal{B}_{\infty}$ adequately captures the same inter-field interaction as $\mathcal{B}^*$. Applying Step 1 to $\mathcal{B}_{\infty}$ and $\mathcal{B}^*$ yields $\varinjlim_{n \to \infty} \mathcal{B}^{(n)} \simeq \mathcal{B}^*$. $\blacksquare$
 
 ## 3. Reference to Form and "Aspectual Fields of Sense"
 
@@ -159,8 +203,28 @@ For any sound source Field of Sense $\mathcal{M}_{\mathrm{Src}}$ (whose formal r
 $$\mathcal{T}_{\mathcal{M}_{\mathrm{Aspect}}} : \mathrm{Valid}(\mathcal{C}_{\mathrm{FORM}}) \longrightarrow \mathrm{Valid}(\mathcal{C}_{\mathrm{Targ}}),$$
 and the instance state $\mathcal{F}_{\mathrm{Targ}}^* = \mathcal{T}_{\mathcal{M}_{\mathrm{Aspect}}}(\Phi_{\mathrm{Src}}) \in \mathrm{Valid}(\mathcal{C}_{\mathrm{Targ}})$ constructed in the target Field of Sense are **uniquely determined up to isomorphism (categorical equivalence)**.
 
-**Proof Sketch:**
-The schema and dynamic rules of the source $\mathcal{M}_{\mathrm{Src}}$ are represented as a colimit of finitely many generators over the Category of Form $\mathcal{C}_{\mathrm{FORM}}$ (conceptual classes, characteristic values, identifiers, spans, states, and DAGs of the 16 primitive process components). Because the Aspectual Field of Sense $\mathcal{M}_{\mathrm{Aspect}}$ assigns a Functor correspondence (boundary condition) of multiplicity `1` to every generator of $\mathcal{C}_{\mathrm{FORM}}$, by the universal property of the Left Kan Extension ($\mathrm{Lan}$) and pullbacks, this assignment on generators extends uniquely to a single instance state $\mathcal{F}_{\mathrm{Targ}}^* \in \mathrm{Valid}(\mathcal{C}_{\mathrm{Targ}})$ satisfying all axioms of the target schema $\mathcal{C}_{\mathrm{Targ}}$. Should any contradiction or omission exist in the boundary conditions, the system collapses into the initial object $0$ by Axiom 2.1. Hence, under consistent boundary conditions, the target state $\mathcal{F}_{\mathrm{Targ}}^*$ emerges uniquely up to isomorphism. $\blacksquare$
+#### Proof
+
+**Proof Strategy (Overview):**
+Once a complete boundary-condition aspect $\mathcal{M}_{\mathrm{Aspect}}$ is coupled with a sound source model $\mathcal{M}_{\mathrm{Src}}$, no free choices remain in constructing the target state $\mathcal{F}_{\mathrm{Targ}}^*$. I show uniqueness up to isomorphism in four steps: (1) forming the pullback $\mathcal{M}_{\mathrm{Src}} \times_{\mathcal{C}_{\mathrm{FORM}}} \mathcal{M}_{\mathrm{Aspect}}$ over $\mathcal{C}_{\mathrm{FORM}}$, (2) expanding $\Phi_{\mathrm{Src}}$ as a colimit of representables via the Density Theorem, (3) extending the multiplicity-`1` generator assignment uniquely by a Left Kan Extension, and (4) using Axiom 2.1 to collapse missing or conflicting conditions to $0$.
+
+1. **Pullback Construction over $\mathcal{C}_{\mathrm{FORM}}$:**
+   By Section 3, $\mathcal{M}_{\mathrm{Src}}$ projects to $\mathcal{C}_{\mathrm{FORM}}$ via $\pi_{\mathrm{Src}} : \mathcal{M}_{\mathrm{Src}} \to \mathcal{C}_{\mathrm{FORM}}$, and $\mathcal{M}_{\mathrm{Aspect}}$ projects via $\pi_{\mathrm{Asp}} : \mathcal{M}_{\mathrm{Aspect}} \to \mathcal{C}_{\mathrm{FORM}}$. Their orthogonal coupling is the fiber product
+   $$\mathcal{P}_{\mathrm{comb}} \equiv \mathcal{M}_{\mathrm{Src}} \times_{\mathcal{C}_{\mathrm{FORM}}} \mathcal{M}_{\mathrm{Aspect}}.$$
+   By the universal property of pullbacks, any pair $(f_{\mathrm{Src}} : \mathcal{X} \to \mathcal{M}_{\mathrm{Src}},\, f_{\mathrm{Asp}} : \mathcal{X} \to \mathcal{M}_{\mathrm{Aspect}})$ satisfying $\pi_{\mathrm{Src}} \circ f_{\mathrm{Src}} = \pi_{\mathrm{Asp}} \circ f_{\mathrm{Asp}}$ factors uniquely through $\mathcal{P}_{\mathrm{comb}}$. Every formal element of $\mathcal{M}_{\mathrm{Src}}$—classes, $\mathcal{D}_{\mathrm{static}}$ types, identifiers, spans, states, and primitive DAG nodes—is thereby paired with a definite boundary-condition parameter from $\mathcal{M}_{\mathrm{Aspect}}$.
+
+2. **Colimit Decomposition of $\Phi_{\mathrm{Src}}$ via the Density Theorem:**
+   The formal representation $\Phi_{\mathrm{Src}} : \mathcal{C}_{\mathrm{FORM}} \to \mathbf{2\text{-}Set}$ is determined by the generators of $\mathcal{C}_{\mathrm{FORM}}$. By the Density Theorem (co-Yoneda lemma), $\Phi_{\mathrm{Src}}$ expands canonically up to isomorphism as a colimit of representable functors $h^c = \mathcal{C}_{\mathrm{FORM}}(c, -)$ over its category of elements:
+   $$\Phi_{\mathrm{Src}} \cong \operatorname{colim}_{(c, x) \in \int \Phi_{\mathrm{Src}}} h^c.$$
+   Specifying a structure-preserving transformation out of $\Phi_{\mathrm{Src}}$ therefore reduces to assigning target structures to the pairs $(c, x)$ and extending colimit-preservingly.
+
+3. **Unique Extension via Left Kan Extension:**
+   Because $\mathcal{M}_{\mathrm{Aspect}}$ supplies complete boundary conditions, every valid pair $(c, x)$ receives a total, single-valued (multiplicity-`1`) target assignment $K_{\mathrm{Asp}} : \int \Phi_{\mathrm{Src}} \to \mathcal{C}_{\mathrm{Targ}}$. Taking the Left Kan Extension along the projection $U : \int \Phi_{\mathrm{Src}} \to \mathcal{C}_{\mathrm{FORM}}$,
+   $$\widetilde{\mathcal{F}}_{\mathrm{Targ}} \equiv \mathrm{Lan}_U K_{\mathrm{Asp}},$$
+   and passing to the induced model $\mathcal{F}_{\mathrm{Targ}}^* \in \mathrm{Valid}(\mathcal{C}_{\mathrm{Targ}})$ yields a canonical natural isomorphism $\eta : \mathcal{F}_{\mathrm{Targ}}^* \xrightarrow{\sim} \mathcal{G}$ to any model $\mathcal{G} \in \mathrm{Valid}(\mathcal{C}_{\mathrm{Targ}})$ obeying the same boundary conditions. Whenever two composition paths in $\Phi_{\mathrm{Src}}$ build the same target structure, completeness of $\mathcal{M}_{\mathrm{Aspect}}$ and the target congruence $\mathcal{R}_{\mathrm{Targ}}$ identify them in $\mathcal{C}_{\mathrm{Targ}}$.
+
+4. **Collapse of Defective Boundary Conditions (Axiom 2.1):**
+   If $\mathcal{M}_{\mathrm{Aspect}}$ omits a generator, introduces conflicting target assignments, or violates target axioms (identifier monicity, multiplicities, referential commutativity, `Is-a` disjointness, or non-degeneracy), Axiom 2.1 collapses the commitment pullback to the initial object $0$, leaving no valid state. When $\mathcal{M}_{\mathrm{Aspect}}$ is consistent and complete, $\mathcal{F}_{\mathrm{Targ}}^* = \mathcal{T}_{\mathcal{M}_{\mathrm{Aspect}}}(\Phi_{\mathrm{Src}}) \in \mathrm{Valid}(\mathcal{C}_{\mathrm{Targ}})$ exists and is unique up to isomorphism. $\blacksquare$
 
 **Corollary 4.1 (Unified Derivation of Representational Media Selection and Software Model Compilers)**
 The structural transformation of Theorem 4.1 applies in the exact same mathematical form across the entire spectrum from human selection of representational media in communication to model compilers in software engineering:
@@ -177,6 +241,40 @@ In processes of representation and implementation, chains of multi-stage transfo
 
 **Theorem 4.2 (Composition Law of Structural Transformations and Invariant Preservation)**
 When a transformation functor $\mathcal{T}_1$ governed by a boundary-condition aspect $\mathcal{M}_{\mathrm{Aspect}, 1}$ (constructing the form of $\mathcal{M}_0$ into a state of $\mathcal{M}_1$) and a transformation functor $\mathcal{T}_2$ governed by a boundary-condition aspect $\mathcal{M}_{\mathrm{Aspect}, 2}$ (constructing the form of $\mathcal{M}_1$ into a state of $\mathcal{M}_2$) are both sound (do not collapse into the initial object $0$), their composite transformation $\mathcal{T}_2 \circ \mathcal{T}_1$ is naturally isomorphic to the unique transformation functor induced by the coupled composite aspect $\mathcal{M}_{\mathrm{Aspect}, 1} \bowtie \mathcal{M}_{\mathrm{Aspect}, 2}$. Furthermore, any valid operational trajectory $\mathcal{F}_n \to \mathcal{F}_{n+1}$ in the source faithfully preserves corresponding invariants and causal ordering in the state evolution of the target Field of Sense (commutativity of diagrams).
+
+#### Proof
+
+**Proof Strategy (Overview):**
+When two sound transformations run in sequence (\(\mathcal{M}_0 \to \mathcal{M}_1 \to \mathcal{M}_2\)), staging should not change the result up to isomorphism or break invariants. I show this in four steps: (1) forming the coupled aspect \(\mathcal{M}_{\mathrm{Aspect}, 1} \bowtie \mathcal{M}_{\mathrm{Aspect}, 2}\) via the pullback pasting lemma, (2) matching the composite with the single-pass transformation of Theorem 4.1, (3) propagating static and dynamic invariants via Axiom 2.1, and (4) checking that execution steps commute with transformation.
+
+1. **Composite Aspect via the Pullback Pasting Lemma:**
+   Stage 1 maps the source form \(\Phi_0 \in \mathrm{Valid}(\mathcal{C}_{\mathrm{FORM}})\) under \(\mathcal{M}_{\mathrm{Aspect}, 1}\) to a target state \(\mathcal{F}^{(1)} = \mathcal{T}_1(\Phi_0) \in \mathrm{Valid}(\mathcal{C}_1)\). Stage 2 re-reflects \(\mathcal{F}^{(1)}\) into \(\mathcal{C}_{\mathrm{FORM}}\) as \(\Phi_1 \equiv \pi_{\mathrm{form}}^{(1)}(\mathcal{F}^{(1)}) \in \mathrm{Valid}(\mathcal{C}_{\mathrm{FORM}})\) and applies \(\mathcal{M}_{\mathrm{Aspect}, 2}\) to reach \(\mathrm{Valid}(\mathcal{C}_2)\). Forming the fiber product over \(\mathcal{C}_{\mathrm{FORM}}\) along the target-facing projection \(\rho_1 : \mathcal{M}_{\mathrm{Aspect}, 1} \to \mathcal{C}_{\mathrm{FORM}}\) and source-facing projection \(\pi_{\mathrm{Asp}, 2} : \mathcal{M}_{\mathrm{Aspect}, 2} \to \mathcal{C}_{\mathrm{FORM}}\),
+   \[\mathcal{M}_{\mathrm{Aspect}, 1} \bowtie \mathcal{M}_{\mathrm{Aspect}, 2} \equiv \mathcal{M}_{\mathrm{Aspect}, 1} \times_{\mathcal{C}_{\mathrm{FORM}}} \mathcal{M}_{\mathrm{Aspect}, 2},\]
+   the pullback pasting lemma gives a canonical isomorphism
+   \[\left(\mathcal{M}_0 \times_{\mathcal{C}_{\mathrm{FORM}}} \mathcal{M}_{\mathrm{Aspect}, 1}\right) \times_{\mathcal{C}_{\mathrm{FORM}}} \mathcal{M}_{\mathrm{Aspect}, 2} \;\cong\; \mathcal{M}_0 \times_{\mathcal{C}_{\mathrm{FORM}}} \left(\mathcal{M}_{\mathrm{Aspect}, 1} \bowtie \mathcal{M}_{\mathrm{Aspect}, 2}\right).\]
+   Because neither \(\mathcal{T}_1\) nor \(\mathcal{T}_2\) collapses to \(0\), no schema clash arises at the interface, and \(\mathcal{M}_{\mathrm{Aspect}, 1} \bowtie \mathcal{M}_{\mathrm{Aspect}, 2}\) supplies complete, consistent boundary conditions from \(\mathcal{M}_0\) to \(\mathcal{M}_2\).
+
+2. **Natural Isomorphism with the Coupled Transformation:**
+   Applying Theorem 4.1 to \(\mathcal{M}_{\mathrm{Aspect}, 1} \bowtie \mathcal{M}_{\mathrm{Aspect}, 2}\) produces the unique transformation functor \(\mathcal{T}_{\mathcal{M}_{\mathrm{Aspect}, 1} \bowtie \mathcal{M}_{\mathrm{Aspect}, 2}}\). Writing \(\widetilde{\mathcal{T}}_2 \equiv \mathcal{T}_2 \circ \pi_{\mathrm{form}}^{(1)}\), the staged composite \(\widetilde{\mathcal{T}}_2 \circ \mathcal{T}_1\) satisfies the same composite pullback and colimit-preserving extension property (equivalently, associativity of coend convolution in Theorem 5.5). By the universal property of Left Kan Extensions, every sound \(\Phi_0 \in \mathrm{Valid}(\mathcal{C}_{\mathrm{FORM}})\) carries a canonical natural isomorphism
+   \[\eta_{\Phi_0} : \left(\widetilde{\mathcal{T}}_2 \circ \mathcal{T}_1\right)(\Phi_0) \xrightarrow{\;\sim\;} \mathcal{T}_{\mathcal{M}_{\mathrm{Aspect}, 1} \bowtie \mathcal{M}_{\mathrm{Aspect}, 2}}(\Phi_0).\]
+
+3. **Preservation of Static and Dynamic Invariants:**
+   Along any regular trajectory \(\mathcal{F}_0^{(0)} \to \mathcal{F}_1^{(0)} \to \cdots \to \mathcal{F}_n^{(0)} \to \mathcal{F}_{n+1}^{(0)} \to \cdots\) in \(\mathcal{M}_0\), Paper 2's invariant-preservation theorem keeps \(\mathcal{F}_n^{(0)} \in \mathrm{Valid}(\mathcal{C}_0)\), so its formal reflection satisfies \(\Phi_n^{(0)} \equiv \pi_{\mathrm{form}}^{(0)}(\mathcal{F}_n^{(0)}) \in \mathrm{Valid}(\mathcal{C}_{\mathrm{FORM}})\) for all \(n \ge 0\). Because \(\mathcal{T}_1\) and \(\mathcal{T}_2\) are sound, Axiom 2.1 enforces all constraints of \(\mathcal{C}_2\) (identifier monicity, multiplicities, referential commutativity, `Is-a` disjointness, span monicity, and non-degeneracy), giving
+   \[\mathcal{F}_n^{(2)} \equiv \left(\widetilde{\mathcal{T}}_2 \circ \mathcal{T}_1\right)\!\left(\Phi_n^{(0)}\right) \in \mathrm{Valid}(\mathcal{C}_2) \;\Longrightarrow\; \mathcal{F}_{n+1}^{(2)} \equiv \left(\widetilde{\mathcal{T}}_2 \circ \mathcal{T}_1\right)\!\left(\Phi_{n+1}^{(0)}\right) \in \mathrm{Valid}(\mathcal{C}_2).\]
+
+4. **Commutativity with Evolution and Causal Ordering:**
+   Under \(\mathcal{E}_{\mathrm{exec}}\), each atomic transition \(\mathcal{F}_{n+1}^{(0)} = \delta_0(\mathcal{F}_n^{(0)}, \varepsilon_n)\) corresponds to a formal morphism \(\Delta_n : \Phi_n^{(0)} \to \Phi_{n+1}^{(0)}\) in \(\mathrm{Valid}(\mathcal{C}_{\mathrm{FORM}})\). Functoriality of \(\widetilde{\mathcal{T}}_2 \circ \mathcal{T}_1\) induces the matching target step \(\delta_2(-, \widehat{\varepsilon}_n)\) making the diagram commute for all \(n \ge 0\):
+
+   ```text
+   F_n^(0)  ---- delta_0(-, eps_n) ---->  F_{n+1}^(0)
+
+      |                                        |
+      | (T~_2 o T_1) o pi_form^(0)             | (T~_2 o T_1) o pi_form^(0)
+      v                                        v
+   F_n^(2)  --- delta_2(-, eps^_n) ---->  F_{n+1}^(2)
+   ```
+
+   Hence causal order (self-event priority and channel FIFO) and parallel diamond confluence carry over across stages. $\blacksquare$
 
 **Corollary 4.2 (Irreversibility of Structural Transformation and Non-Invertibility Theorem)**
 The structural transformation functor $\mathcal{T}_{\mathcal{M}_{\mathrm{Aspect}}}$ is a unidirectional (`=>`) dimensional-shift operator and is, in general, not injective (not invertible). That is, from the state $\mathcal{F}_{\mathrm{Targ}}^* \in \mathrm{Valid}(\mathcal{C}_{\mathrm{Targ}})$ constructed in the target Field of Sense and the target schema $\mathcal{C}_{\mathrm{Targ}}$ alone, it is **fundamentally impossible to uniquely invert or reconstruct** the original source schema $\mathcal{C}_{\mathrm{Src}}$ and initial instance state $\mathcal{F}_{\mathrm{Src}, 0}$ (structurally isomorphic to the Epistemic Limit Theorem of Paper 0). This occurs because the transformation process involves structural contraction and forgetting induced by the boundary-condition aspect, while simultaneously flattening the source's "schema" and "initial state" onto a single plane as a unified instance state in the target (providing the mathematical foundation for why an original essential conceptual model cannot be uniquely reverse-engineered from generated implementation code in software engineering).
@@ -206,14 +304,115 @@ In complete symmetry with Paper 1 (static schema category $\mathcal{C}$) and Pap
 **Theorem 5.1 (Transformational Expressive Completeness)**
 Any computable structure-preserving model transformation (as well as any code-generation or mapping rule onto an arbitrary execution platform) can be specified completely and without redundancy solely using an Aspectual Field of Sense $\mathcal{M}_{\mathrm{Aspect}}$ over the Category of Form $\mathcal{C}_{\mathrm{FORM}}$ (comprising a conceptual information model, state model, and DAG action model built from the 16 primitive process components) together with a Transformation Bridge $\mathcal{B}_{\mathrm{Trans}}$.
 
+#### Proof
+
+**Proof Strategy (Overview):**
+No external model-transformation language (such as QVT or ATL) or ad-hoc template engine is needed to express computable structure-preserving transformations. I show this in four steps: (1) encoding both the source form $\Phi_{\mathrm{Src}}$ and the target platform schema $\mathcal{C}_{\mathrm{Targ}}$ via Paper 1's static completeness, (2) realizing any computable transformation procedure inside $\mathcal{M}_{\mathrm{Aspect}}$ via Paper 2's dynamic completeness, (3) tracking source–target pairs in $\mathcal{B}_{\mathrm{Trans}}$ under Theorem 2.1 and Axiom 2.1, and (4) matching the induced functor $\mathcal{T}_{\mathcal{M}_{\mathrm{Aspect}}}$ with the given computable transformation up to isomorphism.
+
+1. **Static Representation of Source Form and Target Artifacts:**
+   The source model's schema and dynamics appear as an instance functor $\Phi_{\mathrm{Src}} \in \mathrm{Valid}(\mathcal{C}_{\mathrm{FORM}})$ over finitely or countably many formal classes (`Class`, `Attribute`, `Identifier`, `Relationship`, `State`, `Transition`, `ActionNode`), $\mathcal{D}_{\mathrm{static}}$ types, spans, and `Is-a` coproducts. On the target side, whether $\mathcal{C}_{\mathrm{Targ}}$ describes another conceptual domain or an execution platform (ASTs, IRs, type environments, memory layouts, or syntax trees over $\Sigma^*$), its structure is a finite-limit, finite-colimit sketch. By Paper 1's expressive completeness theorem, $\mathcal{C}_{\mathrm{Targ}}$ requires no extra static primitives.
+
+2. **Computable Transformation Rules Inside $\mathcal{M}_{\mathrm{Aspect}}$:**
+   Let $\Psi_{\mathrm{comp}} : \mathrm{Valid}(\mathcal{C}_{\mathrm{Src}}) \to \mathrm{Valid}(\mathcal{C}_{\mathrm{Targ}})$ be computable: there is a Turing-computable procedure mapping the representation of $\Phi_{\mathrm{Src}}$ to an instance of $\mathcal{C}_{\mathrm{Targ}}$ via graph traversal, topological sorting, identifier resolution, and term assembly. Because $\mathcal{M}_{\mathrm{Aspect}}$ is a full Field of Sense over $\mathcal{C}_{\mathrm{FORM}}$ with STTs and acyclic DAGs over the 16 primitive components, Paper 2's dynamic expressive completeness theorem realizes that procedure inside $\mathcal{M}_{\mathrm{Aspect}}$ using working classes (create/delete/select/assign/relate/unrelate), scalar and string operators, branching, and self-event iteration.
+
+3. **Traceability and Schema Enforcement in $\mathcal{B}_{\mathrm{Trans}}$:**
+   Correspondences between source Projection Classes $P_{\mathrm{Src}}$ and target Projection Classes $P_{\mathrm{Targ}}$ live inside $\mathcal{B}_{\mathrm{Trans}}$ as an associative correspondence span $P_{\mathrm{Src}} \xleftarrow{p_1} R_{\mathrm{Trans}} \xrightarrow{p_2} P_{\mathrm{Targ}}$ governed by `REQUIRE` constraints. By Theorem 2.1, $\mathcal{B}_{\mathrm{Trans}}$ runs under $\mathcal{E}_{\mathrm{exec}}$ with no special hooks; by Axiom 2.1, any output violating $\mathcal{C}_{\mathrm{Targ}}$ (ill-typed syntax, broken references, multiplicity errors, or duplicate identifiers) collapses to $0$.
+
+4. **Realization of $\Psi_{\mathrm{comp}}$:**
+   By Theorem 4.1, the pair $(\mathcal{M}_{\mathrm{Aspect}}, \mathcal{B}_{\mathrm{Trans}})$ induces a structure-preserving functor $\mathcal{T}_{\mathcal{M}_{\mathrm{Aspect}}} : \mathrm{Valid}(\mathcal{C}_{\mathrm{FORM}}) \to \mathrm{Valid}(\mathcal{C}_{\mathrm{Targ}})$ satisfying
+   $$\mathcal{T}_{\mathcal{M}_{\mathrm{Aspect}}}(\Phi_{\mathrm{Src}}) \cong \Psi_{\mathrm{comp}}(\Phi_{\mathrm{Src}}) \in \mathrm{Valid}(\mathcal{C}_{\mathrm{Targ}})$$
+   for every valid source form $\Phi_{\mathrm{Src}} \in \mathrm{Valid}(\mathcal{C}_{\mathrm{FORM}})$. Hence no additional transformation primitives are needed. $\blacksquare$
+
 **Theorem 5.2 (Transformation Existence and Invariant Closure Theorem)**
 For any Aspectual Field of Sense $\mathcal{M}_{\mathrm{Aspect}}$ specifying consistent boundary conditions and any target schema $\mathcal{C}_{\mathrm{Targ}}$, there constructively exists a structure-preserving transformation functor $\mathcal{T}_{\mathcal{M}_{\mathrm{Aspect}}}$ that maps valid operational trajectories of the source Field of Sense into valid operational trajectories of the implementation domain, such that the resulting implementation model also forms a closed executable model under the symmetric monoidal category and universal execution semantics $\mathcal{E}_{\mathrm{exec}}$.
+
+#### Proof
+
+**Proof Strategy (Overview):**
+Consistency of $\mathcal{M}_{\mathrm{Aspect}}$ and $\mathcal{C}_{\mathrm{Targ}}$ should yield an actual executable transformation, not a vacuous specification. I show this in four steps: (1) constructing $\mathcal{T}_{\mathcal{M}_{\mathrm{Aspect}}}$ from Paper 1's existence theorem and Theorem 4.1, (2) carrying regular source trajectories to singularity-free target trajectories via Axiom 2.1 and Theorem 4.2, (3) checking that generated action diagrams close in a symmetric monoidal category, and (4) embedding the result into $\mathcal{C}_{\mathrm{FORM}}$ so $\mathcal{E}_{\mathrm{exec}}$ drives it directly.
+
+1. **Constructive Existence of $\mathcal{T}_{\mathcal{M}_{\mathrm{Aspect}}}$:**
+   By hypothesis, $\mathcal{M}_{\mathrm{Aspect}}$ specifies consistent boundary conditions and $\mathcal{C}_{\mathrm{Targ}}$ satisfies Paper 1's static quotient 2-category axioms. Paper 1's existence theorem gives $\mathrm{Valid}(\mathcal{C}_{\mathrm{Targ}}) \neq \emptyset$, and each generator $\xi$ of $\mathcal{C}_{\mathrm{FORM}}$ receives a non-collapsing assignment $K_{\mathrm{Asp}}(\xi)$ from $\mathcal{M}_{\mathrm{Aspect}}$. Carrying out the Left Kan Extension of Theorem 4.1 (equivalently, the coend formula of Theorem 5.5) constructively defines
+   $$\mathcal{T}_{\mathcal{M}_{\mathrm{Aspect}}} : \mathrm{Valid}(\mathcal{C}_{\mathrm{FORM}}) \longrightarrow \mathrm{Valid}(\mathcal{C}_{\mathrm{Targ}}).$$
+
+2. **Preservation of Regular Trajectories and Avoidance of $0$:**
+   By Paper 2's dynamic existence theorem, a sound source $\mathcal{M}_{\mathrm{Src}}$ admits a regular trajectory $\mathcal{F}_0^{(\mathrm{Src})} \xrightarrow{\varepsilon_0} \mathcal{F}_1^{(\mathrm{Src})} \xrightarrow{\varepsilon_1} \cdots$ that never hits $0$. Along this trajectory, Paper 2's invariant-preservation theorem keeps $\mathcal{F}_n^{(\mathrm{Src})} \in \mathrm{Valid}(\mathcal{C}_{\mathrm{Src}})$, so its formal reflection satisfies $\Phi_n^{(\mathrm{Src})} \equiv \pi_{\mathrm{form}}(\mathcal{F}_n^{(\mathrm{Src})}) \in \mathrm{Valid}(\mathcal{C}_{\mathrm{FORM}})$ for all $n \ge 0$. Under consistent boundary conditions $\mathcal{M}_{\mathrm{Aspect}}$, Axiom 2.1 and Theorem 4.2 give
+   $$\mathcal{F}_n^{(\mathrm{Targ})} \equiv \mathcal{T}_{\mathcal{M}_{\mathrm{Aspect}}}(\Phi_n^{(\mathrm{Src})}) \in \mathrm{Valid}(\mathcal{C}_{\mathrm{Targ}}), \qquad \mathcal{F}_n^{(\mathrm{Targ})} \neq 0 \qquad (\forall n \ge 0),$$
+   with matching target steps $\delta_{\mathrm{Targ}}(\mathcal{F}_n^{(\mathrm{Targ})}, \widehat{\varepsilon}_n) \cong \mathcal{F}_{n+1}^{(\mathrm{Targ})}$.
+
+3. **Symmetric Monoidal Closure of Generated Actions:**
+   Let $\mathcal{M}_{\mathrm{impl}} \equiv \mathcal{T}_{\mathcal{M}_{\mathrm{Aspect}}}(\mathcal{M}_{\mathrm{Src}})$. Its static structure lies in $\mathrm{Valid}(\mathcal{C}_{\mathrm{Targ}})$, and Theorem 5.1 maps source STTs and acyclic primitive DAGs to target state spaces $\Sigma_B^{(\mathrm{Targ})}$ and acyclic string diagrams built from the 16 primitive process components. By Paper 2's syntax–semantics and monoidal-closure theorems, the generated action category $\mathcal{DF}_{\mathrm{impl}}$ closes as a symmetric monoidal category under $\circ$, $\otimes$, and ambient isotopy, preserving parallel diamond confluence.
+
+4. **Autonomous Closure under $\mathcal{E}_{\mathrm{exec}}$:**
+   By Steps 1–3, $\mathcal{M}_{\mathrm{impl}}$ satisfies Paper 1's static axioms and Paper 2's dynamic and execution axioms, so its formal reflection lies in $\mathrm{Valid}(\mathcal{C}_{\mathrm{FORM}})$. Hence $\mathcal{M}_{\mathrm{impl}}$ runs autonomously under $\mathcal{E}_{\mathrm{exec}}$ without source-specific patches or bridge hooks. $\blacksquare$
+
 
 **Theorem 5.3 (Transformational Isomorphism)**
 Given the same source Field of Sense $\mathcal{M}_{\mathrm{Src}}$, any two transformation functors $\mathcal{T}_1, \mathcal{T}_2 : \mathcal{M}_{\mathrm{Src}} \to \mathcal{M}_{\mathrm{Targ}}$ induced by two Aspectual Fields of Sense $\mathcal{M}_{\mathrm{Aspect}, 1} \simeq \mathcal{M}_{\mathrm{Aspect}, 2}$ that completely and faithfully express the same boundary conditions based on formal structure are **naturally isomorphic ($\mathcal{T}_1 \cong \mathcal{T}_2$)**, regardless of differences in the ordering of transformation rules or the naming of intermediate variables.
 
+#### Proof
+
+**Proof Strategy (Overview):**
+Two Aspectual Fields of Sense expressing the same formal boundary conditions (\(\mathcal{M}_{\mathrm{Aspect}, 1} \simeq \mathcal{M}_{\mathrm{Aspect}, 2}\)) should yield naturally isomorphic transformation functors regardless of rule order or temporary names. I show this in four steps: (1) lifting the aspect equivalence to the pullbacks over \(\mathcal{C}_{\mathrm{FORM}}\), (2) normalizing working labels, rule order, and STT granularity to obtain isomorphic profunctor kernels \(K_1 \cong K_2\), (3) building componentwise isomorphisms \(\eta_{\Phi_{\mathrm{Src}}} : \mathcal{T}_1(\Phi_{\mathrm{Src}}) \xrightarrow{\sim} \mathcal{T}_2(\Phi_{\mathrm{Src}})\) via coend reconstruction, and (4) checking the naturality square for morphisms \(\alpha : \Phi_{\mathrm{Src}} \Rightarrow \Phi'_{\mathrm{Src}}\).
+
+1. **Pullback Equivalence over \(\mathcal{C}_{\mathrm{FORM}}\):**
+   By hypothesis, there exist quasi-inverse functors
+   \[F_{\mathrm{Asp}} : \mathcal{M}_{\mathrm{Aspect}, 1} \xrightarrow{\;\sim\;} \mathcal{M}_{\mathrm{Aspect}, 2}, \qquad G_{\mathrm{Asp}} : \mathcal{M}_{\mathrm{Aspect}, 2} \xrightarrow{\;\sim\;} \mathcal{M}_{\mathrm{Aspect}, 1}\]
+   compatible with the form projections \(\pi_1, \pi_2\) into \(\mathcal{C}_{\mathrm{FORM}}\) (\(\pi_2 \circ F_{\mathrm{Asp}} \cong \pi_1\), \(\pi_1 \circ G_{\mathrm{Asp}} \cong \pi_2\)). By the universal property of fiber products, any sound source \(\mathcal{M}_{\mathrm{Src}}\) yields a canonical equivalence
+   \[\widehat{F}_{\Phi_{\mathrm{Src}}} : \mathcal{M}_{\mathrm{Src}} \times_{\mathcal{C}_{\mathrm{FORM}}} \mathcal{M}_{\mathrm{Aspect}, 1} \xrightarrow{\;\sim\;} \mathcal{M}_{\mathrm{Src}} \times_{\mathcal{C}_{\mathrm{FORM}}} \mathcal{M}_{\mathrm{Aspect}, 2}.\]
+
+2. **Normalization of Labels, Rule Order, and STT Granularity:**
+   Surface differences between \(\mathcal{M}_{\mathrm{Aspect}, 1}\) and \(\mathcal{M}_{\mathrm{Aspect}, 2}\) collapse under Papers 1 and 2:
+   - *Working classes and variable names:* Differences in helper class names, intermediate attributes, and identifier choices are identified by Paper 1's schema isomorphism theorem.
+   - *Rule ordering:* Swapping independent transformation rules commutes by parallel interchange and diamond confluence.
+   - *Control-STT granularity:* Splitting or merging internal control states preserves observable output by Paper 2's dynamic isomorphism theorem.
+   Consequently, the associated profunctor kernels \(K_1, K_2 : \mathcal{C}_{\mathrm{FORM}}^{\mathrm{op}} \times \mathcal{C}_{\mathrm{Targ}} \to \mathbf{Set}\) (Theorem 5.5) carry a natural isomorphism \(\kappa_{x, \xi} : K_1(x, \xi) \xrightarrow{\sim} K_2(x, \xi)\).
+
+3. **Componentwise Isomorphism (\(\eta_{\Phi_{\mathrm{Src}}} : \mathcal{T}_1(\Phi_{\mathrm{Src}}) \xrightarrow{\sim} \mathcal{T}_2(\Phi_{\mathrm{Src}})\)):**
+   For any sound \(\Phi_{\mathrm{Src}} \in \mathrm{Valid}(\mathcal{C}_{\mathrm{FORM}})\) and \(x \in \mathrm{Ob}(\mathcal{C}_{\mathrm{Targ}})\), the coend representation of Theorem 5.5 (equivalently, the Left Kan Extension of Theorem 4.1) yields an isomorphism
+   \[\eta_{\Phi_{\mathrm{Src}}, x} : \mathcal{T}_1(\Phi_{\mathrm{Src}})(x) \cong \int^{\xi} K_1(x, \xi) \times \Phi_{\mathrm{Src}}(\xi) \xrightarrow{\;\int^{\xi} \kappa_{x, \xi} \times \mathrm{id}\;} \int^{\xi} K_2(x, \xi) \times \Phi_{\mathrm{Src}}(\xi) \cong \mathcal{T}_2(\Phi_{\mathrm{Src}})(x).\]
+   Because \(\eta_{\Phi_{\mathrm{Src}}, x}\) commutes with all morphisms \(x \to y\) in \(\mathcal{C}_{\mathrm{Targ}}\), it defines an isomorphism \(\eta_{\Phi_{\mathrm{Src}}} : \mathcal{T}_1(\Phi_{\mathrm{Src}}) \xrightarrow{\sim} \mathcal{T}_2(\Phi_{\mathrm{Src}})\) in \(\mathrm{Valid}(\mathcal{C}_{\mathrm{Targ}})\).
+
+4. **Naturality Square:**
+   For any morphism \(\alpha : \Phi_{\mathrm{Src}} \Rightarrow \Phi'_{\mathrm{Src}}\) in \(\mathrm{Valid}(\mathcal{C}_{\mathrm{FORM}})\), bifunctoriality gives
+   \[\left(\kappa_{x, \xi} \times \mathrm{id}_{\Phi'_{\mathrm{Src}}(\xi)}\right) \circ \left(\mathrm{id}_{K_1(x, \xi)} \times \alpha_{\xi}\right) = \left(\mathrm{id}_{K_2(x, \xi)} \times \alpha_{\xi}\right) \circ \left(\kappa_{x, \xi} \times \mathrm{id}_{\Phi_{\mathrm{Src}}(\xi)}\right).\]
+   Passing to coends makes the naturality square commute:
+
+   ```text
+   T_1(Phi_Src)   --- eta_{Phi_Src} --->  T_2(Phi_Src)
+
+         |                                      |
+      T_1(alpha)                             T_2(alpha)
+         v                                      v
+   T_1(Phi'_Src)  -- eta_{Phi'_Src} --->  T_2(Phi'_Src)
+   ```
+
+   Hence $\eta : \mathcal{T}_1 \xrightarrow{\sim} \mathcal{T}_2$ is a natural isomorphism. $\blacksquare$
+
 **Theorem 5.4 (Asymptotic Refinement of Transformations)**
 Even if cognitively finite engineers cannot foresee flawless execution-environment transformation rules from the outset, by iteratively composing new boundary-condition aspects (such as cache partitioning, fine-grained locking, or asynchronous queuing) onto the Aspectual Field of Sense $\mathcal{M}_{\mathrm{Aspect}}^{(n)}$ via pullback ($\times_{\mathcal{C}_{\mathrm{FORM}}}$) through **abduction** from performance bottlenecks, contention deadlocks, or resource exhaustion (collapse boundaries toward the initial object $0$) observed in real-world operation, the sequence of transformation models converges asymptotically in the inductive limit to the ideal optimal implementation transformation $\mathcal{T}^*$.
+
+#### Proof
+
+**Proof Strategy (Overview):**
+Engineers rarely foresee every contention point, cache boundary, or resource limit up front. I show that iterative pullback composition of boundary-condition aspects converges to the optimal transformation $\mathcal{T}^* \equiv \mathcal{T}_{\mathcal{M}_{\mathrm{Aspect}}^*}$ in four steps: (1) pruning failure trajectories (collapses to $0$) monotonically via $\mathcal{M}_{\mathrm{Aspect}}^{(n+1)} \equiv \mathcal{M}_{\mathrm{Aspect}}^{(n)} \times_{\mathcal{C}_{\mathrm{FORM}}} \Delta \mathcal{M}_{\mathrm{Aspect}}^{(n)}$, (2) keeping source functional invariants intact by orthogonality, (3) recovering $\mathcal{M}_{\mathrm{Aspect}}^*$ in the filtered colimit under separability, and (4) applying Theorem 5.3 to conclude $\varinjlim \mathcal{T}^{(n)} \cong \mathcal{T}^*$.
+
+1. **Monotonic Pruning of Failure Trajectories via Pullback Composition:**
+   Write $\mathcal{T}^{(n)} \equiv \mathcal{T}_{\mathcal{M}_{\mathrm{Aspect}}^{(n)}}$ and $\mathcal{M}_{\mathrm{impl}}^{(n)} \equiv \mathcal{T}^{(n)}(\mathcal{M}_{\mathrm{Src}})$. An early approximation $\mathcal{M}_{\mathrm{impl}}^{(0)}$ typically relies on coarse boundaries (e.g., a single global lock, unbounded queues, or unpartitioned caches), so high load or concurrent arrivals trigger deadlocks, latency breaches, or resource exhaustion—violating Axiom 2.1 and collapsing to $0$. Abducing a targeted boundary aspect $\Delta \mathcal{M}_{\mathrm{Aspect}}^{(n)}$ (cache partitioning, finer locking, or asynchronous queue arbitration) and composing over $\mathcal{C}_{\mathrm{FORM}}$ yields
+   $$\mathcal{M}_{\mathrm{Aspect}}^{(n+1)} \equiv \mathcal{M}_{\mathrm{Aspect}}^{(n)} \times_{\mathcal{C}_{\mathrm{FORM}}} \Delta \mathcal{M}_{\mathrm{Aspect}}^{(n)}.$$
+   By Theorem 4.2, the first projection $\mathcal{M}_{\mathrm{Aspect}}^{(n+1)} \to \mathcal{M}_{\mathrm{Aspect}}^{(n)}$ keeps prior boundary constraints while adding $\Delta \mathcal{M}_{\mathrm{Aspect}}^{(n)}$. By the monotonic contraction theorems of Papers 1 and 2, the admitted behavior spaces $\mathfrak{B}(\mathcal{M}_{\mathrm{impl}}^{(n)})$ shrink monotonically:
+   $$\mathfrak{B}(\mathcal{M}_{\mathrm{impl}}^*) \subseteq \cdots \subseteq \mathfrak{B}(\mathcal{M}_{\mathrm{impl}}^{(n+1)}) \subseteq \mathfrak{B}(\mathcal{M}_{\mathrm{impl}}^{(n)}) \subseteq \cdots \subseteq \mathfrak{B}(\mathcal{M}_{\mathrm{impl}}^{(0)}).$$
+
+2. **Orthogonal Preservation of Source Functionality:**
+   Each increment $\Delta \mathcal{M}_{\mathrm{Aspect}}^{(n)}$ constrains formal elements in $\mathcal{C}_{\mathrm{FORM}}$ rather than rewriting domain content in $\mathcal{M}_{\mathrm{Src}}$. Provided $\Delta \mathcal{M}_{\mathrm{Aspect}}^{(n)}$ is consistent, Theorems 4.2 and 5.2 preserve all static and dynamic invariants of $\mathcal{M}_{\mathrm{Src}}$ at every stage $n \ge 0$.
+
+3. **Recovery of $\mathcal{M}_{\mathrm{Aspect}}^*$ in the Filtered Colimit:**
+   Under separability, the target platform's non-functional constraints, resource bounds, and arbitration rules are countably generated by pullback composition of boundary aspects. When counterexample-driven steps separate every observed failure mode, every partition, control STT, and `REQUIRE` constraint of $\mathcal{M}_{\mathrm{Aspect}}^*$ enters $\mathcal{M}_{\mathrm{Aspect}}^{(N)}$ for some finite $N$. Setting $\mathcal{M}_{\mathrm{Aspect}}^{(\infty)} \equiv \varinjlim_{n \to \infty} \mathcal{M}_{\mathrm{Aspect}}^{(n)}$, the Density Theorem yields a symmetric monoidal equivalence $\mathcal{M}_{\mathrm{Aspect}}^{(\infty)} \simeq \mathcal{M}_{\mathrm{Aspect}}^*$.
+
+4. **Convergence to $\mathcal{T}^*$ via Theorem 5.3:**
+   Because Left Kan Extensions (Theorem 4.1) and coends (Theorem 5.5) preserve colimits, $\varinjlim_{n \to \infty} \mathcal{T}^{(n)} \cong \mathcal{T}_{\mathcal{M}_{\mathrm{Aspect}}^{(\infty)}}$. Applying Theorem 5.3 to $\mathcal{M}_{\mathrm{Aspect}}^{(\infty)} \simeq \mathcal{M}_{\mathrm{Aspect}}^*$ gives
+   $$\varinjlim_{n \to \infty} \mathcal{T}^{(n)} \;\cong\; \mathcal{T}_{\mathcal{M}_{\mathrm{Aspect}}^{(\infty)}} \;\cong\; \mathcal{T}^*$$
+   naturally across all sound source models $\Phi_{\mathrm{Src}} \in \mathrm{Valid}(\mathcal{C}_{\mathrm{FORM}})$. $\blacksquare$
 
 ---
 
@@ -245,10 +444,37 @@ which takes an Aspectual Field of Sense $\mathcal{M}_{\mathrm{Aspect}}$ as bound
 | **3. Transformation Bridge $\mathcal{B}_{\mathrm{Trans}}$** (functor kernel from form to target state) | **Green's Function Kernel $G(x, \xi)$** (boundary-conditioned point-source response propagator) | Universal transformation kernel (profunctor) independent of the source $f$ (source domain) and uniquely determined solely by the boundary conditions $\mathcal{M}_{\mathrm{Aspect}}$ |
 | **4. Constructed Target State $\mathcal{F}_{\mathrm{Targ}}^* = \mathcal{T}_{\mathcal{M}_{\mathrm{Aspect}}}(\Phi_{\mathrm{Src}})$** | **Solution Reconstruction Operator $u(x) = \int G(x, \xi) f(\xi)\, d\xi$** | Composes the transformation kernel via colimit / coend integration over all formal elements to construct a valid, unique "state (instance model)" over the target schema |
 
-**Proof Sketch:**
-Any source model $\mathcal{M}_{\mathrm{Src}}$ is represented as a colimit (a formal point-source expansion $\mathcal{M}_{\mathrm{Src}} \cong \int^{\xi} \mathcal{C}_{\mathrm{FORM}}(-, \xi) \otimes \Phi_{\mathrm{Src}}(\xi)$) of primitive generators $\xi \in \mathcal{C}_{\mathrm{FORM}}$ (individual classes, characteristic values, spans, states, and primitive process components) of the Category of Form $\mathcal{C}_{\mathrm{FORM}}$. Given an Aspectual Field of Sense $\mathcal{M}_{\mathrm{Aspect}}$ (boundary conditions) and a target schema $\mathcal{C}_{\mathrm{Targ}}$, the Transformation Bridge $\mathcal{B}_{\mathrm{Trans}}$ mapping each primitive formal element $\xi$ to its corresponding structure $x \in \mathcal{C}_{\mathrm{Targ}}$ on the target schema side defines a profunctor (bifunctor) $K_{\mathcal{M}_{\mathrm{Aspect}}} : \mathcal{C}_{\mathrm{FORM}}^{\mathrm{op}} \times \mathcal{C}_{\mathrm{Targ}} \to \mathbf{Set}$. Under this construction, the generation of the target state $\mathcal{M}_{\mathrm{Targ}}^*$ by the unique transformation functor $\mathcal{T}_{\mathcal{M}_{\mathrm{Aspect}}}$ of Theorem 4.1 is rigorously given by the **coend integral formula** in category theory:
-$$\mathcal{M}_{\mathrm{Targ}}^*(x) \cong \int^{\xi \in \mathcal{C}_{\mathrm{FORM}}} K_{\mathcal{M}_{\mathrm{Aspect}}}(x, \xi) \times \Phi_{\mathrm{Src}}(\xi).$$
-This is literally the category-theoretic definition of the solution reconstruction formula $u(x) = \int G(x, \xi) f(\xi)\, d\xi$ for a linear operator via an integral kernel (Green's Function) $G(x, \xi)$ (Mac Lane \cite{maclane1998}). Furthermore, the property established in Corollary 4.1—that "transformation rules are reusable independently of the problem domain $f(\xi)$ of individual applications"—is the exact same mathematical consequence as the source independence of the Green's Function $G(x, \xi)$. Hence, $\mathfrak{T}_{\mathrm{CM}} \simeq \mathcal{G}_{\mathrm{Phys}}$ holds. $\blacksquare$
+#### Proof
+
+**Proof Strategy (Overview):**
+The correspondence with Green's functions is not a loose analogy: it is an equivalence between boundary-conditioned model transformation and coend integration against a profunctor kernel. I show this in four steps: (1) expanding $\Phi_{\mathrm{Src}}$ into formal point sources via the co-Yoneda lemma, (2) defining the source-independent profunctor kernel $K_{\mathcal{M}_{\mathrm{Aspect}}} : \mathcal{C}_{\mathrm{FORM}}^{\mathrm{op}} \times \mathcal{C}_{\mathrm{Targ}} \to \mathbf{Set}$ from $\mathcal{M}_{\mathrm{Aspect}}$, (3) commuting $\mathcal{T}_{\mathcal{M}_{\mathrm{Aspect}}}$ with the coend to recover the integral superposition formula, and (4) matching multi-stage composition with profunctor convolution.
+
+1. **Formal Point-Source Expansion via the Co-Yoneda Lemma (Component 1):**
+   In mathematical physics, a source distribution $f$ expands against Dirac point sources $\delta_{\xi}$ as $f(y) = \int \delta(y - \xi) f(\xi)\, d\xi$. Likewise, applying the co-Yoneda lemma to $\Phi_{\mathrm{Src}} : \mathcal{C}_{\mathrm{FORM}} \to \mathbf{Set}$ gives, naturally in $y \in \mathrm{Ob}(\mathcal{C}_{\mathrm{FORM}})$,
+   $$\Phi_{\mathrm{Src}}(y) \cong \int^{\xi \in \mathcal{C}_{\mathrm{FORM}}} \mathcal{C}_{\mathrm{FORM}}(\xi, y) \times \Phi_{\mathrm{Src}}(\xi).$$
+   Each representable $\mathcal{C}_{\mathrm{FORM}}(\xi, -)$ acts as a unit point source at a primitive generator $\xi \in \mathcal{C}_{\mathrm{FORM}}$ (class, data type, identifier, span, state, or primitive component), weighted by $\Phi_{\mathrm{Src}}(\xi)$.
+
+2. **Source-Independent Profunctor Kernel (Components 2 and 3):**
+   Given $\mathcal{M}_{\mathrm{Aspect}}$ and $\mathcal{C}_{\mathrm{Targ}}$, Theorem 4.1 determines for each generator $\xi \in \mathcal{C}_{\mathrm{FORM}}$ and target object $x \in \mathrm{Ob}(\mathcal{C}_{\mathrm{Targ}})$ the fiber
+   $$K_{\mathcal{M}_{\mathrm{Aspect}}}(x, \xi) \equiv \mathcal{T}_{\mathcal{M}_{\mathrm{Aspect}}}\!\left(\mathcal{C}_{\mathrm{FORM}}(\xi, -)\right)(x).$$
+   This defines a profunctor (distributor)
+   $$K_{\mathcal{M}_{\mathrm{Aspect}}} : \mathcal{C}_{\mathrm{FORM}}^{\mathrm{op}} \times \mathcal{C}_{\mathrm{Targ}} \longrightarrow \mathbf{Set}$$
+   whose correspondence graph is $\mathcal{B}_{\mathrm{Trans}} \subset \mathcal{C}_{\mathrm{FORM}}^{\mathrm{op}} \times \mathcal{C}_{\mathrm{Targ}}$. Because $K_{\mathcal{M}_{\mathrm{Aspect}}}(x, \xi)$ depends only on applying $\mathcal{M}_{\mathrm{Aspect}}$ to a single formal generator $\xi$, it is independent of any specific application content $\Phi_{\mathrm{Src}}$ (Corollary 4.1), matching the source independence of a Green's function $G(x, \xi)$.
+
+3. **Target-State Reconstruction as a Coend Integral (Component 4):**
+   Because $\mathcal{T}_{\mathcal{M}_{\mathrm{Aspect}}} : \mathrm{Valid}(\mathcal{C}_{\mathrm{FORM}}) \to \mathrm{Valid}(\mathcal{C}_{\mathrm{Targ}})$ is constructed as a Left Kan Extension (Theorem 4.1), it preserves colimits and commutes with coends. For every $x \in \mathrm{Ob}(\mathcal{C}_{\mathrm{Targ}})$,
+   $$\begin{aligned}
+   \mathcal{F}_{\mathrm{Targ}}^*(x)
+   &\cong \mathcal{T}_{\mathcal{M}_{\mathrm{Aspect}}}\!\left(\int^{\xi \in \mathcal{C}_{\mathrm{FORM}}} \mathcal{C}_{\mathrm{FORM}}(\xi, -) \times \Phi_{\mathrm{Src}}(\xi)\right)(x) \\
+   &\cong \int^{\xi \in \mathcal{C}_{\mathrm{FORM}}} \mathcal{T}_{\mathcal{M}_{\mathrm{Aspect}}}\!\left(\mathcal{C}_{\mathrm{FORM}}(\xi, -)\right)(x) \times \Phi_{\mathrm{Src}}(\xi) \\
+   &= \int^{\xi \in \mathcal{C}_{\mathrm{FORM}}} K_{\mathcal{M}_{\mathrm{Aspect}}}(x, \xi) \times \Phi_{\mathrm{Src}}(\xi).
+   \end{aligned}$$
+   Dinaturality enforces the quotient identifications of $\mathcal{R}$, the product pairs kernel responses with source weights, and the coend superposes contributions across all $\xi \in \mathcal{C}_{\mathrm{FORM}}$—the exact categorical form of $u(x) = \int G(x, \xi) f(\xi)\, d\xi$.
+
+4. **Convolution Law and Equivalence $\mathfrak{T}_{\mathrm{CM}} \simeq \mathcal{G}_{\mathrm{Phys}}$:**
+   For a two-stage transformation $\mathcal{M}_{\mathrm{Src}} \to \mathcal{M}_{\mathrm{Mid}} \to \mathcal{M}_{\mathrm{Targ}}$ (Theorem 4.2), the Fubini theorem for coends gives profunctor composition
+   $$(K_2 \diamond K_1)(z, \xi) \cong \int^{y \in \mathcal{C}_{\mathrm{Mid}}} K_2(z, y) \times K_1(y, \xi),$$
+   matching propagator composition $G_{\mathrm{tot}}(z, \xi) = \int G_2(z, y) G_1(y, \xi)\, dy$. Inconsistent boundary conditions collapse to $0$ (Axiom 2.1), mirroring solvability obstructions. Thus all four components, coend reconstruction, and composition align up to equivalence, yielding $\mathfrak{T}_{\mathrm{CM}} \simeq \mathcal{G}_{\mathrm{Phys}}$. $\blacksquare$
 
 
 ## 6. The Dual Structure of Being and a Unified Foundation for the Humanities and Natural Sciences
