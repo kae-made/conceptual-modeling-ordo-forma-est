@@ -28,7 +28,7 @@
 ### 【Paper 0】基礎存在論・認識論（公開済み / Published — 2026年11月16日）
 * **タイトル：** 関係基底の存在論と意味の場の圏論的定式化：言語的多義性による構造崩壊とユニバースの内包としての現象
   （*Relation-Based Ontology and a Category-Theoretic Formalization of Fields of Sense: Structural Collapse via Linguistic Polysemy and Phenomena as the Intension of a Universe*）
-* **DOI：** [`10.5281/zenodo.24548467`](https://doi.org/10.5281/zenodo.24548467)（英語版初版 v1.0.0：[`10.5281/zenodo.24267213`](https://doi.org/10.5281/zenodo.24267213)）
+* **DOI：** [`10.5281/zenodo.24548466`](https://doi.org/10.5281/zenodo.24548466)（英語版 ：[`10.5281/zenodo.24267213`](https://doi.org/10.5281/zenodo.24267213)）
 * **ファイル：**
   * 英語版： `./papers/paper0/RelationBasedOntology-and-a-CategoryTheoreticFormalization-of-FieldsOfSense.pdf`
   * 日本語版： `./papers/paper0/RelationBasedOntology-and-a-CategoryTheoreticFormalization-of-FieldsOfSense.jp.pdf`
@@ -37,7 +37,7 @@
 ### 【Paper 1】静的モデリング論：単一の意味の場の厳密性と漸近的接近（公開済み / Published - 2026年11月19日）
 * **タイトル：** 概念情報モデリングの圏論的基礎：厳密なスキーマ表現、同型性、および思考の有限性のもとでの漸近的接近
   （*Category-Theoretic Foundations of Conceptual Information Modeling: Rigorous Schema Representation, Isomorphism, and Asymptotic Refinement under Cognitive Finitude*）
-* **DOI:** [`10.5281/zenodo.24548590`](https://doi.org/10.5281/zenodo.24548590) (英語版 v1.0.1: [`10.5281/zenodo.24359112`](https://doi.org/10.5281/zenodo.24359112))
+* **DOI:** [`10.5281/zenodo.24548589`](https://doi.org/10.5281/zenodo.24548589) (英語版 : [`10.5281/zenodo.24359111`](https://doi.org/10.5281/zenodo.24359111))
 * **ファイル:**
  * 英語版: `./papers/paper1/CategoryTheoreticFoundationsOfCIM.pdf`
  * 日本語版: `./papers/paper1/CategoryTheoreticFoundationsOfCIM.ja.pdf`
@@ -46,7 +46,7 @@
 ### 【Paper 2】動的プロセス論：状態モデル・データフロー型アクションとモノイド圏（公開済み / Published — 2026年11月22日）
 * **タイトル：** 動的モデリングの圏論的基礎：状態遷移、データフロー型アクション、普遍的実行セマンティクス、および物理理論との同型性
   （*Category-Theoretic Foundations of Dynamic Modeling: State Transitions, Data-Flow Action Models, Universal Execution Semantics, and Isomorphism with Physical Field Theories*）
-* **DOI：** [`10.5281/zenodo.24548721`](https://doi.org/10.5281/zenodo.24548721)（英語版 v1.0.0：[`10.5281/zenodo.24430915`](https://doi.org/10.5281/zenodo.24430915)）
+* **DOI：** [`10.5281/zenodo.24548720`](https://doi.org/10.5281/zenodo.24548720)（英語版 v1.0.0：[`10.5281/zenodo.24430914`](https://doi.org/10.5281/zenodo.24430914)）
 * **ファイル：**
   * 英語版： `./papers/paper2/CategoryTheoriticFondationsOfDynamicModeling.pdf`
   * 日本語版： `./papers/paper2/CategoryTheoriticFondationsOfDynamicModeling.ja.pdf`
@@ -55,7 +55,7 @@
 ### 【Paper 3】構造変換論：異なる意味の場とアスペクト間の Transformation（公開済み / Published — 2026年11月22日）
 * **タイトル：** 構造変換の圏論的基礎：意味の場としてのブリッジ、アスペクト的意味の場による境界条件、およびグリーン関数との同型性
   （*Category-Theoretic Foundations of Structural Transformation: Bridges as Fields of Sense, Boundary Conditions via Aspectual Fields of Sense, and Isomorphism with Green's Functions*）
-* **DOI：** [`10.5281/zenodo.24548803`](https://doi.org/10.5281/zenodo.24548803)（英語版 v1.0.0：[`10.5281/zenodo.24431232`](https://doi.org/10.5281/zenodo.24431232)）
+* **DOI：** [`10.5281/zenodo.24548802`](https://doi.org/10.5281/zenodo.24548802)（英語版 ：[`10.5281/zenodo.24431231`](https://doi.org/10.5281/zenodo.24431231)）
 * **ファイル：**
   * 英語版： `./papers/paper3/CategoryTheoriticFondationsOfStructuralTransformationTheory.pdf`
   * 日本語版： `./papers/paper3/CategoryTheoriticFondationsOfStructuralTransformationTheory.ja.pdf`
@@ -64,7 +64,7 @@
 ### 【Paper 4】宇宙論的射程・創発・存在論的必然性（公開済み / Published — 2026年11月25日）
 * **タイトル：** 存在の形式（*Ordo Forma Est*）：時空・創発・意識のホログラフィック構造、および数学的形式の存在論的必然性
   （*Ordo Forma Est: The Holographic Structure of Spacetime, Emergence, and Consciousness, and the Ontological Necessity of Mathematical Form*）
-* **DOI：** [`10.5281/zenodo.24548901`](https://doi.org/10.5281/zenodo.24548901)（英語版 v1.0.0：[`10.5281/zenodo.24517932`](https://doi.org/10.5281/zenodo.24517932)）
+* **DOI：** [`10.5281/zenodo.24548900`](https://doi.org/10.5281/zenodo.24548900)（英語版 ：[`10.5281/zenodo.24517932`](https://doi.org/10.5281/zenodo.24517932)）
 * **ファイル：**
   * 英語版： `./papers/paper4/OrdoFormaEst-HolographicStructure-and-OntologicalNecessity.pdf`
   * 日本語版： `./papers/paper4/OrdoFormaEst-HolographicStructure-and-OntologicalNecessity.ja.pdf`

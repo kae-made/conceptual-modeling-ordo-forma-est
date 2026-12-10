@@ -27,7 +27,7 @@ The series is structured into two tiers: rigorous mathematical and engineering f
 
 ### [Paper 0] Foundational Ontology and Epistemology *(Published — Nov 16, 2026)*
 * **Title:** *Relation-Based Ontology and a Category-Theoretic Formalization of Fields of Sense: Structural Collapse via Linguistic Polysemy and Phenomena as the Intension of a Universe*
-* **DOI:** [`10.5281/zenodo.24267213`](https://doi.org/10.5281/zenodo.24267213) (v1.0.0 English Version: [`https://doi.org/10.5281/zenodo.24267213`](https://doi.org/10.5281/zenodo.24267213))
+* **DOI:** [`10.5281/zenodo.24267213`](https://doi.org/10.5281/zenodo.24267213) 
 * **Files:**
   * English Version: `./papers/paper0/RelationBasedOntology-and-a-CategoryTheoreticFormalization-of-FieldsOfSense.pdf`
   * Japanese Version: `./papers/paper0/RelationBasedOntology-and-a-CategoryTheoreticFormalization-of-FieldsOfSense.jp.pdf`
@@ -35,7 +35,7 @@ The series is structured into two tiers: rigorous mathematical and engineering f
 
 ### [Paper 1] Static Modeling Theory: Rigorous Schema Representation and Asymptotic Refinement *(Published - Nov 19, 2026)*
 * **Title:** *Category-Theoretic Foundations of Conceptual Information Modeling: Rigorous Schema Representation, Isomorphism, and Asymptotic Refinement under Cognitive Finitude*
-* **DOI:** [`10.5281/zenodo.24359112`](https://doi.org/10.5281/zenodo.24359112) (v1.0.1 English Version: [`https://doi.org/10.5281/zenodo.24359112`](https://doi.org/10.5281/zenodo.24359112))
+* **DOI:** [`10.5281/zenodo.24359111`](https://doi.org/10.5281/zenodo.24359111) 
 * **Files:**
  * English Version: `./papers/paper1/CategoryTheoreticFoundationsOfCIM.pdf`
  * Japanese Version: `./papers/paper1/CategoryTheoreticFoundationsOfCIM.ja.pdf`
@@ -43,7 +43,7 @@ The series is structured into two tiers: rigorous mathematical and engineering f
 
 ### [Paper 2] Dynamic Process Theory: Monoidal Categorical Dynamics of State and Action Models *(Published - Nov 22, 2026)*
 * **Title:** *Category-Theoretic Foundations of Dynamic Modeling: State Transitions, Data-Flow Action Models, Universal Execution Semantics, and Isomorphism with Physical Field Theories*
-* **DOI:** [`10.5281/zenodo.24430915`](https://doi.org/10.5281/zenodo.24430915) (v1.0.0 English Version: [`https://doi.org/10.5281/zenodo.24430915`](https://doi.org/10.5281/zenodo.24430915))
+* **DOI:** [`10.5281/zenodo.24430914`](https://doi.org/10.5281/zenodo.24430914) 
 * **Files:**
  * English Version: `./papers/paper2/CategoryTheoriticFondationsOfDynamicModeling.pdf`
  * Japanese Version: `./papers/paper2/CategoryTheoriticFondationsOfDynamicModeling.ja.pdf`
@@ -51,7 +51,7 @@ The series is structured into two tiers: rigorous mathematical and engineering f
 
 ### [Paper 3] Structural Transformation Theory: Transformations Across Fields of Sense *(Published - Nov 22, 2026)*
 * **Title:** *Category-Theoretic Foundations of Structural Transformation: Bridges as Fields of Sense, Boundary Conditions via Aspectual Fields of Sense, and Isomorphism with Green's Functions*
-* **DOI:** [`10.5281/zenodo.24431232`](https://doi.org/10.5281/zenodo.24431232) (v1.0.0 English Version: [`https://doi.org/10.5281/zenodo.24431232`](https://doi.org/10.5281/zenodo.24431232))
+* **DOI:** [`10.5281/zenodo.24431231`](https://doi.org/10.5281/zenodo.24431231) 
 * **Files:**
  * English Version: `./papers/paper3/CategoryTheoriticFondationsOfStructuralTransformationTheory.pdf`
  * Japanese Version: `./papers/paper3/CategoryTheoriticFondationsOfStructuralTransformationTheory.ja.pdf`
@@ -59,7 +59,7 @@ The series is structured into two tiers: rigorous mathematical and engineering f
 
 ### [Paper 4] Cosmological Scope, Emergence, and Ontological Necessity *(Published — Nov 25, 2026)*
 * **Title:** *Ordo Forma Est: The Holographic Structure of Spacetime, Emergence, and Consciousness, and the Ontological Necessity of Mathematical Form*
-* **DOI:** [`10.5281/zenodo.24517932`](https://doi.org10.5281/zenodo.24517932) (v1.0.0 English Version: [`https://doi.org/10.5281/zenodo.24517932`](https://doi.org/10.5281/zenodo.24517932))
+* **DOI:** [`10.5281/zenodo.24517932`](https://doi.org10.5281/zenodo.24517932) 
 * **Files:**
   * English Version: `./papers/paper4/OrdoFormaEst-HolographicStructure-and-OntologicalNecessity.pdf`
   * Japanese Version: `./papers/paper4/OrdoFormaEst-HolographicStructure-and-OntologicalNecessity.ja.pdf`
