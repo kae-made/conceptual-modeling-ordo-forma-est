@@ -27,7 +27,7 @@
 \title{\textbf{関係基底の存在論と意味の場の圏論的定式化：} \\
 \large 言語的多義性による構造崩壊とユニバースの内包としての現象}
 
-\author{太田 寛（Hiroshi Ota）\thanks{10.5281/zenodo.24267213: \url{https://doi.org/10.5281/zenodo.24267213} (All Versions: \url{https://doi.org/10.5281/zenodo.24267213}) \\ Homepage: \url{https://www.kae-made.jp}, Research Notes: \url{https://note.com/kae_made/membership}} \\
+\author{太田 寛（Hiroshi Ota）\thanks{英語版（最新版）: \url{https://doi.org/10.5281/zenodo.24267213} \\ Homepage: \url{https://www.kae-made.jp}, Research Notes: \url{https://note.com/kae_made/membership}} \\
 \small Knowledge \& Experience / 独立研究者 \\
 \small \texttt{master@kae-made.jp}}
 
@@ -133,52 +133,74 @@ A & R \arrow[l, swap, "p_1"] \arrow[r, "p_2"] & B
 
 たとえば、「橋（bridge）」という単一のラベルは、物理的構造物としての橋（川と岸をつなぐ関係）と、比喩的な仲介（人と人をつなぐ関係）の双方に適用される。このように多義的なラベリング関手 $L$ を通して世界を単一のネットワーク上に記述しようとすると、ネットワークは複雑な蜘蛛の巣状の絡み合いを呈する。
 
-\begin{theorem}[多義性による恒等射への退化と意味の崩壊]
-ラベリング関手 $L: \mathcal{E} \to \mathcal{W}$ が異なる文脈上の対象 $A \neq B$ を同一のラベル $w$ に写すとする。このとき、任意の意味的リンク $R: A \to B$ は自己射 $L(R): w \to w$ へ折り畳まれ、そのスパン $A \xleftarrow{p_1} R \xrightarrow{p_2} B$ は両端が一致する $w$ 上のスパンへ射影される。さらに、異なる端点ラベルによって分離されない $w$ 上の自己射をすべて $\mathrm{id}_w$ と同一視する商をとることで $w$ 上の文脈差を消去すると、$L(R) = \mathrm{id}_w$ となり、命題~2.3 の非自明性条件に違反して意味が崩壊する。
+\begin{theorem}[多義的ラベリングと文脈忘却による退化]\label{thm:polysemy-collapse}
+ラベリング関手 $L : \mathcal{E} \to \mathcal{W}$ が、異なる文脈に属する対象 $A \neq B$ を
+同一の語彙ラベル $w \in \mathrm{Ob}(\mathcal{W})$ へ写すとする。
+このとき、任意の射 $R : A \to B$ の像は自己射 $L(R) : w \to w$ となり、
+スパン $A \xleftarrow{p_1} R \xrightarrow{p_2} B$ の両端の像はともに $w$ に一致する。
+さらに、端点文脈の差を忘却する合同関係 $\sim$ により
+$\mathrm{Hom}_{\mathcal{W}/{\sim}}(w, w) = \{\mathrm{id}_w\}$ となる商へ移ると、
+$w$ のファイバーに束ねられた各リンクの像は $[\,L(R)\,] = [\,\mathrm{id}_w\,]$ へ退化し、
+$w$ 上では命題 2.3 の非自明性を保てない。
 \end{theorem}
 
 \paragraph{論証の戦略．}
-本証明の核心は、異なる文脈の対象を単一のラベル $w$ に重ね合わせると、関係を表す矢印の始点と終点が同じ $w$ に潰れて「自己ループ」になる点にある。さらに文脈の区別が失われることで、そのループは「$w$ は $w$ である」という無情報な恒等射 $\mathrm{id}_w$ と区別がつかなくなり、結果として意味を成立させる非自明性（差異）が失われることを示す。
+本証明では、多義的ラベリング（$L(A) = L(B) = w$）と文脈忘却商（$\sim$）を分けて扱う。
+前者の段階では $w$ 上の自己射や両端の一致が生じるにすぎず、後者によって端点文脈の差を落としたときに初めて、
+$w$ のファイバーに束ねられたリンクが $[\,\mathrm{id}_w\,]$ と区別不能になることを示す。
 
 \begin{proof}
-実在の圏 $\mathcal{E}$ から語彙ラベルの圏 $\mathcal{W}$ へのラベリング関手を $L: \mathcal{E} \to \mathcal{W}$ とし、以下の4段階で証明する。
+実在の圏 $\mathcal{E}$ から語彙ラベルの圏 $\mathcal{W}$ へのラベリング関手を $L : \mathcal{E} \to \mathcal{W}$ とし、以下の4段階で示す。
 \begin{enumerate}
     \item \textbf{多義的ラベリングによる対象の同一視：}
-    関手 $L$ が多義的であるとは、$\mathcal{E}$ において異なる文脈・役割を担う二つの異なる対象 $A, B \in \mathrm{Ob}(\mathcal{E})$（$A \neq B$）に対し、同一の語彙ラベル $w \in \mathrm{Ob}(\mathcal{W})$ が割り当てられることを意味する：
+    異なる文脈・役割を担う対象 $A, B \in \mathrm{Ob}(\mathcal{E})$（$A \neq B$）に対し、同一の語彙ラベル $w \in \mathrm{Ob}(\mathcal{W})$ が割り当てられるとする：
     \begin{equation*}
     L(A) = L(B) = w \qquad (A \neq B).
     \end{equation*}
 
-    \item \textbf{意味的リンクの自己ループ化とスパンの対角線への潰れ：}
+    \item \textbf{自己射化とスパン両端の一致：}
     \begin{itemize}
-        \item \textbf{射としての折り畳み：} $\mathcal{E}$ における非自明な意味的リンク $R : A \to B$ に関手 $L$ を適用すると、始域と終域がともに $w$ に一致するため、対象 $w$ 上の自己準同型（自己ループ）$L(R) : w \to w$ が誘導される。
-        \item \textbf{スパンとしての対角化：} 同時に、定義 2.2 のスパン表現 $A \xleftarrow{p_1} R \xrightarrow{p_2} B$ において、両端の要素をラベル $w$ へ写すと左右の射影が常に一致して対角線（$w \times w$ の対角成分）上に潰れ、スパンが左右に異なる役割を持つという非対角性条件が破れる。
+        \item \textbf{射としての折り畳み：} 射 $R : A \to B$ に関手 $L$ を適用すると、始域と終域がともに $w$ に一致し、自己射 $L(R) : w \to w$ が誘導される。
+        \item \textbf{スパンとしての縮み：} 定義 2.2 のスパン表現 $A \xleftarrow{p_1} R \xrightarrow{p_2} B$ では、両端の像がともに $w$ に一致し、異なる端点対象へ射影する構造が保てなくなる。
     \end{itemize}
 
-    \item \textbf{文脈消去商による恒等射 $\mathrm{id}_w$ への厳密な退化：}
-    $L(A) = L(B) = w$ と同一視しただけでは自己射 $L(R) : w \to w$ が生じるにすぎず、それ自体では $L(R) = \mathrm{id}_w$ は強制されない。$L(R)$ を $\mathrm{id}_w$ から分けていたのは、$A$ と $B$ に結びついた文脈情報（異なる役割、特徴値、端点ラベル）である。異なる端点文脈を持たない $w$ 上の2つの自己射を同一視する文脈消去商 $\sim_w$ へ移行すると、$\mathrm{Hom}_{\mathcal{W}/{\sim}}(w, w)$ は部分単元集合に潰れる。任意の対象は恒等射 $\mathrm{id}_w : w \to w$ を持つため、$L(R)$ は
+    \item \textbf{文脈忘却商による $[\,\mathrm{id}_w\,]$ への退化：}
+    $L(A) = L(B) = w$ だけでは $L(R) = \mathrm{id}_w$ は従わない。ここで端点文脈の差を忘却する合同関係 $\sim$ により $\mathrm{Hom}_{\mathcal{W}/{\sim}}(w, w) = \{\mathrm{id}_w\}$ となる商圏 $\mathcal{W}/{\sim}$ へ移る。任意の対象は恒等射 $\mathrm{id}_w : w \to w$ を持つため、同値類は
     \begin{equation*}
-    L(R) = \mathrm{id}_w
+    [\,L(R)\,] = [\,\mathrm{id}_w\,]
     \end{equation*}
-    を満たすほかない（文脈消去商における同値類をそのまま $L(R)$ と書く）。
+    となるほかない。
 
-    \item \textbf{命題 2.3（非自明性条件）の破綻と意味の崩壊：}
-    命題 2.3 は、意味的リンクが有効に機能するための必要条件として「リンクが恒等射 $\mathrm{id}_w$ に縮退していないこと（非自明性）」を要請している。ステップ 3 により $L(R) = \mathrm{id}_w$ が導かれたことでこの条件が直接破れ、関係としての差異（情報量）が失われて意味の場の構造が崩壊する。
+    \item \textbf{$w$ 上での非自明性条件（命題 2.3）の破綻：}
+    命題 2.3 は、意味的リンクが恒等射と区別される非自明な差異を保つことを要請する。ステップ~3 により $w$ のファイバーに束ねられたリンクは $[\,\mathrm{id}_w\,]$ へ退化するため、$w$ 上では関係としての差異を保持できない。
 \end{enumerate}
 \end{proof}
 
-すなわち、言葉の多義性を無秩序に許容した単一のネットワークモデルでは、あらゆる意味的リンクが最終的には自明な恒等射へと潰れてしまい、現象を正しく記述することが不可能となる。
+
+すなわち、言葉の多義性と文脈忘却を無秩序に許容した単一のネットワークモデルでは、
+多義語 $w$ のファイバーに畳み込まれたリンクが $[\,\mathrm{id}_w\,]$ と区別不能になり、
+文脈ごとの差異を保った記述が成り立たなくなる。
+なお、形式検証では圏上の射の折り畳み（`\texttt{Subsingleton (w -> w)}` 仮定下での
+恒等射への退化と非自明性の破綻）と、型上のスパン写像 $\ell : A \oplus B \to \mathrm{Lex}$
+における対角化を別補題として確認しており、商圏 $\mathcal{W}/{\sim}$ の構成自体は
+本文側の解釈に対応する。
 
 \begin{example}[多義性による崩壊の最小例]\label{ex:polysemy-collapse}
-図~2 を、無関係な2つのスパンで具体化する。$R_1$ は顧客口座 $A_1$ と金融機関 $B_1$ を結び、$R_2$ は川岸 $A_2$ と堤防 $B_2$ を結ぶとする。場を分割しないラベリング関手 $L$ が、それぞれのスパンの両端と頂点を同一の表層語 $w = \text{「バンク」}$ に潰すとする。
+図~2 を、無関係な2つのスパンで具体化する。$R_1$ は顧客口座 $A_1$ と金融機関 $B_1$ を結び、
+$R_2$ は川岸 $A_2$ と堤防 $B_2$ を結ぶとする。場を分割しないラベリング関手 $L$ が、
+それぞれのスパンの両端と頂点を同一の表層語 $w = \text{「バンク」}$ に写すと、まず次の形になる。
 \[
 \begin{tikzcd}[column sep=large, row sep=small]
 A_1 \arrow[d, dashed, "L"'] & R_1 \arrow[l, "p_1"'] \arrow[r, "p_2"] \arrow[d, dashed, "L"] & B_1 \arrow[d, dashed, "L"] \\
-w & w \arrow[l, "\mathrm{id}_w"'] \arrow[r, "\mathrm{id}_w"] & w
+w & w \arrow[l, "L(p_1)"'] \arrow[r, "L(p_2)"] & w
 \end{tikzcd}
 \]
-第2のスパン $A_2 \xleftarrow{q_1} R_2 \xrightarrow{q_2} B_2$ も同様に $w$ へ潰れる。文脈の区別が消され、ステップ~3 の通り $\mathrm{Hom}_{\mathcal{W}/{\sim}}(w, w)$ が部分単元集合になると、$L(R_1)$ も $L(R_2)$ も $\mathrm{id}_w$ と一致するほかない。どちらの領域も内部矛盾を含まない。崩壊の原因は、商をとる前に別々の領域を単一の表層語彙へ折り畳んだことだけにある。
+第2のスパン $A_2 \xleftarrow{q_1} R_2 \xrightarrow{q_2} B_2$ も同様に $w \leftarrow w \to w$ へ写る。
+この段階ではまだ射の差が残り得るが、文脈忘却商 $\mathcal{W}/{\sim}$ で
+$\mathrm{Hom}_{\mathcal{W}/{\sim}}(w, w) = \{\mathrm{id}_w\}$ になった時点で、
+$L(R_1)$ も $L(R_2)$ も $[\,\mathrm{id}_w\,]$ と区別不能になる。
 \end{example}
+
 
 \begin{figure}[htbp]
 \centering
@@ -188,9 +210,9 @@ A_1 & R_1 \arrow[l, swap, "p_1"] \arrow[r, "p_2"] \arrow[dd, dashed, "L"] & B_1 
 A_2 & R_2 \arrow[l, swap, "q_1"] \arrow[r, "q_2"] \arrow[ddll, dashed, swap, "L"] & B_2 \\
 \\
 \textbf{ラベル（$\mathcal{W}$）：} &
-& w \arrow[loop right, "\mathrm{id}_w \text{（縮退）}"] & & &
+& w \arrow[loop right, "{[\,\mathrm{id}_w\,]\text{（文脈忘却後）}}"] & & &
 \end{tikzcd}
-\caption{言語的多義性による意味の崩壊（定理 3.2）。実在 $\mathcal{E}$ 上の異なるスパン構造 $R_1, R_2$ が、多義的な単一ラベル $w \in \mathcal{W}$ のファイバー $L^{-1}(w)$ へ畳み込まれることで、恒等射 $\mathrm{id}_w$ に縮退した自明な自己ループへと崩壊する。}
+\caption{多義的ラベリングと文脈忘却による退化（定理~\ref{thm:polysemy-collapse}）。実在 $\mathcal{E}$ 上の異なるスパン $R_1, R_2$ が単一ラベル $w \in \mathcal{W}$ のファイバー $L^{-1}(w)$ へ写され、さらに文脈忘却商 $\mathcal{W}/{\sim}$ を経ることで $[\,\mathrm{id}_w\,]$ へ退化する。}
 \label{fig:polysemy_collapse}
 \end{figure}
 
@@ -246,41 +268,45 @@ A_2 & R_2 \arrow[l, swap, "q_1"] \arrow[r, "q_2"] \arrow[ddll, dashed, swap, "L"
 
 \section{結論：ユニバースの内包としての現象と逆算不可能性}
 
-以上の定式化により、実在と認識の関係は次のように結論づけられる。意味を伴う存在そのものが、それぞれの意味の場において有意味な存在として在り、ブリッジによって対応づけられて実在（ユニバース）を成している以上、同じ構造の上で営まれる人間の認識・思考もまた、数学的にそれと一致する構造を持つ。
+第3章（定理~\ref{thm:polysemy-collapse}）の退化を避けるため、第4章では実在を複数の意味の場 $\{\mathcal{I}_i\}$ と、モノ・特徴値のみを結ぶブリッジ $\{\mathcal{B}_{ij}\}$ へ分割した。本稿の実在論的テーゼ（作業仮説）は、この分割構造こそが実在の形式であり、その内部で営まれる人間の認識もまた同じ形式に従う、という点にある。ただし分割の代償として、観測境界 $\mathcal{O}_{\mathrm{bdy}}$ の外側から内部の分解を一意に復元することはできない。
 
-ここで、スキーマ圏の族 $\{\mathcal{S}_i\}_{i \in I}$、それに従う意味の場（インスタンス圏）の族 $\{\mathcal{I}_i\}_{i \in I}$、およびモノと特徴値のみを結ぶブリッジ群 $\{\mathcal{B}_{ij}\}$ からなる統合構造をユニバース $\mathcal{U}$ とし、すべての可能なユニバース構成を対象とする圏を $\mathfrak{U}$ とする。さらに、観測主体の感覚・認知境界（観測インターフェース）を $\mathcal{O}_{\mathrm{bdy}}$ とし、ユニバース $\mathcal{U} \in \mathfrak{U}$ から $\mathcal{O}_{\mathrm{bdy}}$ に接続された局所的な観測データのみを取り出し、内部のスキーマ分割や直接結合されていない未観測の構造を忘却する関手を\textbf{観測射影関手} $\Pi_{\mathrm{obs}} : \mathfrak{U} \to \mathfrak{P}$（ここで $\mathfrak{P}$ は観測可能な現象空間）とする。
+すべての許容可能なユニバース構成 $\mathcal{U} = (\{\mathcal{S}_i\}_{i \in I}, \{\mathcal{I}_i\}_{i \in I}, \{\mathcal{B}_{ij}\})$ を対象とする圏を $\mathfrak{U}$ とする。$\mathfrak{U}$ の射 $m : \mathcal{U} \to \mathcal{U}'$ は、スキーマ・意味の場・ブリッジの埋め込みであって、$\mathcal{O}_{\mathrm{bdy}}$ に沿う対応と $\mathcal{O}_{\mathrm{bdy}}$ にブリッジ接続された成分の範囲を保つものとする。また、観測可能な境界データの圏 $\mathfrak{P}$ の射は $\mathcal{O}_{\mathrm{bdy}}$ に沿う制限写像とする。\textbf{観測射影関手} $\Pi_{\mathrm{obs}} : \mathfrak{U} \to \mathfrak{P}$ は、各 $\mathcal{U}$ を $\mathcal{O}_{\mathrm{bdy}}$ にブリッジ接続された局所データへ送り（内部の分割と未接続セクターを忘却し）、各射 $m$ を制限 $m|_{\mathcal{O}_{\mathrm{bdy}}}$ へ送る。恒等射と合成の保存は制限から直ちに従う。
 
-\begin{proposition}[実在の形式と「内包」としての現象]
-この世界の実在とは、ユニバース $\mathcal{U} \in \mathfrak{U}$ の全体構造である。そして、私たちが普段「現象」や「観測」と呼んでいる認識は、このユニバース $\mathcal{U}$ に対し観測射影関手 $\Pi_{\mathrm{obs}} : \mathfrak{U} \to \mathfrak{P}$ を適用して切り出されるユニバースの\textbf{内包（Intension）} $P = \Pi_{\mathrm{obs}}(\mathcal{U}) \in \mathfrak{P}$ にほかならない。
-\end{proposition}
+\begin{definition}[実在の形式と「内包」としての現象]\label{def:intension}
+実在とは、ユニバース $\mathcal{U} \in \mathfrak{U}$ の全体構成である。私たちが普段「現象」や「観測」と呼ぶものは、$\Pi_{\mathrm{obs}} : \mathfrak{U} \to \mathfrak{P}$ によって切り出されるその\textbf{内包} $P = \Pi_{\mathrm{obs}}(\mathcal{U}) \in \mathfrak{P}$ である。
+\end{definition}
 
-最後に、この構造から導かれる最も重要な帰結である「逆算不可能性」を証明する。
-
-\begin{theorem}[観測からの逆算不可能性]
-観測された現象（ユニバースの内包）$P = \Pi_{\mathrm{obs}}(\mathcal{U})$ のデータのみから、元のユニバース $\mathcal{U}$ 全体の構造（どのスキーマ群 $\{\mathcal{S}_i\}$、意味の場 $\{\mathcal{I}_i\}$、およびブリッジ群 $\{\mathcal{B}_{ij}\}$ の組み合わせによってその現象が生成されたか）を一意に逆算することは不可能である（観測射影関手 $\Pi_{\mathrm{obs}} : \mathfrak{U} \to \mathfrak{P}$ に対する逆写像 $\Pi_{\mathrm{obs}}^{-1}$ は存在しない）。
+\begin{theorem}[観測からの逆算不可能性]\label{thm:non-invertibility}
+観測された現象（ユニバースの内包）$P = \Pi_{\mathrm{obs}}(\mathcal{U})$ のデータのみから、元のユニバース $\mathcal{U}$ の全体構成（どのスキーマ圏 $\{\mathcal{S}_i\}$・意味の場 $\{\mathcal{I}_i\}$・ブリッジ $\{\mathcal{B}_{ij}\}$ が $P$ を生成したか）を一意に復元することはできない。すなわち、対象上で $\Pi_{\mathrm{obs}}^{-1}(\Pi_{\mathrm{obs}}(\mathcal{U})) = \mathcal{U}$ を満たす左逆写像 $\Pi_{\mathrm{obs}}^{-1} : \mathrm{Ob}(\mathfrak{P}) \to \mathrm{Ob}(\mathfrak{U})$ は存在しない（したがって $G \circ \Pi_{\mathrm{obs}} = \mathrm{id}_{\mathfrak{U}}$ を満たす厳密な左逆関手 $G : \mathfrak{P} \to \mathfrak{U}$ も存在しない）。
 \end{theorem}
 
 \paragraph{証明の戦略．}
-観測（内包）から元のユニバースを一意に逆算できるためには、「異なるユニバースからは必ず異なる現象が観測される（単射性）」ことが必要である。本証明では、観測境界に直接つながらない「隠れた意味の場」を付け加えた別のユニバースを構成しても、観測境界上の結果（内包）が一切変わらない反例を示すことで、単射性の破れと逆写像の非存在を導く。
+左逆写像 $\Pi_{\mathrm{obs}}^{-1}$ が存在するなら、$\Pi_{\mathrm{obs}}$ は対象上で単射でなければならない。まず第4章のブリッジ制限だけで、$\mathcal{O}_{\mathrm{bdy}}$ 側の内部再分割が境界データから区別できなくなることを示し、続けて未接続の隠れたセクターを足しても $P$ が変わらないことを添える。
 
 \begin{proof}
-観測射影関手 $\Pi_{\mathrm{obs}} : \mathfrak{U} \to \mathfrak{P}$ に対する逆写像が存在しないことを、以下の4段階で証明する。
+対象上の左逆写像 $\Pi_{\mathrm{obs}}^{-1} : \mathrm{Ob}(\mathfrak{P}) \to \mathrm{Ob}(\mathfrak{U})$ が存在しないことを、4段階で示す。
 \begin{enumerate}
-    \item \textbf{観測射影関手 $\Pi_{\mathrm{obs}}$ と逆算可能性の条件：}
-    任意のユニバース $\mathcal{U} \in \mathfrak{U}$ は、観測境界 $\mathcal{O}_{\mathrm{bdy}}$ に直接接続された可視的な意味の場の群、未観測の隠れた意味の場の群、およびそれらを結合するブリッジ群から構成される。観測射影関手 $\Pi_{\mathrm{obs}} : \mathfrak{U} \to \mathfrak{P}$ は、$\mathcal{U}$ のうち観測境界 $\mathcal{O}_{\mathrm{bdy}}$ 上に現れる境界データ（内包 $P$）のみを抽出し、未観測セクターや内部のブリッジ構造を忘却する。もし現象 $P$ のみから元のユニバース $\mathcal{U}$ を一意に復元する逆写像 $\Pi_{\mathrm{obs}}^{-1} : \mathfrak{P} \to \mathfrak{U}$（すなわちすべての $\mathcal{U}$ について $\Pi_{\mathrm{obs}}^{-1}(\Pi_{\mathrm{obs}}(\mathcal{U})) = \mathcal{U}$ を満たす写像）が存在するならば、$\Pi_{\mathrm{obs}}$ は単射（異なるユニバースは必ず異なる現象を生むこと）でなければならない。
+    \item \textbf{逆算可能性の必要条件：}
+    写像 $\Pi_{\mathrm{obs}}^{-1} : \mathrm{Ob}(\mathfrak{P}) \to \mathrm{Ob}(\mathfrak{U})$ がすべての $\mathcal{U} \in \mathrm{Ob}(\mathfrak{U})$ について $\Pi_{\mathrm{obs}}^{-1}(\Pi_{\mathrm{obs}}(\mathcal{U})) = \mathcal{U}$ を満たすなら、$\Pi_{\mathrm{obs}}$ は対象上で単射でなければならない。すなわち、異なるユニバース構成は常に異なる境界データを与える必要がある。
 
-    \item \textbf{未観測セクターの付加による観測データの不変性：}
-    ある観測現象 $P = \Pi_{\mathrm{obs}}(\mathcal{U}_1)$ を生成するユニバース $\mathcal{U}_1$ に対し、観測境界 $\mathcal{O}_{\mathrm{bdy}}$ と直接のブリッジを持たない新たな意味の場 $\mathcal{I}_{\mathrm{hid}}$（およびそのスキーマ $\mathcal{S}_{\mathrm{hid}}$）を用意し、それを隠れたブリッジ $\mathcal{B}_{\mathrm{hid}}$ によって接続した新たなユニバース $\mathcal{U}_2$ を構成する。
-    このとき、$\mathcal{U}_2$ は $\mathcal{U}_1$ に比べて意味の場の数およびブリッジの本数が厳密に増加しているため、ユニバースの構成として両者は明確に異なる（$\mathcal{U}_1 \neq \mathcal{U}_2$）。しかし、観測射影関手 $\Pi_{\mathrm{obs}}$ は観測境界 $\mathcal{O}_{\mathrm{bdy}}$ に接続された境界成分のみを抽出するため、未観測セクターの付加によって観測結果は一切変化しない：
+    \item \textbf{内部再分割による観測的縮退（定理~\ref{thm:polysemy-collapse} の代償）：}
+    $\mathcal{O}_{\mathrm{bdy}}$ に接続された領域について、単一のスキーマと意味の場を用いる構成 $\mathcal{U}_1$ と、同じ領域を複数のスキーマ・意味の場へ分割し、共有されるモノ・特徴値の間をブリッジで結んだ構成 $\mathcal{U}_2$ を比べる。構成として $\mathcal{U}_1 \neq \mathcal{U}_2$ である。定義~4.2 よりブリッジはモノと特徴値のみを対応づけ、意味的リンクは各場の内部に閉じるため、両者は同じ境界データを生む：
     \begin{equation*}
     \Pi_{\mathrm{obs}}(\mathcal{U}_2) = \Pi_{\mathrm{obs}}(\mathcal{U}_1) = P.
     \end{equation*}
 
-    \item \textbf{内部スキーマ分割とブリッジ再編成による観測的縮退：}
-    同様に、観測境界 $\mathcal{O}_{\mathrm{bdy}}$ に接続された領域の背後においても、単一のスキーマと意味の場からなる構成と、それを複数の細分化されたスキーマ・意味の場へと分割し境界のモノ・特徴値同士をブリッジで結合した構成とでは、内部の場の分割数やブリッジ本数が異なるにもかかわらず、定義 4.2 より意味的リンクの内部構造は各場の内側に閉じているため、観測境界 $\mathcal{O}_{\mathrm{bdy}}$ 上の境界入出力（内包 $P$）は完全に一致する。
+    \item \textbf{未観測セクターに対する不変性：}
+    $\mathcal{O}_{\mathrm{bdy}}$ への直接ブリッジを持たない非自明な意味の場 $\mathcal{I}_{\mathrm{hid}}$（スキーマ $\mathcal{S}_{\mathrm{hid}}$）を隠れたブリッジ $\mathcal{B}_{\mathrm{hid}}$ で付加すると、第3の構成 $\mathcal{U}_3 \neq \mathcal{U}_1$ が得られる。$\Pi_{\mathrm{obs}}$ は $\mathcal{O}_{\mathrm{bdy}}$ にブリッジ接続されたデータのみを取り出すため、
+    \begin{equation*}
+    \Pi_{\mathrm{obs}}(\mathcal{U}_3) = \Pi_{\mathrm{obs}}(\mathcal{U}_1) = P.
+    \end{equation*}
 
-    \item \textbf{単射性の破綻と逆写像の非存在の結論：}
-    ステップ 2（およびステップ 3）により、異なるユニバース構成 $\mathcal{U}_1 \neq \mathcal{U}_2$ が同一の現象像 $\Pi_{\mathrm{obs}}(\mathcal{U}_1) = \Pi_{\mathrm{obs}}(\mathcal{U}_2) = P$ を持つため、観測射影関手 $\Pi_{\mathrm{obs}}$ は単射ではない。仮に逆写像 $\Pi_{\mathrm{obs}}^{-1}$ が存在するとすれば、$\mathcal{U}_1 = \Pi_{\mathrm{obs}}^{-1}(\Pi_{\mathrm{obs}}(\mathcal{U}_1)) = \Pi_{\mathrm{obs}}^{-1}(\Pi_{\mathrm{obs}}(\mathcal{U}_2)) = \mathcal{U}_2$ となり、$\mathcal{U}_1 \neq \mathcal{U}_2$ に矛盾する。したがって、観測された現象（内包）$P$ のデータのみから元のユニバース $\mathcal{U}$ 全体の構造を一意に逆算する逆写像 $\Pi_{\mathrm{obs}}^{-1}$ は存在しない。
+    \item \textbf{対象上の単射性の破綻と $\Pi_{\mathrm{obs}}^{-1}$ の非存在：}
+    ステップ~2（およびステップ~3）より、$\mathcal{U}_1 \neq \mathcal{U}_2$ かつ $\Pi_{\mathrm{obs}}(\mathcal{U}_1) = \Pi_{\mathrm{obs}}(\mathcal{U}_2) = P$ となるので、$\Pi_{\mathrm{obs}}$ は対象上で単射ではない。仮に $\Pi_{\mathrm{obs}}^{-1}$ が存在するとすれば、
+    \begin{equation*}
+    \mathcal{U}_1 = \Pi_{\mathrm{obs}}^{-1}(\Pi_{\mathrm{obs}}(\mathcal{U}_1)) = \Pi_{\mathrm{obs}}^{-1}(\Pi_{\mathrm{obs}}(\mathcal{U}_2)) = \mathcal{U}_2
+    \end{equation*}
+    となり、$\mathcal{U}_1 \neq \mathcal{U}_2$ に矛盾する。ゆえに対象上の左逆写像 $\Pi_{\mathrm{obs}}^{-1}$ は存在せず、対象成分が左逆写像を与えるような厳密な左逆関手 $G : \mathfrak{P} \to \mathfrak{U}$ も存在しない。
 \end{enumerate}
 \end{proof}
 

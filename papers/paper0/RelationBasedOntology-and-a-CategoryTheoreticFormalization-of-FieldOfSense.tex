@@ -31,7 +31,7 @@
 \small Knowledge \& Experience / Independent Researcher \\
 \small \texttt{master@kae-made.jp}}
 
-\date{\today}
+\date{December 12, 2026}
 
 \begin{document}
 
@@ -132,52 +132,29 @@ Consider a functor $L: \mathcal{E} \to \mathcal{W}$ from a category $\mathcal{E}
 
 For instance, the single label ``bridge'' is applied both to a physical structure (a relation connecting a river and its banks) and to a metaphorical mediation (a relation connecting people). Attempting to describe the world on a single network through such a polysemous labeling functor $L$ results in a complex, cobweb-like entanglement.
 
-\begin{theorem}[Degeneration into Identity Morphisms and Collapse of Meaning via Polysemy]
-Let $L: \mathcal{E} \to \mathcal{W}$ be a labeling functor mapping distinct contextual objects $A \neq B$ to the same label $w$. Then any semantic link $R: A \to B$ folds into an endomorphism $L(R): w \to w$, and its span $A \xleftarrow{p_1} R \xrightarrow{p_2} B$ projects to a span over $w$ whose endpoints coincide. If, moreover, contextual differentiation on $w$ is erased by passing to a quotient in which every endomorphism on $w$ not separated by distinct endpoint labels is identified with $\mathrm{id}_w$, then $L(R) = \mathrm{id}_w$, violating the non-triviality condition of Proposition~2.3 and collapsing meaning.
+\begin{theorem}[Degeneration under Polysemous Labeling and Context Erasure]\label{thm:polysemy-collapse}
+Let $L : \mathcal{E} \to \mathcal{W}$ be a labeling functor mapping distinct contextual objects $A \neq B$ to the same lexical label $w \in \mathrm{Ob}(\mathcal{W})$.
+Then the image of any morphism $R : A \to B$ is an endomorphism $L(R) : w \to w$, and both endpoints of the span $A \xleftarrow{p_1} R \xrightarrow{p_2} B$ map to $w$.
+If, moreover, passing to a context-erasing congruence $\sim$ collapses endomorphisms on $w$ to $\mathrm{Hom}_{\mathcal{W}/{\sim}}(w, w) = \{[\,\mathrm{id}_w\,]\}$, then every link folded into the fiber over $w$ satisfies $[\,L(R)\,] = [\,\mathrm{id}_w\,]$, preventing non-triviality (Proposition~2.3) from being preserved over $w$.
 \end{theorem}
 
 \paragraph{Proof Strategy.}
-The core of this proof lies in showing that when objects from distinct contexts are superimposed onto a single label $w$, the source and target of any relational arrow between them collapse onto $w$, forming a self-loop. Once contextual differentiation is quotiented out, this self-loop becomes indistinguishable from the uninformative identity morphism $\mathrm{id}_w$ (``$w$ is $w$''), thereby destroying the non-trivial difference required for meaning to exist.
+The proof distinguishes polysemous labeling ($L(A) = L(B) = w$) from the subsequent context-erasing quotient ($\sim$).
 
 \begin{proof}
-Let $L: \mathcal{E} \to \mathcal{W}$ be a labeling functor from the category of existents $\mathcal{E}$ to the category of lexical labels $\mathcal{W}$. I prove the degeneration into the identity morphism and the collapse of meaning in four steps:
+The degeneration is established in four steps:
 \begin{enumerate}
-    \item \textbf{Object Identification via Polysemous Labeling:}
-    That the functor $L$ is polysemous means there exist at least two distinct objects $A, B \in \mathrm{Ob}(\mathcal{E})$ ($A \neq B$), carrying different contextual roles in $\mathcal{E}$, that are assigned the exact same lexical label $w \in \mathrm{Ob}(\mathcal{W})$:
-    \begin{equation*}
-    L(A) = L(B) = w \qquad (A \neq B).
-    \end{equation*}
-
-    \item \textbf{Folding of Semantic Links into Self-Loops and Diagonal Collapse of Spans:}
-    \begin{itemize}
-        \item \textbf{Folding as a Morphism:} Applying the functor $L$ to a non-trivial semantic link $R : A \to B$ in $\mathcal{E}$ forces both its domain and codomain to coincide at $w$, inducing an endomorphism (self-loop) $L(R) : w \to w$ on the single object $w$.
-        \item \textbf{Diagonal Collapse as a Span:} Simultaneously, in the span representation $A \xleftarrow{p_1} R \xrightarrow{p_2} B$ of Definition 2.2, mapping both endpoints to the label $w$ causes the left and right projections to coincide everywhere, collapsing the span onto the diagonal of $w \times w$ and violating the requirement that a span project onto distinct left and right roles.
-    \end{itemize}
-
-    \item \textbf{Strict Degeneration into the Identity Morphism $\mathrm{id}_w$ via Context-Erasing Quotient:}
-    Identifying $L(A) = L(B) = w$ alone produces an endomorphism $L(R) : w \to w$; it does not by itself force $L(R) = \mathrm{id}_w$. What separates $L(R)$ from $\mathrm{id}_w$ is the contextual data attached to $A$ and $B$ (distinct roles, feature values, and endpoint labels). Passing to the context-erasing quotient $\sim_w$ on $w$---which identifies any two endomorphisms on $w$ that lack distinct endpoint contexts---collapses $\mathrm{Hom}_{\mathcal{W}/{\sim}}(w, w)$ to a subsingleton. Since every object carries its identity morphism $\mathrm{id}_w : w \to w$, the class of $L(R)$ is forced to satisfy
-    \begin{equation*}
-    L(R) = \mathrm{id}_w
-    \end{equation*}
-    (writing $L(R)$ for its equivalence class in the context-erasing quotient).
-
-    \item \textbf{Violation of Proposition 2.3 and Semantic Collapse:}
-    Proposition 2.3 requires, as a necessary condition for a semantic link to carry meaning, that it does not degenerate into the identity morphism $\mathrm{id}_w$ (non-triviality). Because Step 3 yields $L(R) = \mathrm{id}_w$, this non-triviality condition is directly violated. Consequently, the structural difference (information content) carried by the relation vanishes, and the structure of the semantic field collapses.
+    \item \textbf{Object Identification via Polysemous Labeling:} Distinct contextual objects $A, B \in \mathrm{Ob}(\mathcal{E})$ ($A \neq B$) share the same label $L(A) = L(B) = w$.
+    \item \textbf{Endomorphism Folding and Endpoint Coincidence:} Applying $L$ to $R : A \to B$ yields an endomorphism $L(R) : w \to w$, collapsing both endpoints of the span $A \xleftarrow{p_1} R \xrightarrow{p_2} B$ (Definition~2.2) to $w$.
+    \item \textbf{Degeneration to $[\,\mathrm{id}_w\,]$ under Context Erasure:} Passing to a congruence $\sim$ with $\mathrm{Hom}_{\mathcal{W}/{\sim}}(w, w) = \{[\,\mathrm{id}_w\,]\}$ forces $[\,L(R)\,] = [\,\mathrm{id}_w\,]$.
+    \item \textbf{Failure of Non-Triviality over $w$ (Proposition~2.3):} Because links folded into the fiber over $w$ reduce to $[\,\mathrm{id}_w\,]$, relational differences cannot be maintained.
 \end{enumerate}
 \end{proof}
 
-
-Thus, in a single network model that uncritically permits linguistic polysemy, all semantic links eventually collapse into trivial identity morphisms, rendering an accurate description of phenomena impossible.
+In a single unpartitioned network model, this collapse prevents context-sensitive description. In formal verification, morphism folding and diagonal collapse for a type-level span map are checked as separate lemmas.
 
 \begin{example}[Minimal Polysemy Collapse]\label{ex:polysemy-collapse}
-Instantiate Figure~2 with two unrelated spans: $R_1$ linking a customer account $A_1$ to a financial institution $B_1$, and $R_2$ linking a river edge $A_2$ to a flood levee $B_2$. Suppose an unpartitioned labeling functor $L$ collapses each span's endpoints and apex onto the same surface token $w = \text{``bank''}$:
-\[
-\begin{tikzcd}[column sep=large, row sep=small]
-A_1 \arrow[d, dashed, "L"'] & R_1 \arrow[l, "p_1"'] \arrow[r, "p_2"] \arrow[d, dashed, "L"] & B_1 \arrow[d, dashed, "L"] \\
-w & w \arrow[l, "\mathrm{id}_w"'] \arrow[r, "\mathrm{id}_w"] & w
-\end{tikzcd}
-\]
-The second span $A_2 \xleftarrow{q_1} R_2 \xrightarrow{q_2} B_2$ collapses to $w$ in the same way. Once contextual distinctions are erased and $\mathrm{Hom}_{\mathcal{W}/{\sim}}(w, w)$ becomes a subsingleton as in Step~3, both $L(R_1)$ and $L(R_2)$ are forced to coincide with $\mathrm{id}_w$. Neither domain contains an internal contradiction; the collapse comes solely from folding separate domains into one surface vocabulary before quotienting.
+Consider two unrelated spans (e.g., customer account $A_1$ to financial institution $B_1$, and river edge $A_2$ to flood levee $B_2$) mapped by an unpartitioned functor $L$ to $w = \text{``bank''}$. While differences may persist initially, passing to the quotient $\mathcal{W}/{\sim}$ renders $L(R_1)$ and $L(R_2)$ indistinguishable from $[\,\mathrm{id}_w\,]$.
 \end{example}
 
 
@@ -189,9 +166,9 @@ A_1 & R_1 \arrow[l, swap, "p_1"] \arrow[r, "p_2"] \arrow[dd, dashed, "L"] & B_1 
 A_2 & R_2 \arrow[l, swap, "q_1"] \arrow[r, "q_2"] \arrow[ddll, dashed, swap, "L"] & B_2 \\
 \\
 \textbf{Labels ($\mathcal{W}$):} &
-& w \arrow[loop right, "\mathrm{id}_w \text{ (Degenerated)}"] & & &
+& w \arrow[loop right, "{[\,\mathrm{id}_w\,]\text{ (after context erasure)}}"] & & &
 \end{tikzcd}
-\caption{Collapse of meaning via linguistic polysemy (Theorem 3.2). Distinct span structures $R_1$ and $R_2$ in $\mathcal{E}$ are folded into the fiber $L^{-1}(w)$ over a single polysemous label $w \in \mathcal{W}$, degenerating into a trivial self-loop identical to $\mathrm{id}_w$.}
+\caption{Degeneration under polysemous labeling and context erasure (Theorem~\ref{thm:polysemy-collapse}). Distinct span structures $R_1$ and $R_2$ in $\mathcal{E}$ map into the fiber $L^{-1}(w)$ over a single label $w \in \mathcal{W}$, and collapse to $[\,\mathrm{id}_w\,]$ upon passing to the context-erasing quotient $\mathcal{W}/{\sim}$.}
 \label{fig:polysemy_collapse}
 \end{figure}
 
@@ -249,40 +226,45 @@ Throughout this series (Papers 0--4), I deal not only with collections of object
 % --- Section 5 ---
 \section{Conclusion: Phenomena as the Intension of the Universe and Non-Invertibility}
 
-From the formulation established above, the relationship between reality and cognition is concluded as follows. Inasmuch as meaningful existents reside as meaningful entities within their respective semantic fields and are correlated via bridges to constitute reality (the Universe), human cognition and thought---operating upon that very same architecture---possess a structure that coincides with it mathematically.
+To avoid the polysemous collapse established in Section~3 (Theorem~\ref{thm:polysemy-collapse}), Section~4 partitioned reality into fields of sense $\{\mathcal{I}_i\}$ linked by bridges $\{\mathcal{B}_{ij}\}$ restricted to objects and feature values. The realist thesis (working hypothesis) of this paper is that this partitioned architecture is the form of reality itself, and that human cognition operating within it conforms to the same form. The price of that partition is that the internal decomposition cannot be uniquely recovered from outside an observational boundary $\mathcal{O}_{\mathrm{bdy}}$.
 
-Here, let $\mathfrak{U}$ denote the category of all admissible Universe configurations $\mathcal{U} = (\{\mathcal{S}_i\}_{i \in I}, \{\mathcal{I}_i\}_{i \in I}, \{\mathcal{B}_{ij}\})$. Furthermore, let $\mathcal{O}_{\mathrm{bdy}}$ represent the sensory and cognitive boundary (observational interface) of an observing subject, and define the \textbf{observational projection functor} $\Pi_{\mathrm{obs}} : \mathfrak{U} \to \mathfrak{P}$ (where $\mathfrak{P}$ is the space of observable phenomena) as the functor that extracts only the local observational data bridge-connected to $\mathcal{O}_{\mathrm{bdy}}$ while forgetting internal schema partitions and unobserved structures.
+Let $\mathfrak{U}$ denote the category of all admissible Universe configurations $\mathcal{U} = (\{\mathcal{S}_i\}_{i \in I}, \{\mathcal{I}_i\}_{i \in I}, \{\mathcal{B}_{ij}\})$. Take a morphism $m : \mathcal{U} \to \mathcal{U}'$ in $\mathfrak{U}$ to be an embedding of schemas, fields of sense, and bridges that preserves both the correspondence along $\mathcal{O}_{\mathrm{bdy}}$ and the scope of components bridge-connected to $\mathcal{O}_{\mathrm{bdy}}$, and take morphisms in the category $\mathfrak{P}$ of observable boundary data to be restriction maps along $\mathcal{O}_{\mathrm{bdy}}$. The \textbf{observational projection functor} $\Pi_{\mathrm{obs}} : \mathfrak{U} \to \mathfrak{P}$ sends each $\mathcal{U}$ to the local boundary data bridge-connected to $\mathcal{O}_{\mathrm{bdy}}$ (forgetting internal partitions and unconnected sectors) and sends each morphism $m$ to its restriction $m|_{\mathcal{O}_{\mathrm{bdy}}}$. Preservation of identities and composition follows directly from restriction.
 
-\begin{proposition}[Form of Reality and Phenomena as ``Intension'']
-Reality in this world is the global structure of the Universe $\mathcal{U} \in \mathfrak{U}$. Furthermore, what we ordinarily call ``phenomena'' or ``observations'' are nothing other than the \textbf{intension} $P = \Pi_{\mathrm{obs}}(\mathcal{U}) \in \mathfrak{P}$ of the Universe, carved out by applying the observational projection functor $\Pi_{\mathrm{obs}} : \mathfrak{U} \to \mathfrak{P}$ to $\mathcal{U}$.
-\end{proposition}
+\begin{definition}[Form of Reality and Phenomena as ``Intension'']\label{def:intension}
+Reality is the global configuration of the Universe $\mathcal{U} \in \mathfrak{U}$. What we ordinarily call ``phenomena'' or ``observations'' is its \textbf{intension} $P = \Pi_{\mathrm{obs}}(\mathcal{U}) \in \mathfrak{P}$, carved out by $\Pi_{\mathrm{obs}} : \mathfrak{U} \to \mathfrak{P}$.
+\end{definition}
 
-Finally, I prove the most significant consequence derived from this structure: the impossibility of inverse reconstruction.
-
-\begin{theorem}[Impossibility of Inverse Reconstruction from Observation]
-Solely from the data of observed phenomena (the intension of the Universe) $P = \Pi_{\mathrm{obs}}(\mathcal{U})$, it is impossible to uniquely reconstruct the global structure of the original Universe $\mathcal{U}$ (specifically, which combination of schema categories $\{\mathcal{S}_i\}$, fields of sense $\{\mathcal{I}_i\}$, and bridges $\{\mathcal{B}_{ij}\}$ generated the phenomenon $P$); that is, no inverse map $\Pi_{\mathrm{obs}}^{-1}$ exists for the observational projection functor $\Pi_{\mathrm{obs}} : \mathfrak{U} \to \mathfrak{P}$.
+\begin{theorem}[Impossibility of Inverse Reconstruction from Observation]\label{thm:non-invertibility}
+Solely from observed phenomena (the intension of the Universe) $P = \Pi_{\mathrm{obs}}(\mathcal{U})$, it is impossible to uniquely reconstruct the global configuration of $\mathcal{U}$ (which schema categories $\{\mathcal{S}_i\}$, fields of sense $\{\mathcal{I}_i\}$, and bridges $\{\mathcal{B}_{ij}\}$ generated $P$); that is, no left inverse on objects $\Pi_{\mathrm{obs}}^{-1} : \mathrm{Ob}(\mathfrak{P}) \to \mathrm{Ob}(\mathfrak{U})$ satisfying $\Pi_{\mathrm{obs}}^{-1}(\Pi_{\mathrm{obs}}(\mathcal{U})) = \mathcal{U}$ exists (and hence no strict left inverse functor $G : \mathfrak{P} \to \mathfrak{U}$ with $G \circ \Pi_{\mathrm{obs}} = \mathrm{id}_{\mathfrak{U}}$ exists).
 \end{theorem}
 
 \paragraph{Proof Strategy.}
-For the original Universe to be uniquely recoverable from observed phenomena (intensions), the observational projection $\Pi_{\mathrm{obs}}$ would have to be injective---meaning distinct Universes must always yield distinct observations. I disprove this by constructing counterexamples in which attaching unobserved ``hidden fields of sense'' or subdividing internal schemas via bridges alters the global Universe configuration while leaving the boundary observation $P$ completely invariant, thereby establishing that no inverse map $\Pi_{\mathrm{obs}}^{-1}$ can exist.
+If a left inverse on objects $\Pi_{\mathrm{obs}}^{-1}$ existed, $\Pi_{\mathrm{obs}}$ would have to be injective on objects. I first show that the bridge restriction from Section~4 already makes distinct internal decompositions indistinguishable at $\mathcal{O}_{\mathrm{bdy}}$, and then note that adjoining unconnected hidden sectors leaves $P$ unchanged as well.
 
 \begin{proof}
-I prove that no inverse map exists for the observational projection functor $\Pi_{\mathrm{obs}} : \mathfrak{U} \to \mathfrak{P}$ in four steps:
+I show that no left inverse on objects $\Pi_{\mathrm{obs}}^{-1} : \mathrm{Ob}(\mathfrak{P}) \to \mathrm{Ob}(\mathfrak{U})$ exists in four steps:
 \begin{enumerate}
-    \item \textbf{Observational Projection $\Pi_{\mathrm{obs}}$ and Necessary Condition for Invertibility:}
-    Any Universe $\mathcal{U} \in \mathfrak{U}$ consists of visible fields of sense connected to the observational boundary $\mathcal{O}_{\mathrm{bdy}}$, hidden unobserved fields of sense, and the bridges linking them. The observational projection functor $\Pi_{\mathrm{obs}} : \mathfrak{U} \to \mathfrak{P}$ extracts solely the boundary signature (intension $P$) appearing on $\mathcal{O}_{\mathrm{bdy}}$, forgetting unobserved sectors and internal bridge configurations. If an inverse reconstruction map $\Pi_{\mathrm{obs}}^{-1} : \mathfrak{P} \to \mathfrak{U}$ satisfying $\Pi_{\mathrm{obs}}^{-1}(\Pi_{\mathrm{obs}}(\mathcal{U})) = \mathcal{U}$ for all $\mathcal{U} \in \mathfrak{U}$ existed, then $\Pi_{\mathrm{obs}}$ would necessarily be injective.
+    \item \textbf{Necessary Condition for Invertibility:}
+    If a map $\Pi_{\mathrm{obs}}^{-1} : \mathrm{Ob}(\mathfrak{P}) \to \mathrm{Ob}(\mathfrak{U})$ satisfied $\Pi_{\mathrm{obs}}^{-1}(\Pi_{\mathrm{obs}}(\mathcal{U})) = \mathcal{U}$ for every $\mathcal{U} \in \mathrm{Ob}(\mathfrak{U})$, then $\Pi_{\mathrm{obs}}$ would be injective on objects: distinct Universe configurations would always yield distinct boundary data.
 
-    \item \textbf{Invariance of Observation Under Addition of Unobserved Sectors:}
-    Given a Universe $\mathcal{U}_1$ generating an observed phenomenon $P = \Pi_{\mathrm{obs}}(\mathcal{U}_1)$, construct a new Universe $\mathcal{U}_2$ by adjoining a non-trivial hidden field of sense $\mathcal{I}_{\mathrm{hid}}$ (governed by schema $\mathcal{S}_{\mathrm{hid}}$) that shares no direct bridge with the observational boundary $\mathcal{O}_{\mathrm{bdy}}$, connected via a hidden bridge $\mathcal{B}_{\mathrm{hid}}$. Because $\mathcal{U}_2$ strictly increases the number of fields and bridges relative to $\mathcal{U}_1$, they represent distinct Universe configurations ($\mathcal{U}_1 \neq \mathcal{U}_2$). However, since $\Pi_{\mathrm{obs}}$ projects exclusively onto the boundary connected to $\mathcal{O}_{\mathrm{bdy}}$, the observed intension remains strictly unchanged:
+    \item \textbf{Observational Degeneracy via Internal Subdivision (Trade-Off from Theorem~\ref{thm:polysemy-collapse}):}
+    Within the sector connected to $\mathcal{O}_{\mathrm{bdy}}$, compare a configuration $\mathcal{U}_1$ using one unified schema and field of sense with a configuration $\mathcal{U}_2$ splitting that sector into multiple schemas and fields linked by bridges across shared boundary objects and feature values. Clearly $\mathcal{U}_1 \neq \mathcal{U}_2$. By Definition~4.2, bridges correlate only objects and feature values while semantic links remain closed inside each field; hence both yield the same boundary signature:
     \begin{equation*}
     \Pi_{\mathrm{obs}}(\mathcal{U}_2) = \Pi_{\mathrm{obs}}(\mathcal{U}_1) = P.
     \end{equation*}
 
-    \item \textbf{Observational Degeneracy via Internal Schema Subdivision and Bridge Reconfiguration:}
-    Even within the domain causally connected to $\mathcal{O}_{\mathrm{bdy}}$, a single unified schema and field of sense cannot be distinguished from multiple subdivided schemas and fields joined by bridges across shared boundary objects and feature values. By Definition 4.2, bridges correlate only objects and feature values while keeping semantic links closed within their respective fields; consequently, both configurations produce the exact same input--output signature (intension $P$) on $\mathcal{O}_{\mathrm{bdy}}$.
+    \item \textbf{Invariance Under Unobserved Sectors:}
+    Adjoining a non-trivial hidden field of sense $\mathcal{I}_{\mathrm{hid}}$ (with schema $\mathcal{S}_{\mathrm{hid}}$) connected via a hidden bridge $\mathcal{B}_{\mathrm{hid}}$ without a direct bridge to $\mathcal{O}_{\mathrm{bdy}}$ yields a third configuration $\mathcal{U}_3 \neq \mathcal{U}_1$. Because $\Pi_{\mathrm{obs}}$ extracts only data bridge-connected to $\mathcal{O}_{\mathrm{bdy}}$,
+    \begin{equation*}
+    \Pi_{\mathrm{obs}}(\mathcal{U}_3) = \Pi_{\mathrm{obs}}(\mathcal{U}_1) = P.
+    \end{equation*}
 
-    \item \textbf{Failure of Injectivity and Non-Existence of the Inverse Map:}
-    By Step 2 (and Step 3), distinct Universe configurations $\mathcal{U}_1 \neq \mathcal{U}_2$ map to the identical observational image $\Pi_{\mathrm{obs}}(\mathcal{U}_1) = \Pi_{\mathrm{obs}}(\mathcal{U}_2) = P$, proving that $\Pi_{\mathrm{obs}}$ is not injective. Suppose for contradiction that an inverse map $\Pi_{\mathrm{obs}}^{-1}$ existed; then $\mathcal{U}_1 = \Pi_{\mathrm{obs}}^{-1}(\Pi_{\mathrm{obs}}(\mathcal{U}_1)) = \Pi_{\mathrm{obs}}^{-1}(\Pi_{\mathrm{obs}}(\mathcal{U}_2)) = \mathcal{U}_2$, contradicting $\mathcal{U}_1 \neq \mathcal{U}_2$. Therefore, no inverse map $\Pi_{\mathrm{obs}}^{-1} : \mathfrak{P} \to \mathfrak{U}$ exists that uniquely reconstructs the global Universe $\mathcal{U}$ from observed phenomena $P$ alone.
+    \item \textbf{Failure of Injectivity and Non-Existence of $\Pi_{\mathrm{obs}}^{-1}$:}
+    By Step~2 (and Step~3), $\mathcal{U}_1 \neq \mathcal{U}_2$ satisfy $\Pi_{\mathrm{obs}}(\mathcal{U}_1) = \Pi_{\mathrm{obs}}(\mathcal{U}_2) = P$, so $\Pi_{\mathrm{obs}}$ is not injective on objects. If $\Pi_{\mathrm{obs}}^{-1}$ existed, then
+    \begin{equation*}
+    \mathcal{U}_1 = \Pi_{\mathrm{obs}}^{-1}(\Pi_{\mathrm{obs}}(\mathcal{U}_1)) = \Pi_{\mathrm{obs}}^{-1}(\Pi_{\mathrm{obs}}(\mathcal{U}_2)) = \mathcal{U}_2,
+    \end{equation*}
+        contradicting $\mathcal{U}_1 \neq \mathcal{U}_2$. Hence no left inverse on objects $\Pi_{\mathrm{obs}}^{-1}$ exists, and consequently no strict left inverse functor $G : \mathfrak{P} \to \mathfrak{U}$ with $G \circ \Pi_{\mathrm{obs}} = \mathrm{id}_{\mathfrak{U}}$ exists.
 \end{enumerate}
 \end{proof}
 

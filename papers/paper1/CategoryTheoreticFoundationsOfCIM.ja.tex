@@ -53,11 +53,11 @@
 \title{\textbf{概念情報モデリングの圏論的基礎：\\
 厳密なスキーマ表現、同型性、および思考の有限性のもとでの漸近的接近}}
 
-\author{太田 寛（Hiroshi Ota）\thanks{10.5281/zenodo.24359112: \url{https://doi.org/10.5281/zenodo.24359112} (All Versions: \url{https://doi.org/10.5281/zenodo.24359112}) \\ Homepage: \url{https://www.kae-made.jp}, Research Notes: \url{https://note.com/kae_made/membership}} \\
+\author{太田 寛（Hiroshi Ota）\thanks{英語版（最新版）: \url{https://doi.org/10.5281/zenodo.24359111} \\ Homepage: \url{https://www.kae-made.jp}, Research Notes: \url{https://note.com/kae_made/membership}} \\
 \small Independent Researcher / Knowledge \& Experience\\
 \small \texttt{master@kae-made.jp} \quad | \quad \url{https://www.kae-made.jp}}
 
-\date{2026年12月4日}
+\date{2026年12月12日}
 
 \begin{document}
 
@@ -99,7 +99,8 @@
 
 
 \subsection{記法と意味論の分離、および本稿の構成}
-この結論は、現実のモデリング実務に対しても決定的な指針を与える。UML（統一モデリング言語）のクラス図や ER図（実体関連図）\cite{chen1976} といった既存の図式表現は、それ自体としては単なる「箱と線を描くための視覚記法（Syntax）」に過ぎず、記法そのものにモデルの正しさを保証する力はない。もっとも、UML の背後にはメタモデル基盤として \textbf{MOF（Meta-Object Facility）}\cite{omg2019mof} が定義されているものの、MOF は単一の特権的な最上位メタモデル（M3）を頂点に据えてすべてをトップダウンに階層化する一元論的枠組みに依拠しているため、本稿（および Paper 0）が前提とする「特権的全体宇宙を否定し、対等な意味の場がフラットに並立する多元的・存在論的要件」を満たすことができない。しかし、こうした一元論的メタ階層ではなく、本稿が導出する圏論的・存在論的な意味論（Semantics）を背後に据え、厳密な構造制約を踏まえて記述するならば、UML や ER図のような既存の記法であっても、そのまま厳密で有意味な「意味の場のスキーマ」を表現する言語として完全に機能する。
+この結論は、現実のモデリング実務に対しても決定的な指針を与える。UML（統一モデリング言語）のクラス図や ER図（実体関連図）\cite{chen1976} といった既存の図式表現は、それ自体としては単なる「箱と線を描くための視覚記法（Syntax）」に過ぎず、記法そのものにモデルの正しさを保証する力はない。
+もっとも、UML の背後にはメタモデル基盤として \textbf{MOF（Meta-Object Facility）}\cite{omg2019mof} が定義されているものの、MOF は単一の特権的な最上位メタモデル（M3）を頂点に据えてすべてをトップダウンに階層化する一元論的枠組みに依拠しているため、本稿の作業仮説（特権的全体宇宙を置かず、対等な意味の場が並立する見方）とは整合しない。
 
 本稿の構成は以下の通りである。
 \begin{itemize}
@@ -462,6 +463,7 @@ $\mathcal{C}_1, \mathcal{C}_2$ がともに同一の意味の場 $\mathcal{SYS}$
 \end{proof}
 
 この同型定理により、「ある意味の場を厳密に記述する正しいスキーマは本質的にただ一つ（同型を除いて一意）である」ことが保証される。その最も直観的で典型的な例は、クラス名・特徴値名・フレーズの文字列ラベルがすべて日本語で記述されたモデルと、すべて英語で記述されたモデルの対比である。表面上の記号列（シンタックス）はまったく異なって見えても、識別子の単射性、多重度、可換図式、および構造的関係が張るネットワークが同一の意味の場を過不足なく捉えている限り、両者は商 2-圏として完全に同型（圏同値）である。同様に、参照特徴値中心の記述とスパン中心の記述など、表現経路が異なっていても、厳密化の条件を突き詰めていく限り必ず数学的に同一のスキーマ構造へと到達する。
+この区別によって、「表現の違いに過ぎない同型モデル」と「単一スキーマの内部には収まらず、複数スキーマの並立を要請する境界」とが明確に峻別される（複数領域の接続規則自体は本稿の射程外であり、Paper 0 \cite{ota2026paper0} や Paper 3 で扱う）。
 
 逆に言えば、複数のモデラーが同じ対象領域を議論しているつもりで厳密化を進めたにもかかわらず、最終的に互いに同型とならない異なるスキーマ圏へと帰着したならば、それは単なる表現の好みや記述の揺れではない。定理~\ref{thm:isomorphism} の対偶により、\textbf{両者が暗黙のうちに異なる前提や切り口を持つ「別の意味の場（異なるスキーマ圏が支配する独立した領域）」をモデル化していること}の数学的証明となる。この区別によって、「表現の違いに過ぎない同型モデル」と「ブリッジ（Paper 0・Paper 3）によって接続されるべき別個の意味の場」とが明確に峻別される。
 \subsection{思考の有限性と漸近的接近定理（アブダクションによる精密化）}
@@ -562,7 +564,7 @@ $\mathcal{C}_1, \mathcal{C}_2$ がともに同一の意味の場 $\mathcal{SYS}$
 
 \bibitem{ota2026paper0}
 Ota, H. (2026).
-\emph{Relation-Based Ontology and a Category-Theoretic Formalization of Fields of Sense: Structural Collapse via Linguistic Polysemy and Phenomena as the Intension of a Universe} (Version 1.0.1).
+\emph{Relation-Based Ontology and a Category-Theoretic Formalization of Fields of Sense: Structural Collapse via Linguistic Polysemy and Phenomena as the Intension of a Universe}.
 Zenodo. \url{https://doi.org/10.5281/zenodo.24267213}
 
 \bibitem{maclane1998}

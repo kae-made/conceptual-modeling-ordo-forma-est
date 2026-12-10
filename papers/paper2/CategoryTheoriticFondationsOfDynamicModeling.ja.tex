@@ -54,10 +54,10 @@
 \title{\textbf{動的モデリングの圏論的基礎：\\
 状態遷移、データフロー型アクション、普遍的実行セマンティクス、および物理理論との同型性}}
 
-\author{太田 寛（Hiroshi Ota）\thanks{10.5281/zenodo.24430915: \url{https://doi.org/10.5281/zenodo.24430915} \\ Homepage: \url{https://www.kae-made.jp}, Research Notes: \url{https://note.com/kae_made/membership}} \\
+\author{太田 寛（Hiroshi Ota）\thanks{英語版（最新版）: \url{https://doi.org/10.5281/zenodo.24430914} \\ Homepage: \url{https://www.kae-made.jp}, Research Notes: \url{https://note.com/kae_made/membership}} \\
 \small Independent Researcher / Knowledge \& Experience \\
 \small \texttt{master@kae-made.jp}}
-\date{\today}
+\date{2026年12月12日}
 
 \begin{document}
 
@@ -503,10 +503,10 @@ Paper 0 \cite{ota2026paper0} で確立した通り、世界にはすべての意
 \subsection{ドメイン内容に依存しない「形式への言及（$\Cform$）」による実行セマンティクス}
 Paper 1 によって静的な意味構造（概念情報モデル）の記述形式が確定し、本稿の第2章および第3章によって状態変化のスキーマ（状態モデルとデータフロー型アクションモデル）の記述形式が確定した。しかし、どれだけ精密に静的・動的モデルを書き上げたとしても、それらのモデルが時間軸上でいかなる因果順序・優先規則・境界条件のもとで振る舞う（＝実行される）のかを規定する制約がなければ、モデルは単なる「絵に描いた餅」に留まる。
 
-ここで本体系が導出する極めて重要な原理は、\textbf{「実行セマンティクス（Execution Semantics）は、個々の意味の場（会計・物流・制御・物理現象など）の具体的な意味内容に一切立ち入ることなく、概念情報モデル・状態モデル・アクションモデルの『形式そのもの（Meta-Form）』に対して普遍的かつ一意に定義できる」}という事実である。
+ここで本体系が導出する極めて重要な原理は、\textbf{「実行セマンティクス（Execution Semantics）は、個々の意味の場（会計・物流・制御・物理現象など）の具体的な意味内容に一切立ち入ることなく、概念情報モデル・状態モデル・アクションモデルの『構造形式そのもの』に対して普遍的かつ一意に定義できる」}という事実である。
 
 \begin{definition}[形式への言及圏 $\Cform$ と普遍的実行セマンティクスの4公理]\label{def:exec-sem}
-任意のドメインモデル $\mathcal{M} = (\mathcal{C}, \{M_A\}_{A \in \mathcal{K}}, \DF)$ が共有する構造的メタ形式（概念クラス・識別子・多重度・状態遷移表・DAG アクション・固有時キューという枠組みそのもの）を表す基準圏を\textbf{形式圏 $\Cform$} とする。個々のドメイン内容に依存しない\textbf{普遍的実行セマンティクス（Universal Execution Semantics）}は、$\Cform$ 上の自然な状態遷移関手 $\mathcal{E}_{\mathrm{exec}}$ として、以下の4つの公理により一意に規定される。
+任意のドメインモデル $\mathcal{M} = (\mathcal{C}, \{M_A\}_{A \in \mathcal{K}}, \DF)$ が共有する構造形式（概念クラス・識別子・多重度・状態遷移表・DAG アクション・固有時キューという枠組みそのもの）を表す基準圏を\textbf{形式圏 $\Cform$} とする。個々のドメイン内容に依存しない\textbf{普遍的実行セマンティクス（Universal Execution Semantics）}は、$\Cform$ 上の自然な状態遷移関手 $\mathcal{E}_{\mathrm{exec}}$ として、以下の4つの公理により一意に規定される。
 \begin{enumerate}
     \item \textbf{公理 E-1（Run-to-Completion 原子性公理）：}
     あるインスタンス $a \in \mathcal{F}_n(A)$ の固有時キューから1つの事象 $e$ が取り出されて遷移 $s \xrightarrow{e} s'$ が起動したとき、遷移先状態 $s'$ に紐づくエントリアクション $\mathcal{A}_{s'}$（および内部で参照される数理特徴値・概念クラス関数）の DAG 評価全体は、外部からの割り込みを受けない\textbf{分割不可能な単一の原子ステップ（Atomic Step）}として完結する。実行途上の暫定関手 $\mathcal{F}'$（\texttt{delete} や \texttt{unrelate} 直後の過渡状態）は外部から観測されず、アクション完了時の最終関手 $\mathcal{F}_{n+1}$ のみが正当な状態として確定する。
@@ -546,7 +546,7 @@ Paper 1 の公理系（商 2-圏 $\mathcal{C}$）および本稿第2章・第3�
     $\mathcal{F}_n \in \Valid(\mathcal{C})$ とデキューされた事象 $\varepsilon = (A, a, e, \mathbf{d})$ が与えられると、状態遷移表 $\delta_A$ は \texttt{Ignore}（$\id_{\mathcal{F}_n}$）、\texttt{Can't Happen}（$0$）、または一意の遷移先状態 $s' \in \Sigma_A$ のいずれかを一意に決定する。モデルはムーア標準形（定義~\ref{def:moore-action}）をとるため、エントリアクション $\mathcal{A}_{s'} = \alpha(s')$ は遷移前状態やトリガー事象の種類に関わらず遷移先状態 $s'$ のみに依存し、定理~\ref{thm:monoidal-closure} によりその非循環 DAG は単一の原子ステップとして有限ステップで決定論的に停止する（公理 E-1）。
 
     \item \textbf{関手的保存則・自然性・アスペクトの引き戻し（公理 E-4）：}
-    大域的遷移核 $\delta : \Valid(\mathcal{C}) \times \mathcal{E} \to \Valid(\mathcal{C}) \sqcup \{0\}$ と誘導された状態遷移 $\tau : \mathcal{S} \times \mathcal{E} \to \mathcal{S} \sqcup \{0\}$ は、すべての正規ステップにおいて可換保存図式 $\pi_S(\delta(\mathcal{F}, \varepsilon)) = \tau(\pi_S(\mathcal{F}), \varepsilon)$ および $\mathrm{Act}(\delta, \mathcal{F}, \varepsilon) = \alpha(\tau(\pi_S(\mathcal{F}), \varepsilon))$ を満たす。さらに、任意のスキーマ同型 $\Phi : \mathcal{C}_1 \simeq \mathcal{C}_2$ は時間発展図式を自然に可換とする圏同値 $\Phi^* : \Valid(\mathcal{C}_1) \simeq \Valid(\mathcal{C}_2)$、$\Phi_{\mathcal{S}} : \mathcal{S}_1 \simeq \mathcal{S}_2$、$\Phi_{\mathcal{E}} : \mathcal{E}_1 \simeq \mathcal{E}_2$ を誘導し、公理 E-4 はファイバー積 $\mathcal{M}_{\mathrm{exec}} \equiv \mathcal{M} \times_{\Cform} \mathcal{V}$ によって外部境界条件を合成する。公理 E-1〜E-4 はもっぱら $\Cform$ の抽象的構造シグネチャのみに依存し、ドメイン固有の意味内容を一切参照しないため、$\mathcal{E}_{\mathrm{exec}}$ は普遍的かつ決定論的な状態遷移系 $\Valid(\mathcal{C}) \Rightarrow \Valid(\mathcal{C}) \sqcup \{0\}$ を誘導する。
+    大域的遷移核 $\delta : \Valid(\mathcal{C}) \times \mathcal{E} \to \Valid(\mathcal{C}) \sqcup \{0\}$ と誘導された状態遷移 $\tau : \mathcal{S} \times \mathcal{E} \to \mathcal{S} \sqcup \{0\}$ は、すべての正規ステップにおいて可換保存図式 $\pi_S(\delta(\mathcal{F}, \varepsilon)) = \tau(\pi_S(\mathcal{F}), \varepsilon)$ および $\mathrm{Act}(\delta, \mathcal{F}, \varepsilon) = \alpha(\tau(\pi_S(\mathcal{F}), \varepsilon))$ を満たす。さらに、任意のスキーマ同型 $\Phi : \mathcal{C}_1 \simeq \mathcal{C}_2$ は時間発展図式を自然に可換とする圏同値 $\Phi^* : \Valid(\mathcal{C}_1) \simeq \Valid(\mathcal{C}_2)$、$\Phi_{\mathcal{S}} : \mathcal{S}_1 \simeq \mathcal{S}_2$、$\Phi_{\mathcal{E}} : \mathcal{E}_1 \simeq \mathcal{E}_2$ を誘導し、公理 E-4 はファイバー積 $\mathcal{M}_{\mathrm{exec}} \equiv \mathcal{M} \times_{\Cform} \mathcal{V}$ によって外部境界条件を合成する。公理 E-1〜E-4 はもっぱら $\Cform$ の構造的シグネチャのみに依存し、ドメイン固有の意味内容を一切参照しないため、$\mathcal{E}_{\mathrm{exec}}$ は普遍的かつ決定論的な状態遷移系 $\Valid(\mathcal{C}) \Rightarrow \Valid(\mathcal{C}) \sqcup \{0\}$ を誘導する。
 \end{enumerate}
 \end{proof}
 
@@ -886,10 +886,10 @@ Paper 1 で確立した静的モデリング論（概念情報モデル）と、
 \begin{thebibliography}{99}
 
 \bibitem{ota2026paper0}
-H.~Ota, \emph{Relation-Based Ontology and a Category-Theoretic Formalization of Fields of Sense: Structural Collapse via Linguistic Polysemy and Phenomena as the Intension of a Universe} (Version 1.0.1), Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.24267213}
+H.~Ota, \emph{Relation-Based Ontology and a Category-Theoretic Formalization of Fields of Sense: Structural Collapse via Linguistic Polysemy and Phenomena as the Intension of a Universe}, Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.24267213}
 
 \bibitem{ota2026paper1}
-H.~Ota, \emph{Category-Theoretic Foundations of Conceptual Information Modeling: Rigorous Schema Representation, Isomorphism, and Asymptotic Refinement under Cognitive Finitude} (Version 1.0.1), Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.24359112}
+H.~Ota, \emph{Category-Theoretic Foundations of Conceptual Information Modeling: Rigorous Schema Representation, Isomorphism, and Asymptotic Refinement under Cognitive Finitude}, Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.24359111}
 
 \bibitem{maclane1998}
 S.~Mac Lane, \emph{Categories for the Working Mathematician}, 2nd ed., Springer, 1998.
