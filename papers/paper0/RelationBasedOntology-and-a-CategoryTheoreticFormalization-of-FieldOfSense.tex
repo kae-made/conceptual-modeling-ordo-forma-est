@@ -135,7 +135,7 @@ For instance, the single label ``bridge'' is applied both to a physical structur
 \begin{theorem}[Degeneration under Polysemous Labeling and Context Erasure]\label{thm:polysemy-collapse}
 Let $L : \mathcal{E} \to \mathcal{W}$ be a labeling functor mapping distinct contextual objects $A \neq B$ to the same lexical label $w \in \mathrm{Ob}(\mathcal{W})$.
 Then the image of any morphism $R : A \to B$ is an endomorphism $L(R) : w \to w$, and both endpoints of the span $A \xleftarrow{p_1} R \xrightarrow{p_2} B$ map to $w$.
-If, moreover, passing to a context-erasing congruence $\sim$ collapses endomorphisms on $w$ to $\mathrm{Hom}_{\mathcal{W}/{\sim}}(w, w) = \{[\,\mathrm{id}_w\,]\}$, then every link folded into the fiber over $w$ satisfies $[\,L(R)\,] = [\,\mathrm{id}_w\,]$, preventing non-triviality (Proposition~2.3) from being preserved over $w$.
+If, moreover, passing to a context-erasing congruence $\sim$ collapses endomorphisms on $w$ to $\mathrm{Hom}_{\mathcal{W}/{\sim}}(w, w) = \{\mathrm{id}_w\}$, then every link folded into the fiber over $w$ satisfies $[\,L(R)\,] = [\,\mathrm{id}_w\,]$, preventing non-triviality (Proposition~2.3) from being preserved over $w$.
 \end{theorem}
 
 \paragraph{Proof Strategy.}
@@ -146,7 +146,7 @@ The degeneration is established in four steps:
 \begin{enumerate}
     \item \textbf{Object Identification via Polysemous Labeling:} Distinct contextual objects $A, B \in \mathrm{Ob}(\mathcal{E})$ ($A \neq B$) share the same label $L(A) = L(B) = w$.
     \item \textbf{Endomorphism Folding and Endpoint Coincidence:} Applying $L$ to $R : A \to B$ yields an endomorphism $L(R) : w \to w$, collapsing both endpoints of the span $A \xleftarrow{p_1} R \xrightarrow{p_2} B$ (Definition~2.2) to $w$.
-    \item \textbf{Degeneration to $[\,\mathrm{id}_w\,]$ under Context Erasure:} Passing to a congruence $\sim$ with $\mathrm{Hom}_{\mathcal{W}/{\sim}}(w, w) = \{[\,\mathrm{id}_w\,]\}$ forces $[\,L(R)\,] = [\,\mathrm{id}_w\,]$.
+    \item \textbf{Degeneration to $[\,\mathrm{id}_w\,]$ under Context Erasure:} Passing to a congruence $\sim$ with $\mathrm{Hom}_{\mathcal{W}/{\sim}}(w, w) = \{\mathrm{id}_w\}$ forces $[\,L(R)\,] = [\,\mathrm{id}_w\,]$.
     \item \textbf{Failure of Non-Triviality over $w$ (Proposition~2.3):} Because links folded into the fiber over $w$ reduce to $[\,\mathrm{id}_w\,]$, relational differences cannot be maintained.
 \end{enumerate}
 \end{proof}
@@ -154,7 +154,14 @@ The degeneration is established in four steps:
 In a single unpartitioned network model, this collapse prevents context-sensitive description. In formal verification, morphism folding and diagonal collapse for a type-level span map are checked as separate lemmas.
 
 \begin{example}[Minimal Polysemy Collapse]\label{ex:polysemy-collapse}
-Consider two unrelated spans (e.g., customer account $A_1$ to financial institution $B_1$, and river edge $A_2$ to flood levee $B_2$) mapped by an unpartitioned functor $L$ to $w = \text{``bank''}$. While differences may persist initially, passing to the quotient $\mathcal{W}/{\sim}$ renders $L(R_1)$ and $L(R_2)$ indistinguishable from $[\,\mathrm{id}_w\,]$.
+Consider concretizing Figure~\ref{fig:polysemy_collapse} with two unrelated spans: $R_1$ connects a customer account $A_1$ to a financial institution $B_1$, while $R_2$ connects a river edge $A_2$ to a flood levee $B_2$. When an unpartitioned labeling functor $L$ maps both endpoints and the apex of each span to the same surface word $w = \text{``bank''}$, it first yields the following configuration:
+\[
+\begin{tikzcd}[column sep=large, row sep=small]
+A_1 \arrow[d, dashed, "L"'] & R_1 \arrow[l, "p_1"'] \arrow[r, "p_2"] \arrow[d, dashed, "L"] & B_1 \arrow[d, dashed, "L"] \\
+w & w \arrow[l, "L(p_1)"'] \arrow[r, "L(p_2)"] & w
+\end{tikzcd}
+\]
+The second span $A_2 \xleftarrow{q_1} R_2 \xrightarrow{q_2} B_2$ similarly maps to $w \leftarrow w \to w$. While morphism differences may persist at this stage, once we pass to the context-erasing quotient $\mathcal{W}/{\sim}$ where $\mathrm{Hom}_{\mathcal{W}/{\sim}}(w, w) = \{\mathrm{id}_w\}$, both $L(R_1)$ and $L(R_2)$ become indistinguishable from $[\,\mathrm{id}_w\,]$.
 \end{example}
 
 
